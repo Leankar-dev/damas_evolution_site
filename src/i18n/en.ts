@@ -74,18 +74,21 @@ export const en: Dictionary = {
       'Recording of the app: picking the difficulty level and the first moves against the AI.',
   },
   hero: {
-    title: 'Brazilian draughts, played by the real rules.',
+    title: 'Brazilian draughts on your phone.',
     subtitle:
-      'Mandatory capture, the majority rule, flying kings. Play the AI or a friend on the same device.',
+      'Capturing is mandatory, you must take the route that captures the most pieces, and kings fly. Play the AI or a friend on the same device.',
     seeHowItWorks: 'See how it works',
     boardLabel: 'Recording of a match in the app: a red king captures three blue pieces in a row.',
   },
   facts: {
-    noAccount: { title: 'No account', text: 'Open it and play. No sign-up, no login.' },
+    noAccount: {
+      title: 'No account',
+      text: 'Open it and play. Nobody asks for an email or a password.',
+    },
     offline: { title: 'Works offline', text: 'No internet needed to play.' },
     rules: {
       title: 'Brazilian rules',
-      text: 'Mandatory capture, the majority rule and flying kings.',
+      text: 'An 8×8 board, with 12 pieces on each side.',
     },
     languages: { title: '5 languages', text: 'Portuguese, English, Spanish, French and Italian.' },
   },
@@ -102,7 +105,7 @@ export const en: Dictionary = {
       },
       capture: {
         title: 'Capturing is mandatory',
-        text: 'If an opponent’s piece is right in front of yours and the square behind it is empty, you jump it and it leaves the board. You can’t play anything else.',
+        text: 'If an opponent’s piece is right in front of yours and the square right behind it is empty, you jump it and it leaves the board. You can’t play anything else.',
         scene: 'A red piece jumps over a blue piece and captures it.',
       },
       chain: {
@@ -122,7 +125,7 @@ export const en: Dictionary = {
     title: '2D or 3D board',
     text: 'The board starts flat. In Settings, turn on “3D Board” and the match is shown in perspective. The rules are the same.',
     text2:
-      'Red pieces against blue, kings with a golden highlight, and a sound for each event: move, capture, promotion, win, loss and draw.',
+      'Red against blue, kings wear a golden crown, and the game has sound effects. The button below plays the one for a capture.',
     legend: 'Board view',
     view2d: '2D',
     view3d: '3D',
@@ -142,7 +145,7 @@ export const en: Dictionary = {
     how2: 'All of this runs in the background, so the app never freezes while it thinks. When two moves are worth the same, it picks one at random, which is why matches don’t repeat. The AI plays on your device, with no internet.',
     twoPlayers: {
       title: 'Two players, one device',
-      text: 'No AI: each of you plays a turn, red against blue, on the same device. No account and no internet.',
+      text: 'No AI: you pass the device back and forth and each of you plays a turn, red against blue. No internet needed.',
     },
   },
   stats: {
@@ -152,10 +155,10 @@ export const en: Dictionary = {
     note: 'The history stays only on your device and you can clear it whenever you want.',
   },
   privacySection: {
-    title: 'Play without signing up.',
-    lead: 'On Android there are ads, but they only appear if you accept, and you can turn them off in Settings.',
+    title: 'I don’t receive your data.',
+    lead: 'On Android there are ads, only if you accept, and you can turn them off in Settings. The companies that serve them handle data on their own terms, and the privacy policy explains what.',
     items: {
-      noAccount: 'No account or login.',
+      noAccount: 'No email, no password.',
       localHistory: 'History only on your device.',
       offline: 'Works offline.',
     },
@@ -178,7 +181,7 @@ export const en: Dictionary = {
     p1: 'I’m Leankar.dev, a self-taught developer. It started with curiosity: I wanted to understand how the apps I use every day are built. I learned Flutter by doing, and every published project became a lab.',
     p2: 'In a little over four years with Flutter and Dart, I’ve built Android apps for Google Play and a web game. Each one came from a concrete need: a neumorphic calculator, a Brazilian postal code (CEP) finder, a shopping organizer, a reinvented Minesweeper.',
     p3: 'I work with MVVM, Riverpod for state, Drift (SQLite) for local data and Firebase only when the cloud really makes a difference. I like clean code and everything in its place, from the folder structure to the interface.',
-    p4: 'I want to make apps people want to use, without excess and without confusing screens. If an app needs a tutorial, it isn’t ready yet.',
+    p4: 'I want to make apps people want to use, without excess and without confusing screens. In Damas Evolution that means opening it, choosing who you play against and starting.',
     contact: 'Found a bug, have an idea or just want to talk draughts? Write to me.',
     website: 'Developer website',
     email: 'Email',

@@ -77,19 +77,19 @@ export const it: Dictionary = {
       'Registrazione dell’app: la scelta del livello di difficoltà e le prime mosse contro l’IA.',
   },
   hero: {
-    title: 'Dama brasiliana, con le regole vere.',
+    title: 'Dama brasiliana sul tuo telefono.',
     subtitle:
-      'Presa obbligatoria, legge della maggioranza, dama volante. Gioca contro l’IA o con un amico sullo stesso dispositivo.',
+      'La presa è obbligatoria, si deve scegliere il percorso che cattura più pedine e la dama vola. Gioca contro l’IA o con un amico sullo stesso dispositivo.',
     seeHowItWorks: 'Scopri come funziona',
     boardLabel:
       'Registrazione di una partita nell’app: una dama rossa cattura tre pedine blu di fila.',
   },
   facts: {
-    noAccount: { title: 'Senza account', text: 'Apri e gioca. Niente registrazione né accesso.' },
+    noAccount: { title: 'Senza account', text: 'Apri e gioca. Nessuno chiede email o password.' },
     offline: { title: 'Funziona offline', text: 'Non serve internet per giocare.' },
     rules: {
       title: 'Regole brasiliane',
-      text: 'Presa obbligatoria, legge della maggioranza e dama volante.',
+      text: 'Scacchiera 8×8, con 12 pedine per parte.',
     },
     languages: { title: '5 lingue', text: 'Portoghese, inglese, spagnolo, francese e italiano.' },
   },
@@ -106,7 +106,7 @@ export const it: Dictionary = {
       },
       capture: {
         title: 'Prendere è obbligatorio',
-        text: 'Se una pedina avversaria è subito davanti alla tua e la casella dietro è libera, la salti e lei esce dalla scacchiera. Non puoi giocare altro.',
+        text: 'Se una pedina avversaria è subito davanti alla tua e la casella subito dopo è libera, la salti e lei esce dalla scacchiera. Non puoi giocare altro.',
         scene: 'Una pedina rossa salta una blu e la cattura.',
       },
       chain: {
@@ -126,7 +126,7 @@ export const it: Dictionary = {
     title: 'Scacchiera 2D o 3D',
     text: 'La scacchiera parte piatta. Nelle Impostazioni, attiva «Scacchiera 3D» e la partita si vede in prospettiva. Le regole sono le stesse.',
     text2:
-      'Pedine rosse contro blu, dame con un riflesso dorato e un suono per ogni evento: mossa, presa, promozione, vittoria, sconfitta e patta.',
+      'Rosse contro blu, le dame portano una corona dorata e il gioco ha effetti sonori. Il pulsante qui sotto riproduce quello di una presa.',
     legend: 'Vista della scacchiera',
     view2d: '2D',
     view3d: '3D',
@@ -146,7 +146,7 @@ export const it: Dictionary = {
     how2: 'Tutto questo gira in background, quindi l’app non si blocca mentre pensa. Quando due mosse valgono lo stesso, ne sceglie una a caso, per questo le partite non si ripetono. L’IA gioca sul tuo dispositivo, senza internet.',
     twoPlayers: {
       title: 'Due giocatori, un dispositivo',
-      text: 'Senza IA: ognuno gioca il suo turno, rosse contro blu, sullo stesso dispositivo. Senza account e senza internet.',
+      text: 'Senza IA: vi passate il dispositivo e ognuno gioca il suo turno, rosse contro blu. Non serve internet.',
     },
   },
   stats: {
@@ -156,10 +156,10 @@ export const it: Dictionary = {
     note: 'La cronologia resta solo sul tuo dispositivo e puoi cancellarla quando vuoi.',
   },
   privacySection: {
-    title: 'Gioca senza registrarti.',
-    lead: 'Su Android ci sono annunci, ma compaiono solo se accetti e puoi disattivarli nelle Impostazioni.',
+    title: 'Io non ricevo i tuoi dati.',
+    lead: 'Su Android ci sono annunci, solo se accetti, e puoi disattivarli nelle Impostazioni. Chi li fornisce tratta i dati per conto proprio, e l’informativa sulla privacy spiega quali.',
     items: {
-      noAccount: 'Nessun account né accesso.',
+      noAccount: 'Né email né password.',
       localHistory: 'Cronologia solo sul dispositivo.',
       offline: 'Funziona offline.',
     },
@@ -182,7 +182,7 @@ export const it: Dictionary = {
     p1: 'Sono Leankar.dev, sviluppatore autodidatta. Tutto è nato dalla curiosità: volevo capire come sono fatte le app che uso ogni giorno. Ho imparato Flutter sul campo, e ogni progetto pubblicato è diventato un laboratorio.',
     p2: 'In poco più di quattro anni con Flutter e Dart ho realizzato app Android per Google Play e un gioco web. Ognuna è nata da un’esigenza concreta: una calcolatrice neumorfica, un cercatore di CAP brasiliani (CEP), un organizzatore della spesa, un campo minato reinventato.',
     p3: 'Lavoro con MVVM, Riverpod per lo stato, Drift (SQLite) per i dati locali e Firebase solo quando il cloud fa davvero la differenza. Mi piacciono il codice pulito e ogni cosa al suo posto, dalla struttura delle cartelle all’interfaccia.',
-    p4: 'Voglio fare app che le persone abbiano voglia di usare, senza eccessi e senza schermate confuse. Se un’app ha bisogno di un tutorial, non è ancora pronta.',
+    p4: 'Voglio fare app che le persone abbiano voglia di usare, senza eccessi e senza schermate confuse. In Damas Evolution questo significa aprire, scegliere contro chi giocare e iniziare.',
     contact: 'Hai trovato un errore, hai un’idea o vuoi parlare di dama? Scrivimi.',
     website: 'Sito dello sviluppatore',
     email: 'E-mail',

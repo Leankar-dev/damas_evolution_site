@@ -2,7 +2,7 @@ export const pt = {
   tagline: 'Desafie sua estratégia',
   meta: {
     homeDescription:
-      'Jogo de damas brasileiras para Android, com versão para Windows em breve. Jogue contra a IA em três níveis ou em dois no mesmo aparelho. Sem conta, funciona offline.',
+      'Jogo de damas brasileiras para Android, com versão para Windows em breve. Jogue contra a IA em três níveis ou com um amigo no mesmo aparelho. Sem conta, funciona offline.',
     privacyTitle: 'Política de Privacidade',
     privacyDescription:
       'Como o Damas Evolution trata seus dados: sem conta, histórico só no aparelho e anúncios no Android só se você aceitar.',
@@ -72,19 +72,19 @@ export const pt = {
       'Gravação do app: a escolha do nível de dificuldade e as primeiras jogadas contra a IA.',
   },
   hero: {
-    title: 'Damas brasileiras, com as regras de verdade.',
+    title: 'Damas brasileiras no celular.',
     subtitle:
-      'Captura obrigatória, lei da maioria, dama voadora. Jogue contra a IA ou com um amigo no mesmo aparelho.',
+      'A captura é obrigatória, vale o caminho que pega mais peças e a dama voa. Jogue contra a IA ou com um amigo, no mesmo aparelho.',
     seeHowItWorks: 'Ver como funciona',
     boardLabel:
       'Gravação de uma partida no app: uma dama vermelha captura três peças azuis em sequência.',
   },
   facts: {
-    noAccount: { title: 'Sem conta', text: 'Abriu, jogou. Sem cadastro, sem login.' },
+    noAccount: { title: 'Sem conta', text: 'Abriu, jogou. Ninguém pede e-mail nem senha.' },
     offline: { title: 'Funciona offline', text: 'Não precisa de internet para jogar.' },
     rules: {
       title: 'Regras brasileiras',
-      text: 'Captura obrigatória, lei da maioria e dama voadora.',
+      text: 'Tabuleiro 8×8, com 12 peças para cada lado.',
     },
     languages: { title: '5 idiomas', text: 'Português, inglês, espanhol, francês e italiano.' },
   },
@@ -101,7 +101,7 @@ export const pt = {
       },
       capture: {
         title: 'Capturar é obrigatório',
-        text: 'Se há uma peça adversária logo à frente e a casa de trás está livre, você pula por cima e ela sai do tabuleiro. Não dá para jogar outra coisa.',
+        text: 'Se há uma peça adversária logo à frente e a casa depois dela está livre, você pula por cima e ela sai do tabuleiro. Não dá para jogar outra coisa.',
         scene: 'Uma peça vermelha pula sobre uma azul e a captura.',
       },
       chain: {
@@ -120,7 +120,7 @@ export const pt = {
     title: 'Tabuleiro 2D ou 3D',
     text: 'O tabuleiro começa plano. Nas Configurações, ligue “Tabuleiro 3D” e a partida passa a ser vista em perspectiva. As regras são as mesmas.',
     text2:
-      'Peças vermelhas contra azuis, damas com destaque dourado e um som para cada lance: movimento, captura, promoção, vitória, derrota e empate.',
+      'São vermelhas contra azuis, a dama leva uma coroa dourada e o jogo tem efeitos sonoros. O botão abaixo toca o de uma captura.',
     legend: 'Visualização do tabuleiro',
     view2d: '2D',
     view3d: '3D',
@@ -140,7 +140,7 @@ export const pt = {
     how2: 'Tudo isso roda em segundo plano, então o app não trava enquanto ela pensa. Quando duas jogadas valem o mesmo, ela sorteia uma; por isso as partidas não se repetem. A IA joga no seu aparelho, sem internet.',
     twoPlayers: {
       title: 'Dois jogadores, um aparelho',
-      text: 'Sem IA: cada um joga a sua vez, vermelhas contra azuis, no mesmo aparelho. Sem conta e sem internet.',
+      text: 'Sem IA: um passa o aparelho ao outro e cada um joga a sua vez, vermelhas contra azuis. Não precisa de internet.',
     },
   },
   stats: {
@@ -149,10 +149,10 @@ export const pt = {
     note: 'O histórico fica só no seu aparelho e você pode limpá-lo quando quiser.',
   },
   privacySection: {
-    title: 'Jogue sem cadastro.',
-    lead: 'No Android há anúncios, mas eles só aparecem se você aceitar, e dá para desligar nas Configurações.',
+    title: 'Eu não recebo os seus dados.',
+    lead: 'No Android há anúncios, só se você aceitar, e dá para desligar nas Configurações. Quem os fornece trata os dados por conta própria, e a política de privacidade explica o quê.',
     items: {
-      noAccount: 'Sem conta nem login.',
+      noAccount: 'Nem e-mail nem senha.',
       localHistory: 'Histórico só no aparelho.',
       offline: 'Funciona offline.',
     },
@@ -175,7 +175,7 @@ export const pt = {
     p1: 'Sou o Leankar.dev, desenvolvedor autodidata. Tudo começou por curiosidade: eu queria entender como os aplicativos que uso todo dia são feitos. Aprendi Flutter na prática, e cada projeto publicado virou um laboratório.',
     p2: 'Em pouco mais de quatro anos com Flutter e Dart, fiz apps Android para o Google Play e um jogo web. Cada um nasceu de uma necessidade concreta: uma calculadora neumórfica, um buscador de CEP, um organizador de compras, um campo minado reinventado.',
     p3: 'Trabalho com MVVM, Riverpod para o estado, Drift (SQLite) para os dados locais e Firebase só quando a nuvem faz diferença de verdade. Gosto de código limpo e de cada coisa no seu lugar, da estrutura de pastas à interface.',
-    p4: 'Quero fazer apps que as pessoas queiram usar, sem excesso e sem tela confusa. Se um app precisa de tutorial, ainda não está pronto.',
+    p4: 'Quero fazer apps que as pessoas queiram usar, sem excesso e sem tela confusa. No Damas Evolution isso quer dizer abrir, escolher contra quem jogar e começar.',
     contact: 'Achou um erro, tem uma ideia ou quer falar de damas? Escreva para mim.',
     website: 'Site do desenvolvedor',
     email: 'E-mail',

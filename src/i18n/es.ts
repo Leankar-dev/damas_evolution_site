@@ -75,19 +75,19 @@ export const es: Dictionary = {
       'Grabación de la app: la elección del nivel de dificultad y las primeras jugadas contra la IA.',
   },
   hero: {
-    title: 'Damas brasileñas, con las reglas de verdad.',
+    title: 'Damas brasileñas para tu teléfono.',
     subtitle:
-      'Captura obligatoria, ley de la mayoría, dama voladora. Juega contra la IA o con un amigo en el mismo dispositivo.',
+      'La captura es obligatoria, hay que tomar el camino que captura más fichas y la dama vuela. Juega contra la IA o con un amigo en el mismo dispositivo.',
     seeHowItWorks: 'Ver cómo funciona',
     boardLabel:
       'Grabación de una partida en la app: una dama roja captura tres fichas azules seguidas.',
   },
   facts: {
-    noAccount: { title: 'Sin cuenta', text: 'Abres y juegas. Sin registro ni inicio de sesión.' },
+    noAccount: { title: 'Sin cuenta', text: 'Abres y juegas. Nadie te pide correo ni contraseña.' },
     offline: { title: 'Funciona sin conexión', text: 'No necesitas internet para jugar.' },
     rules: {
       title: 'Reglas brasileñas',
-      text: 'Captura obligatoria, ley de la mayoría y dama voladora.',
+      text: 'Tablero de 8×8, con 12 fichas por bando.',
     },
     languages: { title: '5 idiomas', text: 'Portugués, inglés, español, francés e italiano.' },
   },
@@ -104,7 +104,7 @@ export const es: Dictionary = {
       },
       capture: {
         title: 'Capturar es obligatorio',
-        text: 'Si hay una ficha rival justo delante y la casilla de atrás está libre, saltas por encima y sale del tablero. No puedes hacer otra jugada.',
+        text: 'Si hay una ficha rival justo delante y la casilla justo después está libre, saltas por encima y sale del tablero. No puedes hacer otra jugada.',
         scene: 'Una ficha roja salta sobre una azul y la captura.',
       },
       chain: {
@@ -124,7 +124,7 @@ export const es: Dictionary = {
     title: 'Tablero 2D o 3D',
     text: 'El tablero empieza plano. En Configuración, activa “Tablero 3D” y la partida se ve en perspectiva. Las reglas son las mismas.',
     text2:
-      'Fichas rojas contra azules, damas con un realce dorado y un sonido para cada jugada: movimiento, captura, coronación, victoria, derrota y empate.',
+      'Rojas contra azules, las damas llevan una corona dorada y el juego tiene efectos de sonido. El botón de abajo reproduce el de una captura.',
     legend: 'Vista del tablero',
     view2d: '2D',
     view3d: '3D',
@@ -144,7 +144,7 @@ export const es: Dictionary = {
     how2: 'Todo esto corre en segundo plano, así que la app no se traba mientras piensa. Cuando dos jugadas valen lo mismo, elige una al azar, por eso las partidas no se repiten. La IA juega en tu dispositivo, sin internet.',
     twoPlayers: {
       title: 'Dos jugadores, un dispositivo',
-      text: 'Sin IA: cada uno juega su turno, rojas contra azules, en el mismo dispositivo. Sin cuenta y sin internet.',
+      text: 'Sin IA: se pasan el dispositivo y cada uno juega su turno, rojas contra azules. No hace falta internet.',
     },
   },
   stats: {
@@ -154,10 +154,10 @@ export const es: Dictionary = {
     note: 'El historial queda solo en tu dispositivo y puedes borrarlo cuando quieras.',
   },
   privacySection: {
-    title: 'Juega sin registrarte.',
-    lead: 'En Android hay anuncios, pero solo aparecen si los aceptas y puedes desactivarlos en Ajustes.',
+    title: 'Yo no recibo tus datos.',
+    lead: 'En Android hay anuncios, solo si los aceptas, y puedes desactivarlos en Ajustes. Quien los sirve trata los datos por su cuenta, y la política de privacidad explica cuáles.',
     items: {
-      noAccount: 'Sin cuenta ni inicio de sesión.',
+      noAccount: 'Ni correo ni contraseña.',
       localHistory: 'Historial solo en tu dispositivo.',
       offline: 'Funciona sin conexión.',
     },
@@ -180,7 +180,7 @@ export const es: Dictionary = {
     p1: 'Soy Leankar.dev, desarrollador autodidacta. Todo empezó por curiosidad: quería entender cómo se hacen las aplicaciones que uso todos los días. Aprendí Flutter en la práctica, y cada proyecto publicado se convirtió en un laboratorio.',
     p2: 'En poco más de cuatro años con Flutter y Dart, he hecho apps Android para Google Play y un juego web. Cada una nació de una necesidad concreta: una calculadora neumórfica, un buscador de códigos postales brasileños (CEP), un organizador de compras, un buscaminas reinventado.',
     p3: 'Trabajo con MVVM, Riverpod para el estado, Drift (SQLite) para los datos locales y Firebase solo cuando la nube marca una diferencia real. Me gusta el código limpio y cada cosa en su sitio, desde la estructura de carpetas hasta la interfaz.',
-    p4: 'Quiero hacer apps que la gente quiera usar, sin excesos y sin pantallas confusas. Si una app necesita un tutorial, todavía no está lista.',
+    p4: 'Quiero hacer apps que la gente quiera usar, sin excesos y sin pantallas confusas. En Damas Evolution eso significa abrir, elegir contra quién jugar y empezar.',
     contact: '¿Encontraste un error, tienes una idea o quieres hablar de damas? Escríbeme.',
     website: 'Sitio del desarrollador',
     email: 'Correo electrónico',

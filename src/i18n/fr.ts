@@ -77,9 +77,9 @@ export const fr: Dictionary = {
       'Enregistrement de l’app : le choix du niveau de difficulté et les premiers coups contre l’IA.',
   },
   hero: {
-    title: 'Dames brésiliennes, avec les vraies règles.',
+    title: 'Dames brésiliennes sur votre téléphone.',
     subtitle:
-      'Prise obligatoire, loi de la majorité, dame volante. Jouez contre l’IA ou avec un ami sur le même appareil.',
+      'La prise est obligatoire, il faut suivre le chemin qui prend le plus de pions, et la dame vole. Jouez contre l’IA ou avec un ami sur le même appareil.',
     seeHowItWorks: 'Voir comment ça marche',
     boardLabel:
       'Enregistrement d’une partie dans l’app : une dame rouge prend trois pions bleus à la suite.',
@@ -87,12 +87,12 @@ export const fr: Dictionary = {
   facts: {
     noAccount: {
       title: 'Sans compte',
-      text: 'Vous ouvrez, vous jouez. Ni inscription ni connexion.',
+      text: 'Vous ouvrez, vous jouez. Personne ne demande d’e-mail ni de mot de passe.',
     },
     offline: { title: 'Fonctionne hors ligne', text: 'Pas besoin d’Internet pour jouer.' },
     rules: {
       title: 'Règles brésiliennes',
-      text: 'Prise obligatoire, loi de la majorité et dame volante.',
+      text: 'Plateau 8×8, avec 12 pions de chaque côté.',
     },
     languages: { title: '5 langues', text: 'Portugais, anglais, espagnol, français et italien.' },
   },
@@ -109,7 +109,7 @@ export const fr: Dictionary = {
       },
       capture: {
         title: 'La prise est obligatoire',
-        text: 'Si un pion adverse est juste devant le vôtre et que la case derrière est libre, vous sautez par-dessus et il quitte le plateau. Vous ne pouvez pas jouer autre chose.',
+        text: 'Si un pion adverse est juste devant le vôtre et que la case juste après est libre, vous sautez par-dessus et il quitte le plateau. Vous ne pouvez pas jouer autre chose.',
         scene: 'Un pion rouge saute par-dessus un pion bleu et le prend.',
       },
       chain: {
@@ -129,7 +129,7 @@ export const fr: Dictionary = {
     title: 'Plateau 2D ou 3D',
     text: 'Le plateau est plat au départ. Dans Paramètres, activez « Plateau 3D » et la partie s’affiche en perspective. Les règles sont les mêmes.',
     text2:
-      'Pions rouges contre bleus, dames avec un reflet doré et un son pour chaque événement : déplacement, prise, promotion, victoire, défaite et match nul.',
+      'Rouges contre bleus, les dames portent une couronne dorée et le jeu a des effets sonores. Le bouton ci-dessous joue celui d’une prise.',
     legend: 'Affichage du plateau',
     view2d: '2D',
     view3d: '3D',
@@ -149,7 +149,7 @@ export const fr: Dictionary = {
     how2: 'Tout cela tourne en arrière-plan, donc l’app ne se fige jamais pendant qu’elle réfléchit. Quand deux coups se valent, elle en tire un au hasard, c’est pourquoi les parties ne se répètent pas. L’IA joue sur votre appareil, sans Internet.',
     twoPlayers: {
       title: 'Deux joueurs, un seul appareil',
-      text: 'Sans IA : chacun joue à son tour, rouges contre bleus, sur le même appareil. Sans compte et sans Internet.',
+      text: 'Sans IA : on se passe l’appareil et chacun joue à son tour, rouges contre bleus. Pas besoin d’Internet.',
     },
   },
   stats: {
@@ -159,10 +159,10 @@ export const fr: Dictionary = {
     note: 'L’historique reste uniquement sur votre appareil et vous pouvez l’effacer quand vous voulez.',
   },
   privacySection: {
-    title: 'Jouez sans inscription.',
-    lead: 'Sur Android, il y a des publicités, mais elles n’apparaissent que si vous acceptez, et vous pouvez les désactiver dans les Paramètres.',
+    title: 'Je ne reçois pas vos données.',
+    lead: 'Sur Android, il y a des publicités, seulement si vous acceptez, et vous pouvez les désactiver dans les Paramètres. Ceux qui les diffusent traitent les données de leur côté, et la politique de confidentialité explique lesquelles.',
     items: {
-      noAccount: 'Ni compte ni connexion.',
+      noAccount: 'Ni e-mail ni mot de passe.',
       localHistory: 'Historique uniquement sur l’appareil.',
       offline: 'Fonctionne hors ligne.',
     },
@@ -185,7 +185,7 @@ export const fr: Dictionary = {
     p1: 'Je suis Leankar.dev, développeur autodidacte. Tout a commencé par la curiosité : je voulais comprendre comment sont faites les applications que j’utilise tous les jours. J’ai appris Flutter sur le tas, et chaque projet publié est devenu un laboratoire.',
     p2: 'En un peu plus de quatre ans avec Flutter et Dart, j’ai réalisé des applications Android pour Google Play et un jeu web. Chacune est née d’un besoin concret : une calculatrice néomorphique, un outil de recherche de codes postaux brésiliens (CEP), un organisateur de courses, un démineur réinventé.',
     p3: 'Je travaille avec MVVM, Riverpod pour l’état, Drift (SQLite) pour les données locales et Firebase seulement quand le cloud apporte une vraie différence. J’aime le code propre et chaque chose à sa place, de l’arborescence des dossiers à l’interface.',
-    p4: 'Je veux faire des applications que les gens aient envie d’utiliser, sans excès et sans écrans confus. Si une application a besoin d’un tutoriel, elle n’est pas encore prête.',
+    p4: 'Je veux faire des applications que les gens aient envie d’utiliser, sans excès et sans écrans confus. Dans Damas Evolution, cela veut dire ouvrir, choisir contre qui jouer et commencer.',
     contact:
       'Vous avez trouvé un bug, vous avez une idée ou vous voulez parler de dames ? Écrivez-moi.',
     website: 'Site du développeur',
