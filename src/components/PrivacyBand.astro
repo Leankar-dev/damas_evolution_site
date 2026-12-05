@@ -11,9 +11,9 @@ const { locale } = Astro.props;
 const { privacySection: privacy } = getDictionary(locale);
 const items = [
   privacy.items.noAccount,
-  privacy.items.noAds,
-  privacy.items.noTracking,
+  privacy.items.localHistory,
   privacy.items.offline,
+  privacy.items.ads,
 ];
 ---
 

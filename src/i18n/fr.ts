@@ -4,10 +4,10 @@ export const fr: Dictionary = {
   tagline: 'Défiez votre stratégie',
   meta: {
     homeDescription:
-      'Jeu de dames brésiliennes pour mobile et Windows. Jouez contre l’IA à trois niveaux ou à deux sur le même appareil. Sans publicité, sans compte, fonctionne hors ligne.',
+      'Jeu de dames brésiliennes pour Android, avec une version Windows bientôt disponible. Jouez contre l’IA à trois niveaux ou à deux sur le même appareil. Sans compte, fonctionne hors ligne.',
     privacyTitle: 'Politique de Confidentialité',
     privacyDescription:
-      'Damas Evolution ne collecte, ne transmet et ne partage aucune donnée personnelle.',
+      'Comment Damas Evolution traite vos données : sans compte, historique uniquement sur votre appareil et publicités sur Android seulement si vous acceptez.',
     rulesTitle: 'Règles des dames brésiliennes',
     rulesDescription:
       'Comment jouer aux dames brésiliennes : déplacement, prise obligatoire, loi de la majorité, dame volante et match nul.',
@@ -31,6 +31,7 @@ export const fr: Dictionary = {
     googlePlay: 'Google Play',
     windows: 'Windows',
     comingSoon: 'Bientôt disponible',
+    windowsSoon: 'Version Windows bientôt disponible.',
     title: 'Où le télécharger',
     soon: 'Bientôt disponible pour Android et Windows.',
     available: 'Pour Android et Windows.',
@@ -79,7 +80,10 @@ export const fr: Dictionary = {
       'Un plateau avec un pion rouge sur le point de prendre deux pions bleus à la suite.',
   },
   facts: {
-    noAds: { title: 'Sans publicité', text: 'Rien entre deux parties.' },
+    localHistory: {
+      title: 'Historique sur l’appareil',
+      text: 'Vos parties restent enregistrées uniquement sur votre appareil.',
+    },
     noAccount: {
       title: 'Sans compte',
       text: 'Vous ouvrez, vous jouez. Ni inscription ni connexion.',
@@ -156,16 +160,16 @@ export const fr: Dictionary = {
       byDifficulty: 'Performances par difficulté',
       recent: 'Parties récentes',
     },
-    note: 'Tout reste sur votre appareil. Rien n’est envoyé et vous pouvez effacer l’historique quand vous voulez.',
+    note: 'L’historique reste uniquement sur votre appareil et vous pouvez l’effacer quand vous voulez.',
   },
   privacySection: {
-    title: 'Rien ne quitte votre appareil.',
-    lead: 'Damas Evolution ne vous demande pas de créer un compte, n’affiche pas de publicité et ne collecte aucune donnée. Il n’a même pas besoin d’Internet pour jouer.',
+    title: 'Jouez sans inscription.',
+    lead: 'Damas Evolution n’a ni compte ni connexion et fonctionne hors ligne. L’historique des parties reste uniquement sur votre appareil. Sur Android, il y a des publicités, mais elles n’apparaissent que si vous acceptez, et vous pouvez les désactiver dans les Paramètres. Sur Windows, il n’y a pas de publicité.',
     items: {
       noAccount: 'Ni compte ni connexion.',
-      noAds: 'Pas de publicité.',
-      noTracking: 'Pas d’analyse d’usage, pas de suivi.',
+      localHistory: 'Historique uniquement sur l’appareil.',
       offline: 'Fonctionne hors ligne.',
+      ads: 'Publicités sur Android seulement si vous acceptez.',
     },
     siteNote:
       'Ce site n’utilise ni cookies ni scripts tiers non plus, donc pas de bandeau de consentement.',
@@ -274,7 +278,11 @@ export const fr: Dictionary = {
       },
       draw: {
         title: 'Partie nulle',
-        text: 'Si 40 coups de suite passent sans progrès, la partie est nulle. Deux dames, une de chaque camp, sans rien à prendre, y arrivent souvent.',
+        text: 'La partie est nulle dans trois cas. Le premier : chaque joueur joue 20 coups avec des dames seulement, sans aucune prise et sans déplacer de pion ordinaire. Deux dames, une de chaque camp, sans rien à prendre, y arrivent souvent.',
+        repetition:
+          'Le deuxième : la même position, avec le même joueur au trait, apparaît pour la troisième fois. Pas forcément de suite.',
+        shortEndings:
+          'Le troisième : une fin de partie courte qui ne se résout pas à temps. Dame contre dame, c’est nulle après 2 coups de chaque joueur. Deux dames contre une, dame et pion ordinaire contre dame, dame et pion ordinaire contre dame et pion ordinaire, et deux dames contre deux sont limitées à 5 coups de chaque joueur. Il en va de même pour trois pièces, dont au moins une dame, contre une dame seule sur la grande diagonale.',
         scene:
           'Une dame rouge en a1 et une dame bleue en f6, chacune à un bout de la même diagonale. Aucune des deux ne peut prendre l’autre.',
       },

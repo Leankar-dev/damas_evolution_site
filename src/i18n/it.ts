@@ -4,10 +4,10 @@ export const it: Dictionary = {
   tagline: 'Sfida la tua strategia',
   meta: {
     homeDescription:
-      'Dama brasiliana per cellulare e Windows. Gioca contro l’IA su tre livelli o in due sullo stesso dispositivo. Senza pubblicità, senza account, funziona offline.',
+      'Dama brasiliana per Android, con versione per Windows in arrivo. Gioca contro l’IA su tre livelli o in due sullo stesso dispositivo. Senza account, funziona offline.',
     privacyTitle: 'Informativa sulla Privacy',
     privacyDescription:
-      'Damas Evolution non raccoglie, non trasmette e non condivide dati personali.',
+      'Come Damas Evolution tratta i tuoi dati: nessun account, cronologia solo sul dispositivo e annunci su Android solo se accetti.',
     rulesTitle: 'Regole della dama brasiliana',
     rulesDescription:
       'Come si gioca a dama brasiliana: movimento, presa obbligatoria, legge della maggioranza, dama volante e patta.',
@@ -32,6 +32,7 @@ export const it: Dictionary = {
     googlePlay: 'Google Play',
     windows: 'Windows',
     comingSoon: 'In arrivo',
+    windowsSoon: 'Versione per Windows in arrivo.',
     title: 'Dove scaricarlo',
     soon: 'In arrivo per Android e Windows.',
     available: 'Per Android e Windows.',
@@ -79,7 +80,10 @@ export const it: Dictionary = {
     boardLabel: 'Una scacchiera con una pedina rossa pronta a catturare due blu di fila.',
   },
   facts: {
-    noAds: { title: 'Senza pubblicità', text: 'Niente tra una partita e l’altra.' },
+    localHistory: {
+      title: 'Cronologia sul dispositivo',
+      text: 'Le tue partite restano salvate solo sul tuo dispositivo.',
+    },
     noAccount: { title: 'Senza account', text: 'Apri e gioca. Niente registrazione né accesso.' },
     offline: { title: 'Funziona offline', text: 'Non serve internet per giocare.' },
     languages: { title: '5 lingue', text: 'Portoghese, inglese, spagnolo, francese e italiano.' },
@@ -153,16 +157,16 @@ export const it: Dictionary = {
       byDifficulty: 'Prestazioni per difficoltà',
       recent: 'Partite recenti',
     },
-    note: 'Tutto resta solo sul tuo dispositivo. Non viene inviato nulla e puoi cancellare la cronologia quando vuoi.',
+    note: 'La cronologia resta solo sul tuo dispositivo e puoi cancellarla quando vuoi.',
   },
   privacySection: {
-    title: 'Niente lascia il tuo dispositivo.',
-    lead: 'Damas Evolution non ti chiede di creare un account, non mostra pubblicità e non raccoglie dati. Non serve nemmeno internet per giocare.',
+    title: 'Gioca senza registrarti.',
+    lead: 'Damas Evolution non ha account né accesso e funziona offline. La cronologia delle partite resta solo sul tuo dispositivo. Su Android ci sono annunci, ma compaiono solo se accetti e puoi disattivarli nelle Impostazioni. Su Windows non ci sono annunci.',
     items: {
       noAccount: 'Nessun account né accesso.',
-      noAds: 'Nessuna pubblicità.',
-      noTracking: 'Nessuna analisi d’uso, nessun tracciamento.',
+      localHistory: 'Cronologia solo sul dispositivo.',
       offline: 'Funziona offline.',
+      ads: 'Annunci su Android solo se accetti.',
     },
     siteNote:
       'Nemmeno questo sito usa cookie o script di terze parti, quindi non c’è nessun banner di consenso.',
@@ -269,7 +273,11 @@ export const it: Dictionary = {
       },
       draw: {
         title: 'Patta',
-        text: 'Se passano 40 mosse di fila senza progressi, la partita finisce in patta. Due dame, una per parte, senza niente da prendere, spesso ci arrivano.',
+        text: 'La partita finisce in patta in tre casi. Il primo: ogni giocatore fa 20 mosse solo con le dame, senza nessuna presa e senza muovere una pedina semplice. Due dame, una per parte, senza niente da prendere, spesso ci arrivano.',
+        repetition:
+          'Il secondo: la stessa posizione, con lo stesso giocatore a muovere, compare per la terza volta. Non serve che sia di seguito.',
+        shortEndings:
+          'Il terzo: un finale breve che non si risolve in tempo. Dama contro dama è patta dopo 2 mosse per giocatore. Due dame contro una, dama e pedina semplice contro dama, dama e pedina semplice contro dama e pedina semplice, e due dame contro due hanno un limite di 5 mosse per giocatore. Lo stesso vale per tre pezzi, almeno uno dei quali dama, contro una dama sola sulla diagonale principale.',
         scene:
           'Una dama rossa in a1 e una dama blu in f6, ciascuna a un’estremità della stessa diagonale. Nessuna delle due può prendere l’altra.',
       },

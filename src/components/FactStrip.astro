@@ -9,7 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const { facts } = getDictionary(locale);
-const items = [facts.noAds, facts.noAccount, facts.offline, facts.languages];
+const items = [facts.noAccount, facts.localHistory, facts.offline, facts.languages];
 ---
 
 <section class="facts">

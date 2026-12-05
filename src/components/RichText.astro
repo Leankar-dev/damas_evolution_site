@@ -25,11 +25,12 @@ const segments: Segment[] = text
     const bold = part.startsWith('**');
     const inner = bold ? part.slice(2, -2) : part;
     return inner
-      .split(/(\{email\}|\{developerUrl\})/)
+      .split(/(\{email\}|\{developerUrl\}|https?:\/\/[^\s)]*[^\s).,;:])/)
       .filter((piece) => piece !== '')
       .map((piece) => {
         const link = links[piece];
-        return { text: link?.text ?? piece, bold, href: link?.href ?? null };
+        const href = link?.href ?? (/^https?:\/\//.test(piece) ? piece : null);
+        return { text: link?.text ?? piece, bold, href };
       });
   });
 ---

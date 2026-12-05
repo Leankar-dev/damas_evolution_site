@@ -30,6 +30,10 @@ export const videoGame = (origin: URL | string, locale: Locale): StructuredData 
   const stores = [site.googlePlayUrl, site.windowsStoreUrl].filter(
     (url): url is string => url !== null,
   );
+  const platforms = [
+    ...(site.googlePlayUrl ? ['Android'] : []),
+    ...(site.windowsStoreUrl ? ['Windows'] : []),
+  ];
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
@@ -38,8 +42,8 @@ export const videoGame = (origin: URL | string, locale: Locale): StructuredData 
     url: absolute(origin, localizedPath(locale)),
     image: absolute(origin, withBase('/og-image.jpg')),
     applicationCategory: 'GameApplication',
-    operatingSystem: 'Android, Windows',
-    gamePlatform: ['Android', 'Windows'],
+    operatingSystem: platforms.join(', '),
+    gamePlatform: platforms,
     playMode: ['https://schema.org/SinglePlayer', 'https://schema.org/MultiPlayer'],
     softwareVersion: site.appVersion,
     inLanguage: locales.map((candidate) => htmlLang[candidate]),

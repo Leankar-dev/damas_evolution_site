@@ -52,11 +52,22 @@ Sem `SITE_URL`, canonical, `hreflang` e sitemap saem com `localhost` e os buscad
 Ficam em `src/config/site.ts`, e só ali:
 
 ```ts
-googlePlayUrl: null,
+googlePlayUrl: 'https://play.google.com/store/apps/details?id=dev.leankar.damas_evolution',
 windowsStoreUrl: null,
 ```
 
-Com `null`, o botão aparece como "Em breve", desabilitado (`aria-disabled`, sem `href`). Trocar `null` pela URL transforma o botão em link, em todas as páginas e idiomas, e acrescenta `offers` ao JSON-LD da home. Cada loja é independente: dá para preencher uma e deixar a outra em `null`.
+Com `null`, o botão do Google Play aparece como "Em breve", desabilitado (`aria-disabled`, sem `href`). Já o Windows, sem link, não vira botão: aparece só a linha "Versão para Windows em breve." (`download.windowsSoon`). Trocar `null` pela URL transforma o item em botão-link, em todas as páginas e idiomas, e passa a incluir a plataforma e o `offers` no JSON-LD da home. Cada loja é independente.
+
+## Paridade com o app
+
+O site descreve o app e precisa bater com ele. A cada versão nova do app, confira:
+
+1. `appVersion` em `src/config/site.ts`.
+2. Anúncios e dados: o que o site diz (`meta.homeDescription`, `facts`, `privacySection`, `stats.note`) bate com a política de privacidade do app? A política do app fica em `damas_arena_mobile/docs/privacy_policy/index.md`; a do site (`src/i18n/privacy/`) é a mesma, mais a seção "Site".
+3. Regras: houve mudança no motor (`draw_rules.dart`, `game_engine_impl.dart`)? Atualize `rules` nos cinco dicionários.
+4. Capturas: a interface mudou? Recapture o que mudou.
+5. Links das lojas.
+6. Texto proibido: `grep` no `dist/` por afirmações que o app não cumpre (por exemplo "sem anúncios", "nada sai do seu aparelho", "sem rastreamento").
 
 ## Trocar as capturas de tela
 

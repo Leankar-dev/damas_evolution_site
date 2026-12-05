@@ -3,7 +3,7 @@ import type { PrivacyPolicy } from './types';
 export const privacyPt: PrivacyPolicy = {
   title: 'Política de Privacidade — Damas Evolution',
   updatedLabel: 'Última atualização:',
-  updatedDate: '23 de setembro de 2026',
+  updatedDate: '20 de outubro de 2026',
   intro: [
     'Esta Política de Privacidade descreve como o aplicativo **Damas Evolution** ("app", "nós"), desenvolvido por **Leankar.dev** ("Desenvolvedor"), trata as informações dos usuários. Ela vale para o app nas versões para Android e Windows e para o site do Damas Evolution. Ao usar o app ou o site, você concorda com esta política.',
   ],
@@ -13,21 +13,29 @@ export const privacyPt: PrivacyPolicy = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'O Damas Evolution **não coleta, não transmite e não compartilha dados pessoais**. O app funciona totalmente offline e todas as informações geradas por você permanecem exclusivamente no seu dispositivo. O site também não coleta dados pessoais (veja a seção 5).',
+          text: 'O Damas Evolution funciona sem cadastro e pode ser jogado offline. O Desenvolvedor **não mantém servidores, não coleta e não recebe seus dados pessoais**. Tudo o que o próprio jogo registra (histórico de partidas e preferências) permanece exclusivamente no seu dispositivo.',
+        },
+        {
+          type: 'paragraph',
+          text: 'A versão para **Android** exibe anúncios (banner e intersticial) fornecidos pelo **Unity LevelPlay** e por redes de anúncios parceiras, **somente se você aceitar** na tela de consentimento. Quando há anúncios, esses provedores podem coletar e tratar dados do seu dispositivo, conforme as políticas de privacidade deles (seção 4). Se você recusar, o jogo funciona normalmente, apenas sem anúncios.',
+        },
+        {
+          type: 'paragraph',
+          text: 'O site do Damas Evolution também não coleta dados pessoais (veja a seção 7).',
         },
       ],
     },
     {
-      title: '2. Dados que NÃO coletamos',
+      title: '2. Dados que o Desenvolvedor NÃO coleta',
       blocks: [
         {
           type: 'list',
           items: [
             'Não exigimos cadastro, login ou conta de usuário.',
             'Não coletamos nome, e-mail, telefone, localização, contatos, fotos, arquivos ou qualquer outro dado pessoal.',
-            'Não coletamos identificadores de publicidade nem identificadores do dispositivo.',
-            'Não utilizamos serviços de análise (analytics), relatórios de falhas, publicidade ou rastreamento de terceiros.',
-            'Não vendemos, alugamos nem compartilhamos informações com terceiros.',
+            'Não utilizamos serviços próprios de análise (analytics) nem de relatórios de falhas.',
+            'O Desenvolvedor não recebe nem armazena identificadores de publicidade ou identificadores do dispositivo. Os provedores de anúncios descritos na seção 4 podem acessá-los, apenas se você consentir.',
+            'Não vendemos, alugamos nem compartilhamos informações pessoais com terceiros.',
           ],
         },
       ],
@@ -44,25 +52,57 @@ export const privacyPt: PrivacyPolicy = {
           items: [
             '**Histórico de partidas:** modo de jogo (contra a IA ou multijogador local), vencedor, número total de jogadas, nível de dificuldade da IA e data/hora da partida. Esses dados alimentam a tela de estatísticas.',
             '**Preferências:** nível de dificuldade da IA, som ligado/desligado, uso do tabuleiro 3D e idioma.',
+            '**Escolha sobre anúncios (Android):** se você aceitou ou recusou os anúncios e a versão do texto de consentimento exibido.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Esses dados **nunca saem do seu dispositivo** e não são acessíveis ao Desenvolvedor.',
+          text: 'Esses dados **nunca saem do seu dispositivo** por iniciativa do Desenvolvedor e não são acessíveis a ele.',
         },
       ],
     },
     {
-      title: '4. Permissões',
+      title: '4. Anúncios e serviços de terceiros (Android)',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            'Os anúncios existem apenas na versão para Android. A versão para Windows não exibe anúncios.',
+            'Os anúncios são intermediados pelo **Unity LevelPlay** (Unity Technologies) e exibidos por redes de anúncios parceiras. O Desenvolvedor não controla a coleta feita por esses terceiros.',
+            'Quando os anúncios estão ativos, o app se conecta à internet e esses provedores podem coletar e tratar dados como o identificador de publicidade do Android, o endereço IP e a localização aproximada estimada a partir dele, informações do dispositivo e do sistema, dados de diagnóstico técnico do serviço de anúncios e dados sobre a exibição e a interação com os anúncios (impressões e cliques). Eles usam esses dados para entregar e medir os anúncios, para fins de análise, para proteger os anúncios contra fraude e garantir a segurança e, se você consentiu, para personalizá-los.',
+            'O tratamento feito por esses provedores segue as políticas deles. Política de privacidade da Unity (LevelPlay): https://unity.com/legal/privacy-policy',
+            'Anúncios podem abrir páginas de anunciantes ou lojas de aplicativos fora do app.',
+          ],
+        },
+      ],
+    },
+    {
+      title: '5. Consentimento e suas escolhas',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            'Na primeira abertura do app no Android, mostramos uma tela pedindo seu consentimento para os anúncios e para o uso de dados de publicidade. Perguntamos a todos os usuários.',
+            '**Se você recusar**, os anúncios não são carregados, o serviço de anúncios nem é iniciado e o jogo funciona normalmente.',
+            '**Se você aceitar**, os anúncios passam a ser exibidos.',
+            'Você pode mudar a escolha a qualquer momento em **Configurações > Anúncios**. Ao desativar, os anúncios deixam de ser exibidos imediatamente e o serviço de anúncios não é iniciado nas próximas aberturas. A retirada do consentimento não afeta o tratamento já realizado antes dela.',
+            'Se o texto de consentimento mudar de forma relevante, voltaremos a perguntar.',
+            'No Android, você também pode redefinir ou excluir o identificador de publicidade e limitar a personalização de anúncios nas configurações do aparelho (em geral em Configurações > Privacidade > Anúncios, ou Google > Anúncios; o caminho varia conforme o fabricante).',
+          ],
+        },
+      ],
+    },
+    {
+      title: '6. Permissões e internet',
       blocks: [
         {
           type: 'paragraph',
-          text: 'O app não solicita nenhuma permissão sensível do Android ou do Windows (como câmera, microfone, localização, contatos ou armazenamento externo). O app não requer acesso à internet para jogar.',
+          text: 'O app não solicita nenhuma permissão sensível do Android ou do Windows (como câmera, microfone, localização, contatos ou armazenamento externo). No Android, ele usa apenas permissões comuns: acesso à internet e ao estado da rede, para exibir anúncios, e a permissão de identificador de publicidade (AD_ID), que permite aos provedores de anúncios acessar esse identificador caso você tenha consentido. O jogo **não exige internet** para ser jogado; a internet é usada apenas para os anúncios.',
         },
       ],
     },
     {
-      title: '5. Site',
+      title: '7. Site',
       blocks: [
         {
           type: 'paragraph',
@@ -75,7 +115,7 @@ export const privacyPt: PrivacyPolicy = {
       ],
     },
     {
-      title: '6. Links externos',
+      title: '8. Links externos',
       blocks: [
         {
           type: 'paragraph',
@@ -84,34 +124,42 @@ export const privacyPt: PrivacyPolicy = {
       ],
     },
     {
-      title: '7. Crianças',
+      title: '9. Crianças',
       blocks: [
         {
           type: 'paragraph',
-          text: 'O app não coleta dados pessoais de nenhum usuário, inclusive de crianças e adolescentes. Por não haver coleta, não há dados de menores armazenados ou tratados por nós.',
+          text: 'O app é destinado a pessoas com **13 anos ou mais** e não é direcionado a crianças menores de 13 anos. O Desenvolvedor não coleta intencionalmente dados de menores de 13 anos e o jogo em si não coleta dados pessoais de nenhum usuário. Em alguns países a idade mínima para consentir é maior que 13 anos: se você ainda não tem idade para consentir no seu país, peça autorização a um responsável ou recuse os anúncios. Se você é responsável por uma criança menor de 13 anos que usou o app, entre em contato (seção 13) ou apague os dados do app.',
         },
       ],
     },
     {
-      title: '8. Segurança',
+      title: '10. Segurança',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Como os dados permanecem no dispositivo, a segurança deles depende das proteções do próprio aparelho (bloqueio de tela, criptografia do sistema, etc.). O app não registra senhas, tokens ou informações sensíveis em logs.',
+          text: 'Como os dados do jogo permanecem no dispositivo, a segurança deles depende das proteções do próprio aparelho (bloqueio de tela, criptografia do sistema, etc.). O app não registra senhas, tokens ou informações sensíveis em logs.',
         },
       ],
     },
     {
-      title: '9. Seus direitos e exclusão de dados',
+      title: '11. Seus direitos e exclusão de dados',
       blocks: [
         {
           type: 'paragraph',
-          text: 'Você pode apagar todos os dados do app a qualquer momento, limpando o armazenamento do app nas configurações do Android (Configurações > Apps > Damas Evolution > Armazenamento > Limpar dados) ou desinstalando o aplicativo. No Windows, desinstale o app em Configurações > Aplicativos; se restarem dados do app na sua conta de usuário, você pode apagá-los manualmente. Como não mantemos dados em servidores, não há nada a ser excluído do nosso lado.',
+          text: 'Você pode apagar todos os dados do app a qualquer momento. Como o Desenvolvedor não mantém dados em servidores, não há nada a ser excluído do lado dele.',
+        },
+        {
+          type: 'list',
+          items: [
+            '**Android:** limpe o armazenamento do app (Configurações > Apps > Damas Evolution > Armazenamento > Limpar dados) ou desinstale o aplicativo.',
+            '**Windows:** desinstalar o aplicativo não remove os dados locais. Para apagá-los, exclua o arquivo damas_evolution.sqlite da sua pasta Documentos e a pasta %APPDATA%\\dev.leankar\\damas_evolution.',
+            '**Anúncios:** retire o consentimento em Configurações > Anúncios. Os dados coletados pelos provedores de anúncios (seção 4) não ficam com o Desenvolvedor; por isso, para pedir **acesso, exclusão ou oposição** a esses dados, use os canais de privacidade da Unity descritos em https://unity.com/legal/privacy-policy (e, para residentes nos EUA, também em https://unity.com/legal/do-not-sell-my-personal-information). Se precisar de ajuda para encontrar o canal certo, escreva para **{email}**. Você também pode redefinir ou excluir o identificador de publicidade do seu aparelho (seção 5).',
+          ],
         },
       ],
     },
     {
-      title: '10. Alterações nesta política',
+      title: '12. Alterações nesta política',
       blocks: [
         {
           type: 'paragraph',
@@ -120,7 +168,7 @@ export const privacyPt: PrivacyPolicy = {
       ],
     },
     {
-      title: '11. Contato',
+      title: '13. Contato',
       blocks: [
         {
           type: 'paragraph',

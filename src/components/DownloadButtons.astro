@@ -18,17 +18,27 @@ const { download } = getDictionary(locale);
     url={site.googlePlayUrl}
     comingSoon={download.comingSoon}
   />
-  <DownloadButton
-    label={download.windows}
-    url={site.windowsStoreUrl}
-    comingSoon={download.comingSoon}
-  />
+  {site.windowsStoreUrl ? (
+    <DownloadButton
+      label={download.windows}
+      url={site.windowsStoreUrl}
+      comingSoon={download.comingSoon}
+    />
+  ) : (
+    <p class="download-buttons__note">{download.windowsSoon}</p>
+  )}
 </div>
 
 <style>
   .download-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs);
+    align-items: center;
+    gap: var(--space-xs) var(--space-m);
+  }
+
+  .download-buttons__note {
+    color: var(--color-text-muted);
+    font-weight: 600;
   }
 </style>

@@ -2,10 +2,10 @@ export const pt = {
   tagline: 'Desafie sua estratégia',
   meta: {
     homeDescription:
-      'Jogo de damas brasileiras para celular e Windows. Jogue contra a IA em três níveis ou em dois no mesmo aparelho. Sem anúncios, sem conta, funciona offline.',
+      'Jogo de damas brasileiras para Android, com versão para Windows em breve. Jogue contra a IA em três níveis ou em dois no mesmo aparelho. Sem conta, funciona offline.',
     privacyTitle: 'Política de Privacidade',
     privacyDescription:
-      'O Damas Evolution não coleta, não transmite e não compartilha dados pessoais.',
+      'Como o Damas Evolution trata seus dados: sem conta, histórico só no aparelho e anúncios no Android só se você aceitar.',
     rulesTitle: 'Regras das damas brasileiras',
     rulesDescription:
       'Como se joga damas brasileiras: movimento, captura obrigatória, lei da maioria, dama voadora e empate.',
@@ -29,6 +29,7 @@ export const pt = {
     googlePlay: 'Google Play',
     windows: 'Windows',
     comingSoon: 'Em breve',
+    windowsSoon: 'Versão para Windows em breve.',
     title: 'Onde baixar',
     soon: 'Em breve para Android e Windows.',
     available: 'Para Android e Windows.',
@@ -74,7 +75,10 @@ export const pt = {
     boardLabel: 'Um tabuleiro com uma peça vermelha prestes a capturar duas azuis em sequência.',
   },
   facts: {
-    noAds: { title: 'Sem anúncios', text: 'Nada entre uma partida e outra.' },
+    localHistory: {
+      title: 'Histórico no aparelho',
+      text: 'Suas partidas ficam guardadas só no seu aparelho.',
+    },
     noAccount: { title: 'Sem conta', text: 'Abriu, jogou. Sem cadastro, sem login.' },
     offline: { title: 'Funciona offline', text: 'Não precisa de internet para jogar.' },
     languages: { title: '5 idiomas', text: 'Português, inglês, espanhol, francês e italiano.' },
@@ -146,16 +150,16 @@ export const pt = {
       byDifficulty: 'Desempenho por dificuldade',
       recent: 'Partidas recentes',
     },
-    note: 'Tudo fica só no seu aparelho. Nada é enviado, e você pode limpar o histórico quando quiser.',
+    note: 'O histórico fica só no seu aparelho e você pode limpá-lo quando quiser.',
   },
   privacySection: {
-    title: 'Nada sai do seu aparelho.',
-    lead: 'O Damas Evolution não pede que você crie conta, não mostra anúncios e não coleta dados. Nem precisa de internet para jogar.',
+    title: 'Jogue sem cadastro.',
+    lead: 'O Damas Evolution não tem conta nem login e funciona offline. O histórico das partidas fica só no seu aparelho. No Android há anúncios, mas eles só aparecem se você aceitar, e dá para desligar nas Configurações. No Windows não há anúncios.',
     items: {
       noAccount: 'Sem conta nem login.',
-      noAds: 'Sem anúncios.',
-      noTracking: 'Sem análise de uso, sem rastreamento.',
+      localHistory: 'Histórico só no aparelho.',
       offline: 'Funciona offline.',
+      ads: 'Anúncios no Android só se você aceitar.',
     },
     siteNote:
       'Este site também não usa cookies nem scripts de terceiros, então não há banner de consentimento.',
@@ -262,7 +266,11 @@ export const pt = {
       },
       draw: {
         title: 'Empate',
-        text: 'Se passam 40 jogadas seguidas sem progresso, a partida termina empatada. Duas damas, uma de cada lado, sem nada para capturar, costumam chegar a esse ponto.',
+        text: 'A partida termina empatada em três casos. O primeiro: cada jogador faz 20 lances só com damas, sem nenhuma captura e sem mexer em peça comum. Duas damas, uma de cada lado, sem nada para capturar, costumam chegar a esse ponto.',
+        repetition:
+          'O segundo: a mesma posição, com o mesmo jogador a jogar, aparece pela terceira vez. Não precisa ser em sequência.',
+        shortEndings:
+          'O terceiro: um final curto que não se resolve a tempo. Dama contra dama empata em 2 lances de cada jogador. Duas damas contra uma, dama e peça comum contra dama, dama e peça comum contra dama e peça comum, e duas damas contra duas têm limite de 5 lances de cada jogador. O mesmo vale para três peças, com pelo menos uma dama, contra uma dama sozinha na grande diagonal.',
         scene:
           'Uma dama vermelha em a1 e uma dama azul em f6, cada uma numa ponta da mesma diagonal. Nenhuma das duas consegue capturar a outra.',
       },

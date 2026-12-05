@@ -14,6 +14,6 @@ const policies: Record<Locale, PrivacyPolicy> = {
   it: privacyIt,
 };
 
-export const privacyUpdatedIso = '2026-09-23';
+export const privacyUpdatedIso = '2026-10-20';
 
 export const getPrivacyPolicy = (locale: Locale): PrivacyPolicy => policies[locale];

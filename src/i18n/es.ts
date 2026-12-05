@@ -4,9 +4,10 @@ export const es: Dictionary = {
   tagline: 'Desafía tu estrategia',
   meta: {
     homeDescription:
-      'Damas brasileñas para móvil y Windows. Juega contra la IA en tres niveles o dos jugadores en el mismo dispositivo. Sin anuncios, sin cuenta, funciona sin conexión.',
+      'Damas brasileñas para Android, con versión para Windows próximamente. Juega contra la IA en tres niveles o dos jugadores en el mismo dispositivo. Sin cuenta, funciona sin conexión.',
     privacyTitle: 'Política de Privacidad',
-    privacyDescription: 'Damas Evolution no recopila, no transmite y no comparte datos personales.',
+    privacyDescription:
+      'Cómo trata Damas Evolution tus datos: sin cuenta, historial solo en tu dispositivo y anuncios en Android solo si los aceptas.',
     rulesTitle: 'Reglas de las damas brasileñas',
     rulesDescription:
       'Cómo se juegan las damas brasileñas: movimiento, captura obligatoria, ley de la mayoría, dama voladora y empate.',
@@ -31,6 +32,7 @@ export const es: Dictionary = {
     googlePlay: 'Google Play',
     windows: 'Windows',
     comingSoon: 'Próximamente',
+    windowsSoon: 'Versión para Windows próximamente.',
     title: 'Dónde descargarlo',
     soon: 'Próximamente para Android y Windows.',
     available: 'Para Android y Windows.',
@@ -77,7 +79,10 @@ export const es: Dictionary = {
     boardLabel: 'Un tablero con una ficha roja a punto de capturar dos azules seguidas.',
   },
   facts: {
-    noAds: { title: 'Sin anuncios', text: 'Nada entre una partida y otra.' },
+    localHistory: {
+      title: 'Historial en tu dispositivo',
+      text: 'Tus partidas se guardan solo en tu dispositivo.',
+    },
     noAccount: { title: 'Sin cuenta', text: 'Abres y juegas. Sin registro ni inicio de sesión.' },
     offline: { title: 'Funciona sin conexión', text: 'No necesitas internet para jugar.' },
     languages: { title: '5 idiomas', text: 'Portugués, inglés, español, francés e italiano.' },
@@ -151,16 +156,16 @@ export const es: Dictionary = {
       byDifficulty: 'Rendimiento por dificultad',
       recent: 'Partidas recientes',
     },
-    note: 'Todo queda solo en tu dispositivo. No se envía nada y puedes borrar el historial cuando quieras.',
+    note: 'El historial queda solo en tu dispositivo y puedes borrarlo cuando quieras.',
   },
   privacySection: {
-    title: 'Nada sale de tu dispositivo.',
-    lead: 'Damas Evolution no te pide crear una cuenta, no muestra anuncios y no recopila datos. Ni siquiera necesita internet para jugar.',
+    title: 'Juega sin registrarte.',
+    lead: 'Damas Evolution no tiene cuenta ni inicio de sesión y funciona sin conexión. El historial de partidas queda solo en tu dispositivo. En Android hay anuncios, pero solo aparecen si los aceptas y puedes desactivarlos en Ajustes. En Windows no hay anuncios.',
     items: {
       noAccount: 'Sin cuenta ni inicio de sesión.',
-      noAds: 'Sin anuncios.',
-      noTracking: 'Sin análisis de uso ni rastreo.',
+      localHistory: 'Historial solo en tu dispositivo.',
       offline: 'Funciona sin conexión.',
+      ads: 'Anuncios en Android solo si los aceptas.',
     },
     siteNote:
       'Este sitio web tampoco usa cookies ni scripts de terceros, así que no hay banner de consentimiento.',
@@ -268,7 +273,11 @@ export const es: Dictionary = {
       },
       draw: {
         title: 'Empate',
-        text: 'Si pasan 40 jugadas seguidas sin progreso, la partida termina en empate. Dos damas, una de cada bando, sin nada que capturar, suelen acabar así.',
+        text: 'La partida termina en empate en tres casos. El primero: cada jugador hace 20 jugadas solo con damas, sin ninguna captura y sin mover una ficha común. Dos damas, una de cada bando, sin nada que capturar, suelen acabar así.',
+        repetition:
+          'El segundo: la misma posición, con el mismo jugador a mover, aparece por tercera vez. No tiene que ser seguida.',
+        shortEndings:
+          'El tercero: un final corto que no se resuelve a tiempo. Dama contra dama es empate a las 2 jugadas de cada jugador. Dos damas contra una, dama y ficha común contra dama, dama y ficha común contra dama y ficha común, y dos damas contra dos tienen un límite de 5 jugadas de cada jugador. Lo mismo vale para tres piezas, al menos una de ellas dama, contra una dama sola en la diagonal principal.',
         scene:
           'Una dama roja en a1 y una dama azul en f6, cada una en un extremo de la misma diagonal. Ninguna de las dos puede capturar a la otra.',
       },

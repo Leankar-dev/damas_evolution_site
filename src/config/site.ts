@@ -16,8 +16,8 @@ export const site: SiteConfig = {
   signature: 'by leankar.dev',
   email: 'leankar.dev@gmail.com',
   developerUrl: 'https://leankar.dev',
-  appVersion: '1.0.0',
+  appVersion: '1.1.0',
   copyrightYear: 2026,
-  googlePlayUrl: null,
+  googlePlayUrl: 'https://play.google.com/store/apps/details?id=dev.leankar.damas_evolution',
   windowsStoreUrl: null,
 };

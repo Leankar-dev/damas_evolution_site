@@ -4,9 +4,10 @@ export const en: Dictionary = {
   tagline: 'Challenge your strategy',
   meta: {
     homeDescription:
-      'Brazilian draughts for mobile and Windows. Play against the AI on three levels or with two players on one device. No ads, no account, works offline.',
+      'Brazilian draughts for Android, with a Windows version coming soon. Play against the AI on three levels or with two players on one device. No account, works offline.',
     privacyTitle: 'Privacy Policy',
-    privacyDescription: 'Damas Evolution does not collect, transmit or share personal data.',
+    privacyDescription:
+      'How Damas Evolution handles your data: no account, history only on your device, and ads on Android only if you accept.',
     rulesTitle: 'Brazilian draughts rules',
     rulesDescription:
       'How to play Brazilian draughts: movement, mandatory capture, the majority rule, flying kings and draws.',
@@ -30,6 +31,7 @@ export const en: Dictionary = {
     googlePlay: 'Google Play',
     windows: 'Windows',
     comingSoon: 'Coming soon',
+    windowsSoon: 'Windows version coming soon.',
     title: 'Where to get it',
     soon: 'Coming soon for Android and Windows.',
     available: 'For Android and Windows.',
@@ -75,7 +77,10 @@ export const en: Dictionary = {
     boardLabel: 'A board with a red piece about to capture two blue pieces in a row.',
   },
   facts: {
-    noAds: { title: 'No ads', text: 'Nothing between one match and the next.' },
+    localHistory: {
+      title: 'History on your device',
+      text: 'Your matches stay saved only on your device.',
+    },
     noAccount: { title: 'No account', text: 'Open it and play. No sign-up, no login.' },
     offline: { title: 'Works offline', text: 'No internet needed to play.' },
     languages: { title: '5 languages', text: 'Portuguese, English, Spanish, French and Italian.' },
@@ -149,16 +154,16 @@ export const en: Dictionary = {
       byDifficulty: 'Performance by difficulty',
       recent: 'Recent matches',
     },
-    note: 'It all stays on your device. Nothing is sent anywhere, and you can clear the history whenever you want.',
+    note: 'The history stays only on your device and you can clear it whenever you want.',
   },
   privacySection: {
-    title: 'Nothing leaves your device.',
-    lead: 'Damas Evolution doesn’t ask you to create an account, doesn’t show ads and doesn’t collect data. It doesn’t even need the internet to play.',
+    title: 'Play without signing up.',
+    lead: 'Damas Evolution has no account or login and works offline. Your match history stays only on your device. On Android there are ads, but they only appear if you accept, and you can turn them off in Settings. On Windows there are no ads.',
     items: {
       noAccount: 'No account or login.',
-      noAds: 'No ads.',
-      noTracking: 'No usage analytics, no tracking.',
+      localHistory: 'History only on your device.',
       offline: 'Works offline.',
+      ads: 'Ads on Android only if you accept.',
     },
     siteNote:
       'This website doesn’t use cookies or third-party scripts either, so there is no consent banner.',
@@ -265,7 +270,11 @@ export const en: Dictionary = {
       },
       draw: {
         title: 'Drawing',
-        text: 'If 40 moves in a row pass without progress, the game is drawn. Two kings, one per side, with nothing to capture, tend to end up there.',
+        text: 'The game ends in a draw in three cases. First: each player makes 20 moves using only kings, with no capture and no regular piece moved. Two kings, one per side, with nothing to capture, tend to end up there.',
+        repetition:
+          'Second: the same position, with the same player to move, appears for the third time. It doesn’t have to be in a row.',
+        shortEndings:
+          'Third: a short endgame that isn’t settled in time. King against king is a draw after 2 moves by each player. Two kings against one, king and regular piece against king, king and regular piece against king and regular piece, and two kings against two are limited to 5 moves by each player. The same goes for three pieces, at least one of them a king, against a lone king on the main diagonal.',
         scene:
           'A red king on a1 and a blue king on f6, each at one end of the same diagonal. Neither can capture the other.',
       },

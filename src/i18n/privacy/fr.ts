@@ -3,7 +3,7 @@ import type { PrivacyPolicy } from './types';
 export const privacyFr: PrivacyPolicy = {
   title: 'Politique de Confidentialité — Damas Evolution',
   updatedLabel: 'Dernière mise à jour :',
-  updatedDate: '23 septembre 2026',
+  updatedDate: '20 octobre 2026',
   intro: [
     "Cette Politique de Confidentialité décrit comment l'application **Damas Evolution** (« app », « nous »), développée par **Leankar.dev** (« Développeur »), traite les informations des utilisateurs. Elle s'applique à l'app sur Android et Windows et au site web de Damas Evolution. En utilisant l'app ou le site web, vous acceptez cette politique.",
   ],
@@ -13,21 +13,29 @@ export const privacyFr: PrivacyPolicy = {
       blocks: [
         {
           type: 'paragraph',
-          text: "Damas Evolution **ne collecte, ne transmet et ne partage aucune donnée personnelle**. L'app fonctionne entièrement hors ligne et toutes les informations que vous générez restent exclusivement sur votre appareil. Le site web ne collecte pas non plus de données personnelles (voir la section 5).",
+          text: "Damas Evolution fonctionne sans inscription et peut se jouer hors ligne. Le Développeur **n'exploite pas de serveurs et ne collecte ni ne reçoit vos données personnelles**. Tout ce que le jeu enregistre lui-même (historique des parties et préférences) reste exclusivement sur votre appareil.",
+        },
+        {
+          type: 'paragraph',
+          text: "La version **Android** affiche des publicités (bannière et interstitielle) fournies par **Unity LevelPlay** et par des réseaux publicitaires partenaires, **uniquement si vous acceptez** sur l'écran de consentement. Lorsque des publicités sont affichées, ces fournisseurs peuvent collecter et traiter des données de votre appareil selon leurs propres politiques de confidentialité (section 4). Si vous refusez, le jeu fonctionne normalement, simplement sans publicités.",
+        },
+        {
+          type: 'paragraph',
+          text: 'Le site web de Damas Evolution ne collecte pas non plus de données personnelles (voir la section 7).',
         },
       ],
     },
     {
-      title: '2. Données que nous NE collectons PAS',
+      title: '2. Données que le Développeur NE collecte PAS',
       blocks: [
         {
           type: 'list',
           items: [
             "Nous n'exigeons ni inscription, ni connexion, ni compte utilisateur.",
             'Nous ne collectons ni nom, ni e-mail, ni numéro de téléphone, ni localisation, ni contacts, ni photos, ni fichiers, ni aucune autre donnée personnelle.',
-            "Nous ne collectons ni identifiant publicitaire ni identifiant de l'appareil.",
-            "Nous n'utilisons aucun service tiers d'analyse (analytics), de rapport de plantage, de publicité ou de suivi.",
-            "Nous ne vendons, ne louons ni ne partageons d'informations avec des tiers.",
+            "Nous n'utilisons aucun service propre d'analyse (analytics) ni de rapport de plantage.",
+            "Le Développeur ne reçoit ni ne conserve d'identifiant publicitaire ni d'identifiant de l'appareil. Les fournisseurs de publicités décrits à la section 4 peuvent y accéder, uniquement si vous y consentez.",
+            "Nous ne vendons, ne louons ni ne partageons d'informations personnelles avec des tiers.",
           ],
         },
       ],
@@ -44,25 +52,57 @@ export const privacyFr: PrivacyPolicy = {
           items: [
             "**Historique des parties :** mode de jeu (contre l'IA ou multijoueur local), gagnant, nombre total de coups, niveau de difficulté de l'IA et date/heure de la partie. Ces données alimentent l'écran des statistiques.",
             "**Préférences :** niveau de difficulté de l'IA, son activé/désactivé, utilisation du plateau 3D et langue.",
+            '**Choix concernant les publicités (Android) :** si vous avez accepté ou refusé les publicités et la version du texte de consentement affiché.',
           ],
         },
         {
           type: 'paragraph',
-          text: 'Ces données **ne quittent jamais votre appareil** et ne sont pas accessibles au Développeur.',
+          text: "Ces données **ne quittent jamais votre appareil** à l'initiative du Développeur et ne lui sont pas accessibles.",
         },
       ],
     },
     {
-      title: '4. Autorisations',
+      title: '4. Publicités et services tiers (Android)',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            "Les publicités n'existent que dans la version Android. La version Windows n'affiche pas de publicités.",
+            'Les publicités sont intermédiées par **Unity LevelPlay** (Unity Technologies) et affichées par des réseaux publicitaires partenaires. Le Développeur ne contrôle pas la collecte effectuée par ces tiers.',
+            "Lorsque les publicités sont actives, l'app se connecte à Internet et ces fournisseurs peuvent collecter et traiter des données telles que l'identifiant publicitaire Android, l'adresse IP et la localisation approximative estimée à partir de celle-ci, des informations sur l'appareil et le système, des données de diagnostic technique du service publicitaire, ainsi que des données sur l'affichage et l'interaction avec les publicités (impressions et clics). Ils utilisent ces données pour diffuser et mesurer les publicités, à des fins d'analyse, pour les protéger contre la fraude et en garantir la sécurité et, si vous y avez consenti, les personnaliser.",
+            "Le traitement effectué par ces fournisseurs suit leurs propres politiques. Politique de confidentialité d'Unity (LevelPlay) : https://unity.com/legal/privacy-policy",
+            "Les publicités peuvent ouvrir des pages d'annonceurs ou des boutiques d'applications en dehors de l'app.",
+          ],
+        },
+      ],
+    },
+    {
+      title: '5. Consentement et vos choix',
+      blocks: [
+        {
+          type: 'list',
+          items: [
+            "La première fois que vous ouvrez l'app sur Android, nous affichons un écran demandant votre consentement aux publicités et à l'utilisation des données publicitaires. Nous le demandons à tous les utilisateurs.",
+            "**Si vous refusez**, les publicités ne sont pas chargées, le service publicitaire n'est même pas démarré et le jeu fonctionne normalement.",
+            "**Si vous acceptez**, les publicités commencent à s'afficher.",
+            "Vous pouvez modifier ce choix à tout moment dans **Paramètres > Publicités**. Lorsque vous le désactivez, les publicités cessent immédiatement de s'afficher et le service publicitaire n'est pas démarré aux ouvertures suivantes. Le retrait du consentement n'affecte pas le traitement effectué avant celui-ci.",
+            'Si le texte de consentement change de manière significative, nous vous le demanderons de nouveau.',
+            "Sur Android, vous pouvez aussi réinitialiser ou supprimer l'identifiant publicitaire et limiter la personnalisation des publicités dans les paramètres de l'appareil (généralement dans Paramètres > Confidentialité > Annonces, ou Google > Annonces ; le chemin varie selon le fabricant).",
+          ],
+        },
+      ],
+    },
+    {
+      title: '6. Autorisations et Internet',
       blocks: [
         {
           type: 'paragraph',
-          text: "L'app ne demande aucune autorisation sensible d'Android ni de Windows (comme l'appareil photo, le microphone, la localisation, les contacts ou le stockage externe). L'app ne nécessite pas d'accès à Internet pour jouer.",
+          text: "L'app ne demande aucune autorisation sensible d'Android ni de Windows (comme l'appareil photo, le microphone, la localisation, les contacts ou le stockage externe). Sur Android, elle n'utilise que des autorisations courantes : l'accès à Internet et à l'état du réseau, pour afficher les publicités, et l'autorisation d'identifiant publicitaire (AD_ID), qui permet aux fournisseurs de publicités d'accéder à cet identifiant si vous y avez consenti. Le jeu **ne nécessite pas d'accès à Internet** pour être joué ; Internet n'est utilisé que pour les publicités.",
         },
       ],
     },
     {
-      title: '5. Site web',
+      title: '7. Site web',
       blocks: [
         {
           type: 'paragraph',
@@ -75,7 +115,7 @@ export const privacyFr: PrivacyPolicy = {
       ],
     },
     {
-      title: '6. Liens externes',
+      title: '8. Liens externes',
       blocks: [
         {
           type: 'paragraph',
@@ -84,34 +124,42 @@ export const privacyFr: PrivacyPolicy = {
       ],
     },
     {
-      title: '7. Enfants',
+      title: '9. Enfants',
       blocks: [
         {
           type: 'paragraph',
-          text: "L'app ne collecte aucune donnée personnelle d'aucun utilisateur, y compris des enfants et des adolescents. En l'absence de collecte, nous ne stockons ni ne traitons de données de mineurs.",
+          text: "L'app est destinée aux personnes de **13 ans ou plus** et ne s'adresse pas aux enfants de moins de 13 ans. Le Développeur ne collecte pas sciemment de données d'enfants de moins de 13 ans et le jeu lui-même ne collecte de données personnelles d'aucun utilisateur. Dans certains pays, l'âge minimum pour consentir est supérieur à 13 ans : si vous n'avez pas encore l'âge de consentir dans votre pays, demandez l'accord d'un parent ou tuteur ou refusez les publicités. Si vous êtes le responsable d'un enfant de moins de 13 ans ayant utilisé l'app, contactez-nous (section 13) ou effacez les données de l'app.",
         },
       ],
     },
     {
-      title: '8. Sécurité',
+      title: '10. Sécurité',
       blocks: [
         {
           type: 'paragraph',
-          text: "Les données restant sur l'appareil, leur sécurité dépend des protections de l'appareil lui-même (verrouillage de l'écran, chiffrement du système, etc.). L'app n'enregistre pas de mots de passe, de jetons ou d'informations sensibles dans les journaux.",
+          text: "Les données du jeu restant sur l'appareil, leur sécurité dépend des protections de l'appareil lui-même (verrouillage de l'écran, chiffrement du système, etc.). L'app n'enregistre pas de mots de passe, de jetons ou d'informations sensibles dans les journaux.",
         },
       ],
     },
     {
-      title: '9. Vos droits et suppression des données',
+      title: '11. Vos droits et suppression des données',
       blocks: [
         {
           type: 'paragraph',
-          text: "Vous pouvez supprimer toutes les données de l'app à tout moment en effaçant le stockage de l'app dans les paramètres d'Android (Paramètres > Applications > Damas Evolution > Stockage > Effacer les données) ou en désinstallant l'application. Sous Windows, désinstallez l'app dans Paramètres > Applications ; s'il reste des données de l'app dans votre compte utilisateur, vous pouvez les supprimer manuellement. Comme nous ne conservons aucune donnée sur des serveurs, il n'y a rien à supprimer de notre côté.",
+          text: "Vous pouvez supprimer toutes les données de l'app à tout moment. Comme le Développeur ne conserve aucune donnée sur des serveurs, il n'y a rien à supprimer de son côté.",
+        },
+        {
+          type: 'list',
+          items: [
+            "**Android :** effacez le stockage de l'app (Paramètres > Applications > Damas Evolution > Stockage > Effacer les données) ou désinstallez l'application.",
+            "**Windows :** la désinstallation de l'application ne supprime pas les données locales. Pour les effacer, supprimez le fichier damas_evolution.sqlite de votre dossier Documents et le dossier %APPDATA%\\dev.leankar\\damas_evolution.",
+            "**Publicités :** retirez votre consentement dans Paramètres > Publicités. Les données collectées par les fournisseurs de publicités (section 4) ne sont pas conservées par le Développeur ; pour demander **l'accès, l'effacement ou l'opposition** concernant ces données, utilisez les canaux de confidentialité d'Unity décrits sur https://unity.com/legal/privacy-policy (et, pour les résidents des États-Unis, aussi sur https://unity.com/legal/do-not-sell-my-personal-information). Si vous avez besoin d'aide pour trouver le bon canal, écrivez à **{email}**. Vous pouvez aussi réinitialiser ou supprimer l'identifiant publicitaire de votre appareil (section 5).",
+          ],
         },
       ],
     },
     {
-      title: '10. Modifications de cette politique',
+      title: '12. Modifications de cette politique',
       blocks: [
         {
           type: 'paragraph',
@@ -120,7 +168,7 @@ export const privacyFr: PrivacyPolicy = {
       ],
     },
     {
-      title: '11. Contact',
+      title: '13. Contact',
       blocks: [
         {
           type: 'paragraph',
