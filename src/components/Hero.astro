@@ -1,9 +1,8 @@
 ---
 import DownloadButtons from './DownloadButtons.astro';
 import Button from './Button.astro';
-import MiniBoard from './MiniBoard.astro';
+import LoopFrame from './LoopFrame.astro';
 import Section from './Section.astro';
-import { heroScene } from '../config/scenes';
 import { getDictionary } from '../i18n';
 import type { Locale } from '../i18n/config';
 
@@ -29,8 +28,14 @@ const t = getDictionary(locale);
         </Button>
       </div>
     </div>
-    <div class="hero__board">
-      <MiniBoard scene={heroScene} label={t.hero.boardLabel} loading="eager" glowKings />
+    <div class="hero__stage">
+      <LoopFrame
+        name="chain-capture"
+        {locale}
+        alt={t.hero.boardLabel}
+        sizes="(min-width: 60rem) 18rem, 70vw"
+        priority
+      />
     </div>
   </div>
 </Section>
@@ -67,10 +72,10 @@ const t = getDictionary(locale);
     gap: var(--space-s) var(--space-m);
   }
 
-  .hero__board {
-    width: min(100%, 32rem);
-    margin-inline: auto;
-    padding: 0.35rem;
+  .hero__stage {
+    --device-width: 17rem;
+    display: grid;
+    justify-items: center;
   }
 
   @media (prefers-reduced-motion: no-preference) {

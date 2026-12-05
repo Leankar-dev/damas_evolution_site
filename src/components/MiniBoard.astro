@@ -6,11 +6,10 @@ interface Props {
   scene: Scene;
   label: string;
   animated?: boolean;
-  glowKings?: boolean;
   loading?: 'eager' | 'lazy';
 }
 
-const { scene, label, animated = false, glowKings = false, loading = 'lazy' } = Astro.props;
+const { scene, label, animated = false, loading = 'lazy' } = Astro.props;
 
 const center = ([row, col]: Cell): [number, number] => [col + 0.5, row + 0.5];
 const trim = (from: [number, number], to: [number, number], amount: number): [number, number] => {
@@ -63,7 +62,7 @@ const styleFor = (piece: Scene['pieces'][number]) => {
 ---
 
 <div
-  class:list={['mini-board', glowKings && 'mini-board--glow']}
+  class="mini-board"
   role="img"
   aria-label={label}
   data-animated={animated ? 'true' : undefined}
@@ -80,7 +79,6 @@ const styleFor = (piece: Scene['pieces'][number]) => {
             moving && 'mini-piece--moving',
             piece.vanishAt !== undefined && 'mini-piece--captured',
             piece.ghost && 'mini-piece--ghost',
-            piece.king && 'mini-piece--king',
           ]}
           style={styleFor(piece)}
         >
@@ -300,22 +298,6 @@ const styleFor = (piece: Scene['pieces'][number]) => {
 
   .mini-piece--ghost {
     opacity: 0.55;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .mini-board--glow .mini-piece--king .mini-piece__face {
-      animation: king-breath 4s ease-in-out infinite;
-    }
-  }
-
-  @keyframes king-breath {
-    0%,
-    100% {
-      filter: drop-shadow(0 0 0.15rem rgb(255 215 0 / 0.25));
-    }
-    50% {
-      filter: drop-shadow(0 0 0.55rem rgb(255 215 0 / 0.75));
-    }
   }
 
   .mini-board[data-state='ready'] .mini-piece {

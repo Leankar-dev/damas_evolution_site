@@ -67,20 +67,26 @@ export const es: Dictionary = {
   sound: {
     playCapture: 'Escuchar el sonido de una captura',
   },
+  inside: {
+    title: 'El juego por dentro',
+    aiLoopLabel:
+      'Grabación de la app: la elección del nivel de dificultad y las primeras jugadas contra la IA.',
+  },
   hero: {
     title: 'Damas brasileñas, con las reglas de verdad.',
     subtitle:
       'Captura obligatoria, ley de la mayoría, dama voladora. Juega contra la IA o con un amigo en el mismo dispositivo.',
     seeHowItWorks: 'Ver cómo funciona',
-    boardLabel: 'Un tablero con una ficha roja a punto de capturar dos azules seguidas.',
+    boardLabel:
+      'Grabación de una partida en la app: una dama roja captura tres fichas azules seguidas.',
   },
   facts: {
-    localHistory: {
-      title: 'Historial en tu dispositivo',
-      text: 'Tus partidas se guardan solo en tu dispositivo.',
-    },
     noAccount: { title: 'Sin cuenta', text: 'Abres y juegas. Sin registro ni inicio de sesión.' },
     offline: { title: 'Funciona sin conexión', text: 'No necesitas internet para jugar.' },
+    rules: {
+      title: 'Reglas brasileñas',
+      text: 'Captura obligatoria, ley de la mayoría y dama voladora.',
+    },
     languages: { title: '5 idiomas', text: 'Portugués, inglés, español, francés e italiano.' },
   },
   howTo: {
@@ -143,25 +149,15 @@ export const es: Dictionary = {
     title: 'Tus estadísticas',
     intro:
       'Cada partida se convierte en un número: la app guarda el historial y muestra cómo estás jugando.',
-    items: {
-      played: 'Partidas jugadas, victorias, derrotas y empates',
-      winRate: 'Tasa de victorias',
-      averageMoves: 'Promedio de jugadas',
-      streaks: 'Racha actual y mejor racha',
-      byMode: 'Partidas por modo',
-      byDifficulty: 'Rendimiento por dificultad',
-      recent: 'Partidas recientes',
-    },
     note: 'El historial queda solo en tu dispositivo y puedes borrarlo cuando quieras.',
   },
   privacySection: {
     title: 'Juega sin registrarte.',
-    lead: 'Damas Evolution no tiene cuenta ni inicio de sesión y funciona sin conexión. El historial de partidas queda solo en tu dispositivo. En Android hay anuncios, pero solo aparecen si los aceptas y puedes desactivarlos en Ajustes.',
+    lead: 'En Android hay anuncios, pero solo aparecen si los aceptas y puedes desactivarlos en Ajustes.',
     items: {
       noAccount: 'Sin cuenta ni inicio de sesión.',
       localHistory: 'Historial solo en tu dispositivo.',
       offline: 'Funciona sin conexión.',
-      ads: 'Anuncios en Android solo si los aceptas.',
     },
     siteNote:
       'Este sitio web tampoco usa cookies ni scripts de terceros, así que no hay banner de consentimiento.',

@@ -1,0 +1,90 @@
+---
+import DeviceFrame from './DeviceFrame.astro';
+import Figure from './Figure.astro';
+import { getLoop, type LoopName } from '../assets/loops';
+import { getDictionary } from '../i18n';
+import { defaultLocale, type Locale } from '../i18n/config';
+
+interface Props {
+  name: LoopName;
+  locale: Locale;
+  alt: string;
+  sizes?: string;
+  priority?: boolean;
+}
+
+const { name, locale, alt, sizes, priority } = Astro.props;
+const loop = getLoop(name);
+const caption =
+  locale === defaultLocale ? undefined : getDictionary(locale).a11y.screenInPortuguese;
+---
+
+<Figure {caption}>
+  <DeviceFrame screen={loop.poster} {alt} {sizes} {priority}>
+    <video
+      class="game-loop"
+      muted
+      loop
+      playsinline
+      preload="none"
+      tabindex="-1"
+      aria-hidden="true"
+      data-game-loop
+    >
+      <source src={loop.webm} type="video/webm" />
+      <source src={loop.mp4} type="video/mp4" />
+    </video>
+  </DeviceFrame>
+</Figure>
+
+<script>
+  const videos = document.querySelectorAll<HTMLVideoElement>('[data-game-loop]');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  if (motion.matches && videos.length > 0) {
+    const start = () => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            if (!(video instanceof HTMLVideoElement)) return;
+            if (entry.isIntersecting) {
+              video.play().then(
+                () => {
+                  video.dataset.playing = 'true';
+                },
+                () => undefined,
+              );
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.25 },
+      );
+      videos.forEach((video) => observer.observe(video));
+    };
+
+    if (document.readyState === 'complete') {
+      start();
+    } else {
+      window.addEventListener('load', start, { once: true });
+    }
+  }
+</script>
+
+<style>
+  .game-loop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .game-loop[data-playing='true'] {
+    opacity: 1;
+  }
+</style>

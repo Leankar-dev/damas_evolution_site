@@ -27,6 +27,7 @@ const { screen, alt, sizes = '(min-width: 48rem) 20rem, 70vw', priority = false 
         fetchpriority={priority ? 'high' : 'auto'}
         decoding="async"
       />
+      <slot />
     </div>
   </div>
 </div>
@@ -46,6 +47,7 @@ const { screen, alt, sizes = '(min-width: 48rem) 20rem, 70vw', priority = false 
   }
 
   .device-frame__screen {
+    position: relative;
     overflow: hidden;
     border-radius: 1.9rem;
     background-color: var(--device-screen);

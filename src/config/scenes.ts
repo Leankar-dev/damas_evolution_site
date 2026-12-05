@@ -26,34 +26,6 @@ export interface Scene {
   marks?: readonly SceneMark[];
 }
 
-export const heroScene: Scene = {
-  name: 'hero',
-  rows: 8,
-  cols: 8,
-  route: [
-    [6, 3],
-    [4, 5],
-    [2, 3],
-  ],
-  pieces: [
-    { color: 'red', path: [[6, 3]] },
-    { color: 'red', path: [[7, 0]] },
-    { color: 'red', path: [[7, 4]] },
-    { color: 'red', path: [[6, 5]] },
-    { color: 'red', path: [[5, 0]] },
-    { color: 'red', path: [[4, 7]] },
-    { color: 'red', path: [[7, 6]], king: true },
-    { color: 'blue', path: [[0, 1]] },
-    { color: 'blue', path: [[0, 5]] },
-    { color: 'blue', path: [[1, 2]] },
-    { color: 'blue', path: [[1, 6]] },
-    { color: 'blue', path: [[2, 7]] },
-    { color: 'blue', path: [[3, 4]] },
-    { color: 'blue', path: [[5, 4]] },
-    { color: 'blue', path: [[4, 1]] },
-  ],
-};
-
 const rows = 6;
 const cols = 6;
 

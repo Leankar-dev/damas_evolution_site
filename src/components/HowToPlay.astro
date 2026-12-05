@@ -31,19 +31,37 @@ const steps = [
     </Button>
   </header>
 
-  <ol class="how-to__steps">
-    {steps.map((step) => (
-      <li class="step reveal">
-        <div class="step__copy">
-          <h3>{step.copy.title}</h3>
-          <p>{step.copy.text}</p>
+  <div class="how-to" data-how-to>
+    <fieldset class="steps">
+      <legend class="visually-hidden">{howTo.title}</legend>
+      {steps.map((step, index) => (
+        <div class="step">
+          <input
+            type="radio"
+            name="how-to-step"
+            id={`how-to-${step.key}`}
+            value={step.key}
+            checked={index === 0}
+          />
+          <label for={`how-to-${step.key}`}>
+            <span class="step__number" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span class="step__title">{step.copy.title}</span>
+            <span class="step__text">{step.copy.text}</span>
+          </label>
         </div>
-        <div class="step__board">
+      ))}
+    </fieldset>
+
+    <div class="stage">
+      {steps.map((step) => (
+        <div class="stage__board" data-step={step.key}>
           <MiniBoard scene={howToScenes[step.key]} label={step.copy.scene} animated />
         </div>
-      </li>
-    ))}
-  </ol>
+      ))}
+    </div>
+  </div>
 
   <Button variant="ghost" href={localizedPath(locale, 'rules/')}>
     {howTo.fullRules}
@@ -51,37 +69,49 @@ const steps = [
 </Section>
 
 <script>
-  const boards = document.querySelectorAll<HTMLElement>('.mini-board[data-animated="true"]');
+  const root = document.querySelector<HTMLElement>('[data-how-to]');
   const replay = document.querySelector<HTMLButtonElement>('[data-replay]');
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
-  const play = (board: HTMLElement) => {
-    board.dataset.state = 'ready';
-    void board.offsetWidth;
-    board.dataset.state = 'playing';
-  };
-
-  if (motion.matches && boards.length > 0) {
-    boards.forEach((board) => {
-      board.dataset.state = 'ready';
+  if (root && motion.matches) {
+    const boards = new Map<string, HTMLElement>();
+    root.querySelectorAll<HTMLElement>('.stage__board').forEach((holder) => {
+      const board = holder.querySelector<HTMLElement>('.mini-board');
+      if (board && holder.dataset.step) {
+        board.dataset.state = 'ready';
+        boards.set(holder.dataset.step, board);
+      }
     });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.target instanceof HTMLElement) {
-            play(entry.target);
-            observer.unobserve(entry.target);
+    const current = () => root.querySelector<HTMLInputElement>('input:checked')?.value ?? '';
+
+    const play = (key: string) => {
+      const board = boards.get(key);
+      if (!board) return;
+      board.dataset.state = 'ready';
+      void board.offsetWidth;
+      board.dataset.state = 'playing';
+    };
+
+    root.addEventListener('change', () => play(current()));
+
+    const stage = root.querySelector('.stage');
+    if (stage) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            play(current());
+            observer.disconnect();
           }
-        });
-      },
-      { threshold: 0.6 },
-    );
-    boards.forEach((board) => observer.observe(board));
+        },
+        { threshold: 0.6 },
+      );
+      observer.observe(stage);
+    }
 
     if (replay) {
       replay.hidden = false;
-      replay.addEventListener('click', () => boards.forEach(play));
+      replay.addEventListener('click', () => play(current()));
     }
   }
 </script>
@@ -100,71 +130,133 @@ const steps = [
     margin-bottom: var(--space-2xs);
   }
 
-  .how-to__steps {
+  .how-to {
     display: grid;
     gap: var(--space-l);
-    counter-reset: step;
     margin-bottom: var(--space-m);
   }
 
-  .step {
+  .steps {
     display: grid;
-    gap: var(--space-s);
-    align-content: start;
-    padding: var(--space-m);
-    border: 1px solid var(--color-rule);
+    gap: var(--space-xs);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .step {
+    position: relative;
+  }
+
+  .step input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .step label {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'number title'
+      '. text';
+    column-gap: var(--space-xs);
+    row-gap: var(--space-3xs);
+    align-items: center;
+    padding: var(--space-s) var(--space-m);
+    border: 2px solid var(--color-rule);
     border-radius: var(--radius-l);
     background-color: var(--color-surface);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .step label:hover {
+    border-color: var(--color-line);
+  }
+
+  .step input:checked + label {
+    border-color: var(--color-accent);
     box-shadow: var(--shadow-s);
-    counter-increment: step;
   }
 
-  .step__copy {
+  .step input:focus-visible + label {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .step__number {
+    grid-area: number;
     display: grid;
-    gap: var(--space-2xs);
-  }
-
-  .step__copy h3 {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-  }
-
-  .step__copy h3::before {
-    content: counter(step);
-    display: inline-grid;
-    flex: none;
     place-items: center;
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background-color: var(--color-accent);
-    color: var(--color-button-text);
-    font-family: var(--font-body);
-    font-size: var(--step-0);
+    background-color: var(--color-rule);
+    color: var(--color-text);
     font-weight: 800;
     line-height: 1;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
   }
 
-  .step__board {
-    width: min(100%, 17rem);
+  .step input:checked + label .step__number {
+    background-color: var(--color-accent);
+    color: var(--color-button-text);
+  }
+
+  .step__title {
+    grid-area: title;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .step__text {
+    grid-area: text;
+    color: var(--color-text-muted);
+  }
+
+  .stage {
+    order: -1;
+    justify-self: center;
+    width: min(100%, 24rem);
     padding: 0.35rem;
   }
 
-  @media (min-width: 48rem) {
-    .how-to__steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .stage__board {
+    display: none;
   }
 
-  @media (min-width: 80rem) {
-    .step {
-      grid-template-columns: minmax(0, 1fr) 13rem;
-      align-items: center;
+  .stage__board[data-step='move'],
+  .how-to:has(input[value='capture']:checked) .stage__board[data-step='capture'],
+  .how-to:has(input[value='chain']:checked) .stage__board[data-step='chain'],
+  .how-to:has(input[value='king']:checked) .stage__board[data-step='king'] {
+    display: block;
+  }
+
+  .how-to:has(input:not([value='move']):checked) .stage__board[data-step='move'] {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .how-to {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-2xl);
+      align-items: start;
     }
 
-    .step__board {
-      width: 100%;
+    .stage {
+      order: 0;
+      justify-self: stretch;
+      position: sticky;
+      top: var(--space-m);
+      width: min(100%, 30rem);
     }
   }
 </style>

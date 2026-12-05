@@ -12,12 +12,13 @@ interface Props {
   locale: Locale;
   sizes?: string;
   priority?: boolean;
+  notice?: boolean;
 }
 
-const { name, locale, sizes, priority } = Astro.props;
+const { name, locale, sizes, priority, notice = true } = Astro.props;
 const t = getDictionary(locale);
 const alt = t.screens[toCamelCase(name) as keyof Dictionary['screens']];
-const showsPortuguese = locale !== defaultLocale && !hasScreen(name, locale);
+const showsPortuguese = notice && locale !== defaultLocale && !hasScreen(name, locale);
 ---
 
 <Figure caption={showsPortuguese ? t.a11y.screenInPortuguese : undefined}>

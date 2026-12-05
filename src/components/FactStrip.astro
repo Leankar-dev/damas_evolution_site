@@ -9,7 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const { facts } = getDictionary(locale);
-const items = [facts.noAccount, facts.localHistory, facts.offline, facts.languages];
+const items = [facts.noAccount, facts.offline, facts.rules, facts.languages];
 ---
 
 <Section tone="gold" density="compact">
@@ -27,17 +27,19 @@ const items = [facts.noAccount, facts.localHistory, facts.offline, facts.languag
   .facts {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: var(--space-m) var(--space-l);
-    align-items: start;
+    gap: 0 var(--space-l);
   }
 
   .facts__item {
     display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
     gap: var(--space-3xs);
-    align-content: start;
+    padding-block: var(--space-xs);
   }
 
   .facts__item strong {
+    align-self: end;
     font-family: var(--font-display);
     font-size: var(--step-2);
     line-height: 1.1;

@@ -69,24 +69,29 @@ export const fr: Dictionary = {
   sound: {
     playCapture: 'Écouter le son d’une prise',
   },
+  inside: {
+    title: 'Le jeu de l’intérieur',
+    aiLoopLabel:
+      'Enregistrement de l’app : le choix du niveau de difficulté et les premiers coups contre l’IA.',
+  },
   hero: {
     title: 'Dames brésiliennes, avec les vraies règles.',
     subtitle:
       'Prise obligatoire, loi de la majorité, dame volante. Jouez contre l’IA ou avec un ami sur le même appareil.',
     seeHowItWorks: 'Voir comment ça marche',
     boardLabel:
-      'Un plateau avec un pion rouge sur le point de prendre deux pions bleus à la suite.',
+      'Enregistrement d’une partie dans l’app : une dame rouge prend trois pions bleus à la suite.',
   },
   facts: {
-    localHistory: {
-      title: 'Historique sur l’appareil',
-      text: 'Vos parties restent enregistrées uniquement sur votre appareil.',
-    },
     noAccount: {
       title: 'Sans compte',
       text: 'Vous ouvrez, vous jouez. Ni inscription ni connexion.',
     },
     offline: { title: 'Fonctionne hors ligne', text: 'Pas besoin d’Internet pour jouer.' },
+    rules: {
+      title: 'Règles brésiliennes',
+      text: 'Prise obligatoire, loi de la majorité et dame volante.',
+    },
     languages: { title: '5 langues', text: 'Portugais, anglais, espagnol, français et italien.' },
   },
   howTo: {
@@ -149,25 +154,15 @@ export const fr: Dictionary = {
     title: 'Vos statistiques',
     intro:
       'Chaque partie devient un chiffre : l’app garde l’historique et montre comment vous jouez.',
-    items: {
-      played: 'Parties jouées, victoires, défaites et égalités',
-      winRate: 'Taux de victoire',
-      averageMoves: 'Moyenne de coups',
-      streaks: 'Série actuelle et meilleure série',
-      byMode: 'Parties par mode',
-      byDifficulty: 'Performances par difficulté',
-      recent: 'Parties récentes',
-    },
     note: 'L’historique reste uniquement sur votre appareil et vous pouvez l’effacer quand vous voulez.',
   },
   privacySection: {
     title: 'Jouez sans inscription.',
-    lead: 'Damas Evolution n’a ni compte ni connexion et fonctionne hors ligne. L’historique des parties reste uniquement sur votre appareil. Sur Android, il y a des publicités, mais elles n’apparaissent que si vous acceptez, et vous pouvez les désactiver dans les Paramètres.',
+    lead: 'Sur Android, il y a des publicités, mais elles n’apparaissent que si vous acceptez, et vous pouvez les désactiver dans les Paramètres.',
     items: {
       noAccount: 'Ni compte ni connexion.',
       localHistory: 'Historique uniquement sur l’appareil.',
       offline: 'Fonctionne hors ligne.',
-      ads: 'Publicités sur Android seulement si vous acceptez.',
     },
     siteNote:
       'Ce site n’utilise ni cookies ni scripts tiers non plus, donc pas de bandeau de consentement.',

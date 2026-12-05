@@ -9,12 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const { privacySection: privacy } = getDictionary(locale);
-const items = [
-  privacy.items.noAccount,
-  privacy.items.localHistory,
-  privacy.items.offline,
-  privacy.items.ads,
-];
+const items = [privacy.items.noAccount, privacy.items.localHistory, privacy.items.offline];
 ---
 
 <Section tone="teal" density="roomy" id="privacy" labelledby="privacy-title">

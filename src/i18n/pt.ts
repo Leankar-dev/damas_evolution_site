@@ -64,20 +64,26 @@ export const pt = {
   sound: {
     playCapture: 'Ouvir o som de uma captura',
   },
+  inside: {
+    title: 'O jogo por dentro',
+    aiLoopLabel:
+      'Gravação do app: a escolha do nível de dificuldade e as primeiras jogadas contra a IA.',
+  },
   hero: {
     title: 'Damas brasileiras, com as regras de verdade.',
     subtitle:
       'Captura obrigatória, lei da maioria, dama voadora. Jogue contra a IA ou com um amigo no mesmo aparelho.',
     seeHowItWorks: 'Ver como funciona',
-    boardLabel: 'Um tabuleiro com uma peça vermelha prestes a capturar duas azuis em sequência.',
+    boardLabel:
+      'Gravação de uma partida no app: uma dama vermelha captura três peças azuis em sequência.',
   },
   facts: {
-    localHistory: {
-      title: 'Histórico no aparelho',
-      text: 'Suas partidas ficam guardadas só no seu aparelho.',
-    },
     noAccount: { title: 'Sem conta', text: 'Abriu, jogou. Sem cadastro, sem login.' },
     offline: { title: 'Funciona offline', text: 'Não precisa de internet para jogar.' },
+    rules: {
+      title: 'Regras brasileiras',
+      text: 'Captura obrigatória, lei da maioria e dama voadora.',
+    },
     languages: { title: '5 idiomas', text: 'Português, inglês, espanhol, francês e italiano.' },
   },
   howTo: {
@@ -138,25 +144,15 @@ export const pt = {
   stats: {
     title: 'Suas estatísticas',
     intro: 'Cada partida vira número: o app guarda o histórico e mostra como você está jogando.',
-    items: {
-      played: 'Partidas jogadas, vitórias, derrotas e empates',
-      winRate: 'Taxa de vitória',
-      averageMoves: 'Média de jogadas',
-      streaks: 'Sequência atual e melhor sequência',
-      byMode: 'Partidas por modo',
-      byDifficulty: 'Desempenho por dificuldade',
-      recent: 'Partidas recentes',
-    },
     note: 'O histórico fica só no seu aparelho e você pode limpá-lo quando quiser.',
   },
   privacySection: {
     title: 'Jogue sem cadastro.',
-    lead: 'O Damas Evolution não tem conta nem login e funciona offline. O histórico das partidas fica só no seu aparelho. No Android há anúncios, mas eles só aparecem se você aceitar, e dá para desligar nas Configurações.',
+    lead: 'No Android há anúncios, mas eles só aparecem se você aceitar, e dá para desligar nas Configurações.',
     items: {
       noAccount: 'Sem conta nem login.',
       localHistory: 'Histórico só no aparelho.',
       offline: 'Funciona offline.',
-      ads: 'Anúncios no Android só se você aceitar.',
     },
     siteNote:
       'Este site também não usa cookies nem scripts de terceiros, então não há banner de consentimento.',

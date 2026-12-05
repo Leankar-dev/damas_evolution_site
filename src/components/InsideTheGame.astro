@@ -1,0 +1,336 @@
+---
+import AppScreen from './AppScreen.astro';
+import CaptureSoundButton from './CaptureSoundButton.astro';
+import LoopFrame from './LoopFrame.astro';
+import Section from './Section.astro';
+import { getDictionary } from '../i18n';
+import { defaultLocale, type Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const { inside, boardViews, ai, stats } = t;
+const levels = [
+  { level: 1, ...ai.levels.easy },
+  { level: 2, ...ai.levels.medium },
+  { level: 3, ...ai.levels.hard },
+];
+const showsNotice = locale !== defaultLocale;
+---
+
+<Section tone="product" id="inside" labelledby="inside-title" density="roomy">
+  <h2 id="inside-title" class="reveal">
+    {inside.title}
+  </h2>
+
+  <div class="moment moment--views">
+    <div class="moment__stage reveal">
+      <div class="view view--flat">
+        <AppScreen name="game" {locale} />
+      </div>
+      <div class="view view--3d">
+        <AppScreen name="game-3d" {locale} />
+      </div>
+    </div>
+    <div class="moment__copy reveal">
+      <h3>{boardViews.title}</h3>
+      <p>{boardViews.text}</p>
+      <p>{boardViews.text2}</p>
+      <div class="moment__actions">
+        <CaptureSoundButton label={t.sound.playCapture} />
+        <fieldset class="segmented">
+          <legend class="visually-hidden">{boardViews.legend}</legend>
+          <input type="radio" name="board-view" id="board-view-2d" value="2d" checked />
+          <label for="board-view-2d">{boardViews.view2d}</label>
+          <input type="radio" name="board-view" id="board-view-3d" value="3d" />
+          <label for="board-view-3d">{boardViews.view3d}</label>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+
+  <div class="moment moment--ai">
+    <div class="moment__copy reveal">
+      <h3>{ai.title}</h3>
+      <p class="lead">{ai.intro}</p>
+      <ul class="levels">
+        {levels.map((item) => (
+          <li class="level">
+            <span
+              class="level__dots"
+              role="img"
+              aria-label={`${ai.levelLabel} ${item.level} ${ai.levelOf}`}
+            >
+              {[1, 2, 3].map((dot) => (
+                <span class:list={['level__dot', dot <= item.level && 'level__dot--on']} />
+              ))}
+            </span>
+            <span class="level__name">{item.name}</span>
+            <span class="level__text">{item.text}</span>
+          </li>
+        ))}
+      </ul>
+      <details class="how">
+        <summary>{ai.howTitle}</summary>
+        <p>{ai.how1}</p>
+        <p>{ai.how2}</p>
+      </details>
+    </div>
+    <div class="moment__stage reveal">
+      <LoopFrame name="difficulty-and-start" {locale} alt={inside.aiLoopLabel} />
+    </div>
+  </div>
+
+  <div class="moment moment--pair">
+    <div class="pair reveal">
+      <AppScreen name="home" {locale} notice={false} />
+      <AppScreen name="game" {locale} notice={false} />
+    </div>
+    <div class="moment__copy reveal">
+      <h3>{ai.twoPlayers.title}</h3>
+      <p>{ai.twoPlayers.text}</p>
+      {showsNotice && <p class="moment__notice">{t.a11y.screenInPortuguese}</p>}
+    </div>
+  </div>
+
+  <div class="moment moment--stats reveal">
+    <h3>{stats.title}</h3>
+    <p class="lead">{stats.intro}</p>
+    <AppScreen name="stats-history" {locale} notice={false} />
+    <p class="moment__caption">{stats.note}</p>
+  </div>
+</Section>
+
+<style>
+  h2 {
+    margin-bottom: var(--space-xl);
+  }
+
+  .moment {
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+    --device-width: 16rem;
+  }
+
+  .moment + .moment {
+    margin-top: var(--space-3xl);
+  }
+
+  .moment__stage {
+    display: grid;
+    justify-items: center;
+  }
+
+  .moment__copy {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: start;
+  }
+
+  .moment__copy p {
+    max-width: 44ch;
+  }
+
+  .moment__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    padding-top: var(--space-2xs);
+  }
+
+  .moment--views {
+    --device-width: 19rem;
+  }
+
+  .view--3d {
+    display: none;
+  }
+
+  .moment--views:has(#board-view-3d:checked) .view--flat {
+    display: none;
+  }
+
+  .moment--views:has(#board-view-3d:checked) .view--3d {
+    display: block;
+  }
+
+  .segmented {
+    display: inline-flex;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding: var(--space-3xs);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-pill);
+  }
+
+  .segmented input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .segmented label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding-inline: var(--space-m);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    color: var(--color-link);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  .segmented input:checked + label {
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
+  }
+
+  .segmented input:focus-visible + label {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .levels {
+    display: grid;
+    width: 100%;
+    max-width: 30rem;
+    border-block: 1px solid var(--color-rule);
+  }
+
+  .level {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'dots name'
+      'dots text';
+    column-gap: var(--space-s);
+    align-items: center;
+    padding-block: var(--space-xs);
+  }
+
+  .level + .level {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .level__dots {
+    grid-area: dots;
+    display: inline-flex;
+    gap: 0.35rem;
+    min-width: 4.2rem;
+  }
+
+  .level__dot {
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2px solid var(--red-live);
+    border-radius: 50%;
+  }
+
+  .level__dot--on {
+    background-color: var(--red-live);
+  }
+
+  .level__name {
+    grid-area: name;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .level__text {
+    grid-area: text;
+    color: var(--color-text-muted);
+  }
+
+  .how {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 44ch;
+  }
+
+  .how summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    font-weight: 700;
+    color: var(--color-link);
+    cursor: pointer;
+  }
+
+  .how[open] {
+    padding-bottom: var(--space-xs);
+  }
+
+  .moment--pair {
+    padding: var(--space-l);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+  }
+
+  .pair {
+    display: flex;
+    justify-content: center;
+    --device-width: 11rem;
+  }
+
+  .pair > :global(:first-child) {
+    position: relative;
+    z-index: 1;
+    margin-inline-end: -2.5rem;
+  }
+
+  .pair > :global(:last-child) {
+    margin-top: var(--space-xl);
+  }
+
+  .moment__notice {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  .moment--stats {
+    justify-items: center;
+    text-align: center;
+    --device-width: 15rem;
+  }
+
+  .moment--stats .lead {
+    max-width: 40ch;
+  }
+
+  .moment__caption {
+    max-width: 34ch;
+    padding-top: var(--space-2xs);
+    border-top: 3px solid var(--red-live);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .moment--views,
+    .moment--ai {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+
+    .moment--pair {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      --device-width: 13rem;
+    }
+
+    .pair {
+      --device-width: 13rem;
+    }
+  }
+</style>

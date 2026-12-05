@@ -106,7 +106,7 @@ Os originais ficam em `docs/midia/` (local, fora do git, copiados de `damas_aren
 | `npm run assets:audio`  | Comprime o som de captura para `public/audio/piece-capture.mp3` (abaixo de 30 KB)                          |
 | `npm run assets`        | Roda todos os anteriores                                                                                   |
 
-Os loops são recortes das gravações reais de `docs/midia/gravacoes/`. O trecho de cada um (início e duração) fica em `loopSources`, em `scripts/paths.mjs`. Nenhum loop mostra o tabuleiro 3D em movimento (bug do app, Item 42).
+Os loops são recortes das gravações reais de `docs/midia/gravacoes/` e aparecem na home (hero e "O jogo por dentro") pelo componente `LoopFrame`. O trecho de cada um (início e duração) fica em `loopSources`, em `scripts/paths.mjs`. Nenhum loop mostra o tabuleiro 3D em movimento (bug do app, Item 42).
 
 ## Publicar
 

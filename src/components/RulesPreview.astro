@@ -1,0 +1,61 @@
+---
+import Button from './Button.astro';
+import MiniBoard from './MiniBoard.astro';
+import Section from './Section.astro';
+import { ruleScenes } from '../config/scenes';
+import { getDictionary, localizedPath } from '../i18n';
+import type { Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { rules, howTo } = getDictionary(locale);
+---
+
+<Section tone="blue" id="rules-preview" labelledby="rules-preview-title">
+  <div class="rules-preview">
+    <div class="rules-preview__copy reveal">
+      <h2 id="rules-preview-title">{rules.king.title}</h2>
+      <p class="lead">{rules.king.intro}</p>
+      <p>{rules.king.capture.text}</p>
+      <Button variant="primary" href={localizedPath(locale, 'rules/')}>
+        {howTo.fullRules}
+      </Button>
+    </div>
+    <div class="rules-preview__board reveal">
+      <MiniBoard scene={ruleScenes.kingCapture} label={rules.king.capture.scene} />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .rules-preview {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .rules-preview__copy {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: start;
+  }
+
+  .rules-preview__board {
+    width: min(100%, 24rem);
+    padding: 0.35rem;
+  }
+
+  @media (min-width: 48rem) {
+    .rules-preview {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+      gap: var(--space-2xl);
+    }
+
+    .rules-preview__board {
+      justify-self: end;
+    }
+  }
+</style>

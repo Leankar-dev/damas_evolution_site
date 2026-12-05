@@ -20,8 +20,8 @@ const intro = { 0: download.soon, 2: download.available }[releasedCount] ?? null
 
 <Section tone="red" id="download" labelledby="download-title">
   <div class="download reveal">
-    <div class="download__piece" aria-hidden="true">
-      <Piece color="red" kind="king" size={112} />
+    <div class="download__piece download__piece--king" aria-hidden="true">
+      <Piece color="blue" kind="king" size={112} />
     </div>
     <div class="download__copy">
       <h2 id="download-title">{download.title}</h2>
@@ -59,6 +59,22 @@ const intro = { 0: download.soon, 2: download.available }[releasedCount] ?? null
 
   .download__piece {
     display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .download__piece--king {
+      animation: king-breath 4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes king-breath {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 0.2rem rgb(255 215 0 / 0.2));
+    }
+    50% {
+      filter: drop-shadow(0 0 0.8rem rgb(255 215 0 / 0.85));
+    }
   }
 
   @media (min-width: 48rem) {

@@ -69,20 +69,26 @@ export const it: Dictionary = {
   sound: {
     playCapture: 'Ascolta il suono di una presa',
   },
+  inside: {
+    title: 'Il gioco da vicino',
+    aiLoopLabel:
+      'Registrazione dell’app: la scelta del livello di difficoltà e le prime mosse contro l’IA.',
+  },
   hero: {
     title: 'Dama brasiliana, con le regole vere.',
     subtitle:
       'Presa obbligatoria, legge della maggioranza, dama volante. Gioca contro l’IA o con un amico sullo stesso dispositivo.',
     seeHowItWorks: 'Scopri come funziona',
-    boardLabel: 'Una scacchiera con una pedina rossa pronta a catturare due blu di fila.',
+    boardLabel:
+      'Registrazione di una partita nell’app: una dama rossa cattura tre pedine blu di fila.',
   },
   facts: {
-    localHistory: {
-      title: 'Cronologia sul dispositivo',
-      text: 'Le tue partite restano salvate solo sul tuo dispositivo.',
-    },
     noAccount: { title: 'Senza account', text: 'Apri e gioca. Niente registrazione né accesso.' },
     offline: { title: 'Funziona offline', text: 'Non serve internet per giocare.' },
+    rules: {
+      title: 'Regole brasiliane',
+      text: 'Presa obbligatoria, legge della maggioranza e dama volante.',
+    },
     languages: { title: '5 lingue', text: 'Portoghese, inglese, spagnolo, francese e italiano.' },
   },
   howTo: {
@@ -145,25 +151,15 @@ export const it: Dictionary = {
     title: 'Le tue statistiche',
     intro:
       'Ogni partita diventa un numero: l’app conserva la cronologia e mostra come stai giocando.',
-    items: {
-      played: 'Partite giocate, vittorie, sconfitte e pareggi',
-      winRate: 'Percentuale di vittorie',
-      averageMoves: 'Media delle mosse',
-      streaks: 'Serie attuale e serie migliore',
-      byMode: 'Partite per modalità',
-      byDifficulty: 'Prestazioni per difficoltà',
-      recent: 'Partite recenti',
-    },
     note: 'La cronologia resta solo sul tuo dispositivo e puoi cancellarla quando vuoi.',
   },
   privacySection: {
     title: 'Gioca senza registrarti.',
-    lead: 'Damas Evolution non ha account né accesso e funziona offline. La cronologia delle partite resta solo sul tuo dispositivo. Su Android ci sono annunci, ma compaiono solo se accetti e puoi disattivarli nelle Impostazioni.',
+    lead: 'Su Android ci sono annunci, ma compaiono solo se accetti e puoi disattivarli nelle Impostazioni.',
     items: {
       noAccount: 'Nessun account né accesso.',
       localHistory: 'Cronologia solo sul dispositivo.',
       offline: 'Funziona offline.',
-      ads: 'Annunci su Android solo se accetti.',
     },
     siteNote:
       'Nemmeno questo sito usa cookie o script di terze parti, quindi non c’è nessun banner di consenso.',

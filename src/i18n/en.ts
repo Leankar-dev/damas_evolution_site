@@ -66,20 +66,25 @@ export const en: Dictionary = {
   sound: {
     playCapture: 'Hear the sound of a capture',
   },
+  inside: {
+    title: 'The game, up close',
+    aiLoopLabel:
+      'Recording of the app: picking the difficulty level and the first moves against the AI.',
+  },
   hero: {
     title: 'Brazilian draughts, played by the real rules.',
     subtitle:
       'Mandatory capture, the majority rule, flying kings. Play the AI or a friend on the same device.',
     seeHowItWorks: 'See how it works',
-    boardLabel: 'A board with a red piece about to capture two blue pieces in a row.',
+    boardLabel: 'Recording of a match in the app: a red king captures three blue pieces in a row.',
   },
   facts: {
-    localHistory: {
-      title: 'History on your device',
-      text: 'Your matches stay saved only on your device.',
-    },
     noAccount: { title: 'No account', text: 'Open it and play. No sign-up, no login.' },
     offline: { title: 'Works offline', text: 'No internet needed to play.' },
+    rules: {
+      title: 'Brazilian rules',
+      text: 'Mandatory capture, the majority rule and flying kings.',
+    },
     languages: { title: '5 languages', text: 'Portuguese, English, Spanish, French and Italian.' },
   },
   howTo: {
@@ -142,25 +147,15 @@ export const en: Dictionary = {
     title: 'Your statistics',
     intro:
       'Every match becomes a number: the app keeps your history and shows how you are playing.',
-    items: {
-      played: 'Matches played, wins, losses and draws',
-      winRate: 'Win rate',
-      averageMoves: 'Average moves',
-      streaks: 'Current streak and best streak',
-      byMode: 'Matches by mode',
-      byDifficulty: 'Performance by difficulty',
-      recent: 'Recent matches',
-    },
     note: 'The history stays only on your device and you can clear it whenever you want.',
   },
   privacySection: {
     title: 'Play without signing up.',
-    lead: 'Damas Evolution has no account or login and works offline. Your match history stays only on your device. On Android there are ads, but they only appear if you accept, and you can turn them off in Settings.',
+    lead: 'On Android there are ads, but they only appear if you accept, and you can turn them off in Settings.',
     items: {
       noAccount: 'No account or login.',
       localHistory: 'History only on your device.',
       offline: 'Works offline.',
-      ads: 'Ads on Android only if you accept.',
     },
     siteNote:
       'This website doesn’t use cookies or third-party scripts either, so there is no consent banner.',

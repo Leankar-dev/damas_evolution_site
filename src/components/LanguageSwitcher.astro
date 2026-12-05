@@ -10,29 +10,49 @@ interface Props {
 }
 
 const { current, page, label, variant = 'compact' } = Astro.props;
+const compact = variant === 'compact';
 ---
 
-<nav class:list={['language-switcher', `language-switcher--${variant}`]} aria-label={label}>
-  <ul>
-    {locales.map((candidate) => (
-      <li>
-        <a
-          href={localizedPath(candidate, page)}
-          lang={htmlLang[candidate]}
-          hreflang={htmlLang[candidate]}
-          aria-current={candidate === current ? 'page' : undefined}
-          aria-label={
-            variant === 'compact'
-              ? `${localeNames[candidate]} (${candidate.toUpperCase()})`
-              : undefined
-          }
-        >
-          {variant === 'compact' ? candidate.toUpperCase() : localeNames[candidate]}
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
+{compact ? (
+  <details class="language-switcher language-switcher--compact">
+    <summary aria-label={`${label}: ${localeNames[current]}`}>
+      <span aria-hidden="true">{current.toUpperCase()}</span>
+    </summary>
+    <nav aria-label={label}>
+      <ul>
+        {locales.map((candidate) => (
+          <li>
+            <a
+              href={localizedPath(candidate, page)}
+              lang={htmlLang[candidate]}
+              hreflang={htmlLang[candidate]}
+              aria-current={candidate === current ? 'page' : undefined}
+            >
+              {localeNames[candidate]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+) : (
+  <nav class="language-switcher language-switcher--full" aria-label={label}>
+    <ul>
+      {locales.map((candidate) => (
+        <li>
+          <a
+            href={localizedPath(candidate, page)}
+            lang={htmlLang[candidate]}
+            hreflang={htmlLang[candidate]}
+            aria-current={candidate === current ? 'page' : undefined}
+          >
+            {localeNames[candidate]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
 
 <style>
   ul {
@@ -64,8 +84,75 @@ const { current, page, label, variant = 'compact' } = Astro.props;
     color: var(--color-button-text);
   }
 
-  .language-switcher--compact a {
-    letter-spacing: 0.06em;
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-height: var(--touch-target);
+    padding-inline: var(--space-s);
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    color: var(--color-link);
     font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: 45deg;
+    translate: 0 -0.12rem;
+    transition: rotate var(--duration-base) var(--ease-out);
+  }
+
+  details[open] summary::after {
+    rotate: 225deg;
+    translate: 0 0.1rem;
+  }
+
+  details[open] summary {
+    border-color: var(--color-link);
+  }
+
+  details nav {
+    padding-top: var(--space-3xs);
+  }
+
+  @media (min-width: 64rem) {
+    details {
+      position: relative;
+    }
+
+    details nav {
+      position: absolute;
+      inset-inline-end: 0;
+      top: 100%;
+      z-index: 20;
+      padding: var(--space-2xs);
+      border: 1px solid var(--color-rule);
+      border-radius: var(--radius-m);
+      background-color: var(--color-bg);
+      box-shadow: var(--shadow-m);
+    }
+
+    details ul {
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+
+    details a {
+      justify-content: flex-start;
+      white-space: nowrap;
+    }
   }
 </style>
