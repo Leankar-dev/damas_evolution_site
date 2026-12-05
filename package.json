@@ -19,7 +19,8 @@
     "assets:og": "node scripts/generate-og-image.mjs",
     "assets:audio": "node scripts/compress-audio.mjs",
     "assets": "npm run assets:import && npm run assets:placeholders && npm run assets:icons && npm run assets:og && npm run assets:audio",
-    "check:images": "node scripts/check-image-sizes.mjs"
+    "check:images": "node scripts/check-image-sizes.mjs",
+    "privacy:sync": "node scripts/sync-privacy.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

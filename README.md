@@ -151,7 +151,7 @@ src/
 
 As rotas são `/pt`, `/en`, `/es`, `/fr` e `/it`. A raiz `/` só oferece a escolha de idioma, sem redirecionar. Para criar uma chave de texto, inclua-a em `src/i18n/pt.ts` e nos outros quatro dicionários. O `npm run check` falha se faltar alguma.
 
-O texto da política de privacidade fica em `src/i18n/privacy/<idioma>.ts`. A data de atualização está em `src/i18n/privacy/index.ts` (`privacyUpdatedIso`) e no campo `updatedDate` de cada idioma. Mude os dois juntos ao alterar a política.
+O texto da política de privacidade em `src/i18n/privacy/<idioma>.ts` é gerado. Depois de publicar a mudança no `index.md` do repositório `damas_evolution_privacy_policy` (os 5 idiomas ficam nesse arquivo), rode `npm run privacy:sync`: o script baixa o texto, regenera os 5 arquivos e atualiza `privacyUpdatedIso` em `src/i18n/privacy/index.ts`. O que é só do site (introdução, parágrafo do resumo, seção "Site" e seção "Links externos") fica em `src/i18n/privacy/site-additions.json` e não é sobrescrito. O e-mail e o endereço do desenvolvedor entram como `{email}` e `{developerUrl}`. Para testar com um arquivo local, passe o caminho: `npm run privacy:sync -- caminho/index.md`. Se o `index.md` ganhar ou perder uma seção, o script para com erro e pede para ajustar `scripts/sync-privacy.mjs` e o JSON. Depois, confira o `git diff`, rode `check`, `lint` e `build` e publique o site (deploy manual).
 
 ## Regras: diagramas
 

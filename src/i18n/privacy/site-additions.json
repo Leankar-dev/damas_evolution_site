@@ -1,0 +1,142 @@
+{
+  "pt": {
+    "intro": [
+      "Esta Política de Privacidade descreve como o aplicativo **Damas Evolution** (\"app\", \"nós\"), desenvolvido por **Leankar.dev** (\"Desenvolvedor\"), trata as informações dos usuários. Ela vale para o app nas versões para Android e Windows e para o site do Damas Evolution. Ao usar o app ou o site, você concorda com esta política."
+    ],
+    "summaryExtra": "O site do Damas Evolution também não coleta dados pessoais (veja a seção {siteSectionNumber}).",
+    "siteSection": {
+      "title": "Site",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "O site do Damas Evolution é estático. Não usa cookies, analytics, publicidade nem scripts de terceiros, não tem formulários nem contas e não pede seus dados. Se você escolher um tema claro ou escuro, essa preferência fica salva apenas no armazenamento local do seu navegador e nunca é enviada a nós. Se você nos escrever por e-mail, usamos seu endereço apenas para responder."
+        },
+        {
+          "type": "paragraph",
+          "text": "O site é entregue por um provedor de hospedagem de terceiros, que pode registrar dados técnicos de acesso (como endereço IP, data e hora e página solicitada) em seus logs de servidor, para segurança e operação. Não usamos esses registros para identificar visitantes; consulte a política do provedor para saber mais."
+        }
+      ]
+    },
+    "externalLinksSection": {
+      "title": "Links externos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "O app e o site podem oferecer links para sites de terceiros, como o site do Desenvolvedor ({developerUrl}) e as páginas do app nas lojas de aplicativos, abertos no navegador do seu dispositivo. Ao acessá-los, você passa a estar sujeito às políticas de privacidade desses sites, sobre as quais não temos controle."
+        }
+      ]
+    }
+  },
+  "en": {
+    "intro": [
+      "This Privacy Policy describes how the **Damas Evolution** app (\"app\", \"we\"), developed by **Leankar.dev** (\"Developer\"), handles user information. It applies to the app on Android and Windows and to the Damas Evolution website. By using the app or the website, you agree to this policy."
+    ],
+    "summaryExtra": "The Damas Evolution website does not collect personal data either (see section {siteSectionNumber}).",
+    "siteSection": {
+      "title": "Website",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Damas Evolution website is static. It does not use cookies, analytics, advertising or third-party scripts, has no forms or accounts, and does not ask for your data. If you choose a light or dark theme, that preference is saved only in your browser's local storage and is never sent to us. If you email us, we use your address only to reply."
+        },
+        {
+          "type": "paragraph",
+          "text": "The website is served by a third-party hosting provider, which may record technical access data (such as IP address, date and time, and requested page) in its server logs for security and operation. We do not use those records to identify visitors; see the provider's own policy for details."
+        }
+      ]
+    },
+    "externalLinksSection": {
+      "title": "External links",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The app and the website may offer links to third-party sites, such as the Developer's website ({developerUrl}) and the app's pages in app stores, opened in your device's browser. By accessing them, you become subject to those sites' privacy policies, over which we have no control."
+        }
+      ]
+    }
+  },
+  "es": {
+    "intro": [
+      "Esta Política de Privacidad describe cómo la aplicación **Damas Evolution** (\"app\", \"nosotros\"), desarrollada por **Leankar.dev** (\"Desarrollador\"), trata la información de los usuarios. Se aplica a la app en Android y Windows y al sitio web de Damas Evolution. Al usar la app o el sitio web, aceptas esta política."
+    ],
+    "summaryExtra": "El sitio web de Damas Evolution tampoco recopila datos personales (véase la sección {siteSectionNumber}).",
+    "siteSection": {
+      "title": "Sitio web",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El sitio web de Damas Evolution es estático. No usa cookies, analytics, publicidad ni scripts de terceros, no tiene formularios ni cuentas y no te pide datos. Si eliges un tema claro u oscuro, esa preferencia se guarda solo en el almacenamiento local de tu navegador y nunca se nos envía. Si nos escribes por correo electrónico, usamos tu dirección únicamente para responder."
+        },
+        {
+          "type": "paragraph",
+          "text": "El sitio web se sirve desde un proveedor de alojamiento de terceros, que puede registrar datos técnicos de acceso (como dirección IP, fecha y hora y página solicitada) en sus registros de servidor, por seguridad y operación. No usamos esos registros para identificar a los visitantes; consulta la política del proveedor para más información."
+        }
+      ]
+    },
+    "externalLinksSection": {
+      "title": "Enlaces externos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La app y el sitio web pueden ofrecer enlaces a sitios de terceros, como el sitio web del Desarrollador ({developerUrl}) y las páginas de la app en las tiendas de aplicaciones, que se abren en el navegador de tu dispositivo. Al acceder a ellos, quedas sujeto a las políticas de privacidad de esos sitios, sobre las cuales no tenemos control."
+        }
+      ]
+    }
+  },
+  "fr": {
+    "intro": [
+      "Cette Politique de Confidentialité décrit comment l'application **Damas Evolution** (« app », « nous »), développée par **Leankar.dev** (« Développeur »), traite les informations des utilisateurs. Elle s'applique à l'app sur Android et Windows et au site web de Damas Evolution. En utilisant l'app ou le site web, vous acceptez cette politique."
+    ],
+    "summaryExtra": "Le site web de Damas Evolution ne collecte pas non plus de données personnelles (voir la section {siteSectionNumber}).",
+    "siteSection": {
+      "title": "Site web",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Le site web de Damas Evolution est statique. Il n'utilise ni cookies, ni analytics, ni publicité, ni scripts tiers, n'a ni formulaires ni comptes et ne vous demande aucune donnée. Si vous choisissez un thème clair ou sombre, cette préférence est enregistrée uniquement dans le stockage local de votre navigateur et ne nous est jamais envoyée. Si vous nous écrivez par e-mail, nous utilisons votre adresse uniquement pour vous répondre."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le site web est servi par un hébergeur tiers, qui peut enregistrer des données techniques d'accès (comme l'adresse IP, la date et l'heure et la page demandée) dans ses journaux de serveur, pour la sécurité et le fonctionnement. Nous n'utilisons pas ces journaux pour identifier les visiteurs ; consultez la politique de l'hébergeur pour en savoir plus."
+        }
+      ]
+    },
+    "externalLinksSection": {
+      "title": "Liens externes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'app et le site web peuvent proposer des liens vers des sites tiers, comme le site web du Développeur ({developerUrl}) et les pages de l'app dans les boutiques d'applications, ouverts dans le navigateur de votre appareil. En y accédant, vous êtes soumis aux politiques de confidentialité de ces sites, sur lesquels nous n'avons aucun contrôle."
+        }
+      ]
+    }
+  },
+  "it": {
+    "intro": [
+      "Questa Informativa sulla Privacy descrive come l'app **Damas Evolution** (\"app\", \"noi\"), sviluppata da **Leankar.dev** (\"Sviluppatore\"), tratta le informazioni degli utenti. Si applica all'app su Android e Windows e al sito web di Damas Evolution. Utilizzando l'app o il sito web, accetti questa informativa."
+    ],
+    "summaryExtra": "Anche il sito web di Damas Evolution non raccoglie dati personali (vedi la sezione {siteSectionNumber}).",
+    "siteSection": {
+      "title": "Sito web",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Il sito web di Damas Evolution è statico. Non usa cookie, analytics, pubblicità né script di terze parti, non ha moduli né account e non ti chiede dati. Se scegli un tema chiaro o scuro, questa preferenza viene salvata solo nell'archiviazione locale del tuo browser e non ci viene mai inviata. Se ci scrivi per e-mail, usiamo il tuo indirizzo solo per risponderti."
+        },
+        {
+          "type": "paragraph",
+          "text": "Il sito web è servito da un provider di hosting di terze parti, che può registrare dati tecnici di accesso (come indirizzo IP, data e ora e pagina richiesta) nei propri log del server, per sicurezza e funzionamento. Non usiamo questi registri per identificare i visitatori; consulta l'informativa del provider per maggiori dettagli."
+        }
+      ]
+    },
+    "externalLinksSection": {
+      "title": "Link esterni",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L'app e il sito web possono offrire link a siti di terzi, come il sito web dello Sviluppatore ({developerUrl}) e le pagine dell'app negli store di applicazioni, che si aprono nel browser del tuo dispositivo. Accedendovi, sei soggetto alle informative sulla privacy di quei siti, sui quali non abbiamo alcun controllo."
+        }
+      ]
+    }
+  }
+}

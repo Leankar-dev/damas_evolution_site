@@ -168,10 +168,7 @@ export const privacyEs: PrivacyPolicy = {
     {
       title: '13. Contacto',
       blocks: [
-        {
-          type: 'paragraph',
-          text: 'Dudas sobre esta política: **{email}** · {developerUrl}',
-        },
+        { type: 'paragraph', text: 'Dudas sobre esta política: **{email}** · {developerUrl}' },
       ],
     },
   ],
