@@ -19,6 +19,8 @@ export const pt = {
     languageNavigation: 'Trocar idioma',
     homeLink: 'Damas Evolution, página inicial',
     screenInPortuguese: 'Captura do app em português.',
+    pauseLoop: 'Pausar vídeo',
+    playLoop: 'Reproduzir vídeo',
   },
   nav: {
     howToPlay: 'Como se joga',

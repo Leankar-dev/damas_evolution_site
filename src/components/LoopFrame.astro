@@ -1,4 +1,5 @@
 ---
+import Button from './Button.astro';
 import DeviceFrame from './DeviceFrame.astro';
 import Figure from './Figure.astro';
 import { getLoop, type LoopName } from '../assets/loops';
@@ -15,8 +16,8 @@ interface Props {
 
 const { name, locale, alt, sizes, priority } = Astro.props;
 const loop = getLoop(name);
-const caption =
-  locale === defaultLocale ? undefined : getDictionary(locale).a11y.screenInPortuguese;
+const { a11y } = getDictionary(locale);
+const caption = locale === defaultLocale ? undefined : a11y.screenInPortuguese;
 ---
 
 <Figure {caption}>
@@ -35,28 +36,66 @@ const caption =
       <source src={loop.mp4} type="video/mp4" />
     </video>
   </DeviceFrame>
+  <Button
+    variant="ghost"
+    hidden
+    data-loop-toggle
+    data-label-pause={a11y.pauseLoop}
+    data-label-play={a11y.playLoop}
+  >
+    {a11y.pauseLoop}
+  </Button>
 </Figure>
 
 <script>
   const videos = document.querySelectorAll<HTMLVideoElement>('[data-game-loop]');
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
+  const toggleFor = (video: HTMLVideoElement) =>
+    video.closest('figure')?.querySelector<HTMLButtonElement>('[data-loop-toggle]') ?? null;
+
+  const syncLabel = (video: HTMLVideoElement) => {
+    const toggle = toggleFor(video);
+    if (!toggle) return;
+    toggle.textContent =
+      (video.paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? null;
+  };
+
+  const playVideo = (video: HTMLVideoElement) =>
+    video.play().then(
+      () => {
+        video.dataset.playing = 'true';
+        const toggle = toggleFor(video);
+        if (toggle) toggle.hidden = false;
+      },
+      () => undefined,
+    );
+
   if (motion.matches && videos.length > 0) {
+    videos.forEach((video) => {
+      video.addEventListener('play', () => syncLabel(video));
+      video.addEventListener('pause', () => syncLabel(video));
+      toggleFor(video)?.addEventListener('click', () => {
+        if (video.paused) {
+          delete video.dataset.userPaused;
+          void playVideo(video);
+        } else {
+          video.dataset.userPaused = 'true';
+          video.pause();
+        }
+      });
+    });
+
     const start = () => {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             const video = entry.target;
             if (!(video instanceof HTMLVideoElement)) return;
-            if (entry.isIntersecting) {
-              video.play().then(
-                () => {
-                  video.dataset.playing = 'true';
-                },
-                () => undefined,
-              );
-            } else {
+            if (!entry.isIntersecting) {
               video.pause();
+            } else if (video.dataset.userPaused !== 'true') {
+              void playVideo(video);
             }
           });
         },

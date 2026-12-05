@@ -21,6 +21,8 @@ export const fr: Dictionary = {
     languageNavigation: 'Changer de langue',
     homeLink: 'Damas Evolution, page d’accueil',
     screenInPortuguese: 'Capture de l’app en portugais.',
+    pauseLoop: 'Mettre la vidéo en pause',
+    playLoop: 'Lancer la vidéo',
   },
   nav: {
     howToPlay: 'Comment jouer',
