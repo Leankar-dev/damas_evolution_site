@@ -158,7 +158,7 @@ export const en: Dictionary = {
   },
   privacySection: {
     title: 'Play without signing up.',
-    lead: 'Damas Evolution has no account or login and works offline. Your match history stays only on your device. On Android there are ads, but they only appear if you accept, and you can turn them off in Settings. On Windows there are no ads.',
+    lead: 'Damas Evolution has no account or login and works offline. Your match history stays only on your device. On Android there are ads, but they only appear if you accept, and you can turn them off in Settings.',
     items: {
       noAccount: 'No account or login.',
       localHistory: 'History only on your device.',

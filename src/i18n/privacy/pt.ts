@@ -3,7 +3,7 @@ import type { PrivacyPolicy } from './types';
 export const privacyPt: PrivacyPolicy = {
   title: 'Política de Privacidade — Damas Evolution',
   updatedLabel: 'Última atualização:',
-  updatedDate: '20 de outubro de 2026',
+  updatedDate: '5 de dezembro de 2026',
   intro: [
     'Esta Política de Privacidade descreve como o aplicativo **Damas Evolution** ("app", "nós"), desenvolvido por **Leankar.dev** ("Desenvolvedor"), trata as informações dos usuários. Ela vale para o app nas versões para Android e Windows e para o site do Damas Evolution. Ao usar o app ou o site, você concorda com esta política.',
   ],
@@ -57,7 +57,7 @@ export const privacyPt: PrivacyPolicy = {
         },
         {
           type: 'paragraph',
-          text: 'Esses dados **nunca saem do seu dispositivo** por iniciativa do Desenvolvedor e não são acessíveis a ele.',
+          text: 'Esses dados **nunca saem do seu dispositivo** por iniciativa do Desenvolvedor e não são acessíveis a ele. No Android, o sistema pode incluir esses dados no backup automático do aparelho para a sua conta Google, conforme as suas configurações de backup; essa cópia é gerenciada pelo Google e o Desenvolvedor não tem acesso a ela.',
         },
       ],
     },
@@ -67,9 +67,8 @@ export const privacyPt: PrivacyPolicy = {
         {
           type: 'list',
           items: [
-            'Os anúncios existem apenas na versão para Android. A versão para Windows não exibe anúncios.',
-            'Os anúncios são intermediados pelo **Unity LevelPlay** (Unity Technologies) e exibidos por redes de anúncios parceiras. O Desenvolvedor não controla a coleta feita por esses terceiros.',
-            'Quando os anúncios estão ativos, o app se conecta à internet e esses provedores podem coletar e tratar dados como o identificador de publicidade do Android, o endereço IP e a localização aproximada estimada a partir dele, informações do dispositivo e do sistema, dados de diagnóstico técnico do serviço de anúncios e dados sobre a exibição e a interação com os anúncios (impressões e cliques). Eles usam esses dados para entregar e medir os anúncios, para fins de análise, para proteger os anúncios contra fraude e garantir a segurança e, se você consentiu, para personalizá-los.',
+            'Os anúncios são intermediados pelo **Unity LevelPlay** (Unity Technologies) e exibidos por redes de anúncios parceiras, entre elas a **Unity Ads**. O Desenvolvedor não controla a coleta feita por esses terceiros.',
+            'Quando os anúncios estão ativos, o app se conecta à internet e esses provedores podem coletar e tratar dados como o identificador de publicidade do Android e outros identificadores do dispositivo e do app (por exemplo, o ID do conjunto de apps), o endereço IP e a localização aproximada estimada a partir dele, informações do dispositivo e do sistema (incluindo quais lojas de aplicativos estão instaladas), dados de diagnóstico técnico do serviço de anúncios e dados sobre a exibição e a interação com os anúncios (impressões e cliques). Eles usam esses dados para entregar e medir os anúncios, para fins de análise, para proteger os anúncios contra fraude e garantir a segurança e, se você consentiu, para personalizá-los.',
             'O tratamento feito por esses provedores segue as políticas deles. Política de privacidade da Unity (LevelPlay): https://unity.com/legal/privacy-policy',
             'Anúncios podem abrir páginas de anunciantes ou lojas de aplicativos fora do app.',
           ],
@@ -85,7 +84,7 @@ export const privacyPt: PrivacyPolicy = {
             'Na primeira abertura do app no Android, mostramos uma tela pedindo seu consentimento para os anúncios e para o uso de dados de publicidade. Perguntamos a todos os usuários.',
             '**Se você recusar**, os anúncios não são carregados, o serviço de anúncios nem é iniciado e o jogo funciona normalmente.',
             '**Se você aceitar**, os anúncios passam a ser exibidos.',
-            'Você pode mudar a escolha a qualquer momento em **Configurações > Anúncios**. Ao desativar, os anúncios deixam de ser exibidos imediatamente e o serviço de anúncios não é iniciado nas próximas aberturas. A retirada do consentimento não afeta o tratamento já realizado antes dela.',
+            'Você pode mudar a escolha a qualquer momento em **Configurações > Anúncios**. Ao desativar, os anúncios deixam de ser exibidos imediatamente e o serviço de anúncios não é iniciado nas próximas aberturas; o serviço já iniciado na sessão em andamento é informado de que o consentimento foi retirado e deixa de ser usado para exibir anúncios. A retirada do consentimento não afeta o tratamento já realizado antes dela.',
             'Se o texto de consentimento mudar de forma relevante, voltaremos a perguntar.',
             'No Android, você também pode redefinir ou excluir o identificador de publicidade e limitar a personalização de anúncios nas configurações do aparelho (em geral em Configurações > Privacidade > Anúncios, ou Google > Anúncios; o caminho varia conforme o fabricante).',
           ],
@@ -97,7 +96,7 @@ export const privacyPt: PrivacyPolicy = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'O app não solicita nenhuma permissão sensível do Android ou do Windows (como câmera, microfone, localização, contatos ou armazenamento externo). No Android, ele usa apenas permissões comuns: acesso à internet e ao estado da rede, para exibir anúncios, e a permissão de identificador de publicidade (AD_ID), que permite aos provedores de anúncios acessar esse identificador caso você tenha consentido. O jogo **não exige internet** para ser jogado; a internet é usada apenas para os anúncios.',
+          text: 'O app não solicita nenhuma permissão sensível do Android (como câmera, microfone, localização, contatos ou armazenamento externo). No Android, ele declara apenas permissões comuns, a maioria delas incluída pelo SDK de anúncios: acesso à internet e ao estado da rede (INTERNET e ACCESS_NETWORK_STATE), para exibir anúncios; a permissão de identificador de publicidade (AD_ID), que permite aos provedores de anúncios acessar esse identificador caso você tenha consentido; as permissões de serviços de anúncios do Android (ACCESS_ADSERVICES_ATTRIBUTION e ACCESS_ADSERVICES_TOPICS), que permitem a esses provedores usar as APIs de atribuição e de tópicos do Privacy Sandbox quando o sistema as oferece; e as permissões de execução em segundo plano (WAKE_LOCK, FOREGROUND_SERVICE e RECEIVE_BOOT_COMPLETED), usadas por componentes de agendamento de tarefas das bibliotecas incluídas no app. O jogo **não exige internet** para ser jogado; a internet é usada apenas para os anúncios.',
         },
       ],
     },
@@ -151,8 +150,7 @@ export const privacyPt: PrivacyPolicy = {
         {
           type: 'list',
           items: [
-            '**Android:** limpe o armazenamento do app (Configurações > Apps > Damas Evolution > Armazenamento > Limpar dados) ou desinstale o aplicativo.',
-            '**Windows:** desinstalar o aplicativo não remove os dados locais. Para apagá-los, exclua o arquivo damas_evolution.sqlite da sua pasta Documentos e a pasta %APPDATA%\\dev.leankar\\damas_evolution.',
+            '**Android:** limpe o armazenamento do app (Configurações > Apps > Damas Evolution > Armazenamento > Limpar dados) ou desinstale o aplicativo. Se o backup do Google estiver ativado, a cópia de segurança dos dados do app pode ser gerenciada ou excluída nas configurações de backup da sua conta Google.',
             '**Anúncios:** retire o consentimento em Configurações > Anúncios. Os dados coletados pelos provedores de anúncios (seção 4) não ficam com o Desenvolvedor; por isso, para pedir **acesso, exclusão ou oposição** a esses dados, use os canais de privacidade da Unity descritos em https://unity.com/legal/privacy-policy (e, para residentes nos EUA, também em https://unity.com/legal/do-not-sell-my-personal-information). Se precisar de ajuda para encontrar o canal certo, escreva para **{email}**. Você também pode redefinir ou excluir o identificador de publicidade do seu aparelho (seção 5).',
           ],
         },

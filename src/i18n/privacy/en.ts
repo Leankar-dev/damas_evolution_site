@@ -3,7 +3,7 @@ import type { PrivacyPolicy } from './types';
 export const privacyEn: PrivacyPolicy = {
   title: 'Privacy Policy — Damas Evolution',
   updatedLabel: 'Last updated:',
-  updatedDate: 'October 20, 2026',
+  updatedDate: 'December 5, 2026',
   intro: [
     'This Privacy Policy describes how the **Damas Evolution** app ("app", "we"), developed by **Leankar.dev** ("Developer"), handles user information. It applies to the app on Android and Windows and to the Damas Evolution website. By using the app or the website, you agree to this policy.',
   ],
@@ -57,7 +57,7 @@ export const privacyEn: PrivacyPolicy = {
         },
         {
           type: 'paragraph',
-          text: "This data **never leaves your device** on the Developer's initiative and is not accessible to the Developer.",
+          text: "This data **never leaves your device** on the Developer's initiative and is not accessible to the Developer. On Android, the system may include this data in the device's automatic backup to your Google account, depending on your backup settings; that copy is managed by Google and the Developer has no access to it.",
         },
       ],
     },
@@ -67,9 +67,8 @@ export const privacyEn: PrivacyPolicy = {
         {
           type: 'list',
           items: [
-            'Ads exist only in the Android version. The Windows version does not show ads.',
-            'Ads are mediated by **Unity LevelPlay** (Unity Technologies) and shown by partner ad networks. The Developer does not control the collection carried out by these third parties.',
-            'When ads are active, the app connects to the internet and these providers may collect and process data such as the Android advertising identifier, IP address and the approximate location estimated from it, device and system information, technical diagnostic data about the ads service, and data about ad impressions and interactions (views and clicks). They use this data to deliver and measure ads, for analytics, to protect ads against fraud and keep them secure and, if you consented, to personalize them.',
+            'Ads are mediated by **Unity LevelPlay** (Unity Technologies) and shown by partner ad networks, including **Unity Ads**. The Developer does not control the collection carried out by these third parties.',
+            'When ads are active, the app connects to the internet and these providers may collect and process data such as the Android advertising identifier and other device and app identifiers (for example, the app set ID), IP address and the approximate location estimated from it, device and system information (including which app stores are installed), technical diagnostic data about the ads service, and data about ad impressions and interactions (views and clicks). They use this data to deliver and measure ads, for analytics, to protect ads against fraud and keep them secure and, if you consented, to personalize them.',
             'Processing by these providers follows their own policies. Unity (LevelPlay) privacy policy: https://unity.com/legal/privacy-policy',
             'Ads may open advertiser pages or app stores outside the app.',
           ],
@@ -85,7 +84,7 @@ export const privacyEn: PrivacyPolicy = {
             'The first time you open the app on Android, we show a screen asking for your consent to ads and to the use of advertising data. We ask all users.',
             '**If you decline**, ads are not loaded, the ads service is not even started, and the game works normally.',
             '**If you accept**, ads start being shown.',
-            'You can change this choice at any time in **Settings > Ads**. When you turn it off, ads stop being shown immediately and the ads service is not started on later launches. Withdrawing consent does not affect processing carried out before it.',
+            'You can change this choice at any time in **Settings > Ads**. When you turn it off, ads stop being shown immediately and the ads service is not started on later launches; a service already started in the current session is told that consent was withdrawn and is no longer used to show ads. Withdrawing consent does not affect processing carried out before it.',
             'If the consent text changes in a relevant way, we will ask again.',
             'On Android you can also reset or delete your advertising identifier and limit ad personalization in your device settings (usually Settings > Privacy > Ads, or Google > Ads; the path varies by manufacturer).',
           ],
@@ -97,7 +96,7 @@ export const privacyEn: PrivacyPolicy = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'The app does not request any sensitive Android or Windows permission (such as camera, microphone, location, contacts or external storage). On Android it uses only common permissions: internet and network-state access, to show ads, and the advertising ID permission (AD_ID), which lets ad providers access that identifier if you have consented. The game **does not require internet** to be played; the internet is used only for ads.',
+          text: 'The app does not request any sensitive Android permission (such as camera, microphone, location, contacts or external storage). On Android it declares only common permissions, most of them added by the ads SDK: internet and network-state access (INTERNET and ACCESS_NETWORK_STATE), to show ads; the advertising ID permission (AD_ID), which lets ad providers access that identifier if you have consented; the Android ad services permissions (ACCESS_ADSERVICES_ATTRIBUTION and ACCESS_ADSERVICES_TOPICS), which let those providers use the Privacy Sandbox attribution and topics APIs when the system offers them; and background execution permissions (WAKE_LOCK, FOREGROUND_SERVICE and RECEIVE_BOOT_COMPLETED), used by task-scheduling components of the libraries included in the app. The game **does not require internet** to be played; the internet is used only for ads.',
         },
       ],
     },
@@ -151,8 +150,7 @@ export const privacyEn: PrivacyPolicy = {
         {
           type: 'list',
           items: [
-            "**Android:** clear the app's storage (Settings > Apps > Damas Evolution > Storage > Clear data) or uninstall the app.",
-            '**Windows:** uninstalling the app does not remove local data. To delete it, remove the damas_evolution.sqlite file from your Documents folder and the %APPDATA%\\dev.leankar\\damas_evolution folder.',
+            "**Android:** clear the app's storage (Settings > Apps > Damas Evolution > Storage > Clear data) or uninstall the app. If Google backup is turned on, the backed-up copy of the app's data can be managed or deleted in your Google account's backup settings.",
             "**Ads:** withdraw your consent in Settings > Ads. The data collected by the ad providers (section 4) is not held by the Developer; to request **access, deletion or objection** for that data, use Unity's privacy channels described at https://unity.com/legal/privacy-policy (and, for US residents, also at https://unity.com/legal/do-not-sell-my-personal-information). If you need help finding the right channel, write to **{email}**. You can also reset or delete the advertising identifier on your device (section 5).",
           ],
         },

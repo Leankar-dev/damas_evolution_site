@@ -3,7 +3,7 @@ import type { PrivacyPolicy } from './types';
 export const privacyFr: PrivacyPolicy = {
   title: 'Politique de Confidentialité — Damas Evolution',
   updatedLabel: 'Dernière mise à jour :',
-  updatedDate: '20 octobre 2026',
+  updatedDate: '5 décembre 2026',
   intro: [
     "Cette Politique de Confidentialité décrit comment l'application **Damas Evolution** (« app », « nous »), développée par **Leankar.dev** (« Développeur »), traite les informations des utilisateurs. Elle s'applique à l'app sur Android et Windows et au site web de Damas Evolution. En utilisant l'app ou le site web, vous acceptez cette politique.",
   ],
@@ -57,7 +57,7 @@ export const privacyFr: PrivacyPolicy = {
         },
         {
           type: 'paragraph',
-          text: "Ces données **ne quittent jamais votre appareil** à l'initiative du Développeur et ne lui sont pas accessibles.",
+          text: "Ces données **ne quittent jamais votre appareil** à l'initiative du Développeur et ne lui sont pas accessibles. Sur Android, le système peut inclure ces données dans la sauvegarde automatique de l'appareil vers votre compte Google, selon vos paramètres de sauvegarde ; cette copie est gérée par Google et le Développeur n'y a pas accès.",
         },
       ],
     },
@@ -67,9 +67,8 @@ export const privacyFr: PrivacyPolicy = {
         {
           type: 'list',
           items: [
-            "Les publicités n'existent que dans la version Android. La version Windows n'affiche pas de publicités.",
-            'Les publicités sont intermédiées par **Unity LevelPlay** (Unity Technologies) et affichées par des réseaux publicitaires partenaires. Le Développeur ne contrôle pas la collecte effectuée par ces tiers.',
-            "Lorsque les publicités sont actives, l'app se connecte à Internet et ces fournisseurs peuvent collecter et traiter des données telles que l'identifiant publicitaire Android, l'adresse IP et la localisation approximative estimée à partir de celle-ci, des informations sur l'appareil et le système, des données de diagnostic technique du service publicitaire, ainsi que des données sur l'affichage et l'interaction avec les publicités (impressions et clics). Ils utilisent ces données pour diffuser et mesurer les publicités, à des fins d'analyse, pour les protéger contre la fraude et en garantir la sécurité et, si vous y avez consenti, les personnaliser.",
+            'Les publicités sont intermédiées par **Unity LevelPlay** (Unity Technologies) et affichées par des réseaux publicitaires partenaires, dont **Unity Ads**. Le Développeur ne contrôle pas la collecte effectuée par ces tiers.',
+            "Lorsque les publicités sont actives, l'app se connecte à Internet et ces fournisseurs peuvent collecter et traiter des données telles que l'identifiant publicitaire Android et d'autres identifiants de l'appareil et de l'app (par exemple, l'ID d'ensemble d'applications), l'adresse IP et la localisation approximative estimée à partir de celle-ci, des informations sur l'appareil et le système (y compris les boutiques d'applications installées), des données de diagnostic technique du service publicitaire, ainsi que des données sur l'affichage et l'interaction avec les publicités (impressions et clics). Ils utilisent ces données pour diffuser et mesurer les publicités, à des fins d'analyse, pour les protéger contre la fraude et en garantir la sécurité et, si vous y avez consenti, les personnaliser.",
             "Le traitement effectué par ces fournisseurs suit leurs propres politiques. Politique de confidentialité d'Unity (LevelPlay) : https://unity.com/legal/privacy-policy",
             "Les publicités peuvent ouvrir des pages d'annonceurs ou des boutiques d'applications en dehors de l'app.",
           ],
@@ -85,7 +84,7 @@ export const privacyFr: PrivacyPolicy = {
             "La première fois que vous ouvrez l'app sur Android, nous affichons un écran demandant votre consentement aux publicités et à l'utilisation des données publicitaires. Nous le demandons à tous les utilisateurs.",
             "**Si vous refusez**, les publicités ne sont pas chargées, le service publicitaire n'est même pas démarré et le jeu fonctionne normalement.",
             "**Si vous acceptez**, les publicités commencent à s'afficher.",
-            "Vous pouvez modifier ce choix à tout moment dans **Paramètres > Publicités**. Lorsque vous le désactivez, les publicités cessent immédiatement de s'afficher et le service publicitaire n'est pas démarré aux ouvertures suivantes. Le retrait du consentement n'affecte pas le traitement effectué avant celui-ci.",
+            "Vous pouvez modifier ce choix à tout moment dans **Paramètres > Publicités**. Lorsque vous le désactivez, les publicités cessent immédiatement de s'afficher et le service publicitaire n'est pas démarré aux ouvertures suivantes ; le service déjà démarré dans la session en cours est informé du retrait du consentement et n'est plus utilisé pour afficher des publicités. Le retrait du consentement n'affecte pas le traitement effectué avant celui-ci.",
             'Si le texte de consentement change de manière significative, nous vous le demanderons de nouveau.',
             "Sur Android, vous pouvez aussi réinitialiser ou supprimer l'identifiant publicitaire et limiter la personnalisation des publicités dans les paramètres de l'appareil (généralement dans Paramètres > Confidentialité > Annonces, ou Google > Annonces ; le chemin varie selon le fabricant).",
           ],
@@ -97,7 +96,7 @@ export const privacyFr: PrivacyPolicy = {
       blocks: [
         {
           type: 'paragraph',
-          text: "L'app ne demande aucune autorisation sensible d'Android ni de Windows (comme l'appareil photo, le microphone, la localisation, les contacts ou le stockage externe). Sur Android, elle n'utilise que des autorisations courantes : l'accès à Internet et à l'état du réseau, pour afficher les publicités, et l'autorisation d'identifiant publicitaire (AD_ID), qui permet aux fournisseurs de publicités d'accéder à cet identifiant si vous y avez consenti. Le jeu **ne nécessite pas d'accès à Internet** pour être joué ; Internet n'est utilisé que pour les publicités.",
+          text: "L'app ne demande aucune autorisation sensible d'Android (comme l'appareil photo, le microphone, la localisation, les contacts ou le stockage externe). Sur Android, elle ne déclare que des autorisations courantes, la plupart ajoutées par le SDK publicitaire : l'accès à Internet et à l'état du réseau (INTERNET et ACCESS_NETWORK_STATE), pour afficher les publicités ; l'autorisation d'identifiant publicitaire (AD_ID), qui permet aux fournisseurs de publicités d'accéder à cet identifiant si vous y avez consenti ; les autorisations des services publicitaires d'Android (ACCESS_ADSERVICES_ATTRIBUTION et ACCESS_ADSERVICES_TOPICS), qui permettent à ces fournisseurs d'utiliser les API d'attribution et de sujets de Privacy Sandbox lorsque le système les propose ; et les autorisations d'exécution en arrière-plan (WAKE_LOCK, FOREGROUND_SERVICE et RECEIVE_BOOT_COMPLETED), utilisées par des composants de planification de tâches des bibliothèques incluses dans l'app. Le jeu **ne nécessite pas d'accès à Internet** pour être joué ; Internet n'est utilisé que pour les publicités.",
         },
       ],
     },
@@ -151,8 +150,7 @@ export const privacyFr: PrivacyPolicy = {
         {
           type: 'list',
           items: [
-            "**Android :** effacez le stockage de l'app (Paramètres > Applications > Damas Evolution > Stockage > Effacer les données) ou désinstallez l'application.",
-            "**Windows :** la désinstallation de l'application ne supprime pas les données locales. Pour les effacer, supprimez le fichier damas_evolution.sqlite de votre dossier Documents et le dossier %APPDATA%\\dev.leankar\\damas_evolution.",
+            "**Android :** effacez le stockage de l'app (Paramètres > Applications > Damas Evolution > Stockage > Effacer les données) ou désinstallez l'application. Si la sauvegarde Google est activée, la copie de sauvegarde des données de l'app peut être gérée ou supprimée dans les paramètres de sauvegarde de votre compte Google.",
             "**Publicités :** retirez votre consentement dans Paramètres > Publicités. Les données collectées par les fournisseurs de publicités (section 4) ne sont pas conservées par le Développeur ; pour demander **l'accès, l'effacement ou l'opposition** concernant ces données, utilisez les canaux de confidentialité d'Unity décrits sur https://unity.com/legal/privacy-policy (et, pour les résidents des États-Unis, aussi sur https://unity.com/legal/do-not-sell-my-personal-information). Si vous avez besoin d'aide pour trouver le bon canal, écrivez à **{email}**. Vous pouvez aussi réinitialiser ou supprimer l'identifiant publicitaire de votre appareil (section 5).",
           ],
         },

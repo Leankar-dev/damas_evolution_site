@@ -154,7 +154,7 @@ export const pt = {
   },
   privacySection: {
     title: 'Jogue sem cadastro.',
-    lead: 'O Damas Evolution não tem conta nem login e funciona offline. O histórico das partidas fica só no seu aparelho. No Android há anúncios, mas eles só aparecem se você aceitar, e dá para desligar nas Configurações. No Windows não há anúncios.',
+    lead: 'O Damas Evolution não tem conta nem login e funciona offline. O histórico das partidas fica só no seu aparelho. No Android há anúncios, mas eles só aparecem se você aceitar, e dá para desligar nas Configurações.',
     items: {
       noAccount: 'Sem conta nem login.',
       localHistory: 'Histórico só no aparelho.',

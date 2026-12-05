@@ -160,7 +160,7 @@ export const es: Dictionary = {
   },
   privacySection: {
     title: 'Juega sin registrarte.',
-    lead: 'Damas Evolution no tiene cuenta ni inicio de sesión y funciona sin conexión. El historial de partidas queda solo en tu dispositivo. En Android hay anuncios, pero solo aparecen si los aceptas y puedes desactivarlos en Ajustes. En Windows no hay anuncios.',
+    lead: 'Damas Evolution no tiene cuenta ni inicio de sesión y funciona sin conexión. El historial de partidas queda solo en tu dispositivo. En Android hay anuncios, pero solo aparecen si los aceptas y puedes desactivarlos en Ajustes.',
     items: {
       noAccount: 'Sin cuenta ni inicio de sesión.',
       localHistory: 'Historial solo en tu dispositivo.',

@@ -164,7 +164,7 @@ export const fr: Dictionary = {
   },
   privacySection: {
     title: 'Jouez sans inscription.',
-    lead: 'Damas Evolution n’a ni compte ni connexion et fonctionne hors ligne. L’historique des parties reste uniquement sur votre appareil. Sur Android, il y a des publicités, mais elles n’apparaissent que si vous acceptez, et vous pouvez les désactiver dans les Paramètres. Sur Windows, il n’y a pas de publicité.',
+    lead: 'Damas Evolution n’a ni compte ni connexion et fonctionne hors ligne. L’historique des parties reste uniquement sur votre appareil. Sur Android, il y a des publicités, mais elles n’apparaissent que si vous acceptez, et vous pouvez les désactiver dans les Paramètres.',
     items: {
       noAccount: 'Ni compte ni connexion.',
       localHistory: 'Historique uniquement sur l’appareil.',

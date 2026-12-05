@@ -161,7 +161,7 @@ export const it: Dictionary = {
   },
   privacySection: {
     title: 'Gioca senza registrarti.',
-    lead: 'Damas Evolution non ha account né accesso e funziona offline. La cronologia delle partite resta solo sul tuo dispositivo. Su Android ci sono annunci, ma compaiono solo se accetti e puoi disattivarli nelle Impostazioni. Su Windows non ci sono annunci.',
+    lead: 'Damas Evolution non ha account né accesso e funziona offline. La cronologia delle partite resta solo sul tuo dispositivo. Su Android ci sono annunci, ma compaiono solo se accetti e puoi disattivarli nelle Impostazioni.',
     items: {
       noAccount: 'Nessun account né accesso.',
       localHistory: 'Cronologia solo sul dispositivo.',

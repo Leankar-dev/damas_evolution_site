@@ -3,7 +3,7 @@ import type { PrivacyPolicy } from './types';
 export const privacyIt: PrivacyPolicy = {
   title: 'Informativa sulla Privacy — Damas Evolution',
   updatedLabel: 'Ultimo aggiornamento:',
-  updatedDate: '20 ottobre 2026',
+  updatedDate: '5 dicembre 2026',
   intro: [
     'Questa Informativa sulla Privacy descrive come l\'app **Damas Evolution** ("app", "noi"), sviluppata da **Leankar.dev** ("Sviluppatore"), tratta le informazioni degli utenti. Si applica all\'app su Android e Windows e al sito web di Damas Evolution. Utilizzando l\'app o il sito web, accetti questa informativa.',
   ],
@@ -57,7 +57,7 @@ export const privacyIt: PrivacyPolicy = {
         },
         {
           type: 'paragraph',
-          text: "Questi dati **non lasciano mai il tuo dispositivo** per iniziativa dello Sviluppatore e non sono accessibili a quest'ultimo.",
+          text: "Questi dati **non lasciano mai il tuo dispositivo** per iniziativa dello Sviluppatore e non sono accessibili a quest'ultimo. Su Android, il sistema può includere questi dati nel backup automatico del dispositivo sul tuo account Google, in base alle tue impostazioni di backup; tale copia è gestita da Google e lo Sviluppatore non vi ha accesso.",
         },
       ],
     },
@@ -67,9 +67,8 @@ export const privacyIt: PrivacyPolicy = {
         {
           type: 'list',
           items: [
-            'Gli annunci esistono solo nella versione per Android. La versione per Windows non mostra annunci.',
-            'Gli annunci sono mediati da **Unity LevelPlay** (Unity Technologies) e mostrati da reti pubblicitarie partner. Lo Sviluppatore non controlla la raccolta effettuata da queste terze parti.',
-            "Quando gli annunci sono attivi, l'app si connette a internet e questi fornitori possono raccogliere e trattare dati come l'identificatore pubblicitario di Android, l'indirizzo IP e la posizione approssimativa stimata a partire da esso, informazioni sul dispositivo e sul sistema, dati di diagnostica tecnica del servizio pubblicitario e dati sulla visualizzazione e sull'interazione con gli annunci (impressioni e clic). Usano questi dati per erogare e misurare gli annunci, per finalità di analisi, per proteggerli dalle frodi e garantirne la sicurezza e, se hai acconsentito, per personalizzarli.",
+            'Gli annunci sono mediati da **Unity LevelPlay** (Unity Technologies) e mostrati da reti pubblicitarie partner, tra cui **Unity Ads**. Lo Sviluppatore non controlla la raccolta effettuata da queste terze parti.',
+            "Quando gli annunci sono attivi, l'app si connette a internet e questi fornitori possono raccogliere e trattare dati come l'identificatore pubblicitario di Android e altri identificatori del dispositivo e dell'app (ad esempio, l'ID del set di app), l'indirizzo IP e la posizione approssimativa stimata a partire da esso, informazioni sul dispositivo e sul sistema (incluso quali store di app sono installati), dati di diagnostica tecnica del servizio pubblicitario e dati sulla visualizzazione e sull'interazione con gli annunci (impressioni e clic). Usano questi dati per erogare e misurare gli annunci, per finalità di analisi, per proteggerli dalle frodi e garantirne la sicurezza e, se hai acconsentito, per personalizzarli.",
             'Il trattamento svolto da questi fornitori segue le loro politiche. Informativa sulla privacy di Unity (LevelPlay): https://unity.com/legal/privacy-policy',
             "Gli annunci possono aprire pagine di inserzionisti o store di app al di fuori dell'app.",
           ],
@@ -85,7 +84,7 @@ export const privacyIt: PrivacyPolicy = {
             "La prima volta che apri l'app su Android, mostriamo una schermata che chiede il tuo consenso agli annunci e all'uso dei dati pubblicitari. Lo chiediamo a tutti gli utenti.",
             '**Se rifiuti**, gli annunci non vengono caricati, il servizio pubblicitario non viene nemmeno avviato e il gioco funziona normalmente.',
             '**Se accetti**, gli annunci iniziano a essere mostrati.',
-            'Puoi cambiare questa scelta in qualsiasi momento in **Impostazioni > Annunci**. Quando la disattivi, gli annunci smettono subito di essere mostrati e il servizio pubblicitario non viene avviato nelle aperture successive. La revoca del consenso non pregiudica il trattamento effettuato prima di essa.',
+            'Puoi cambiare questa scelta in qualsiasi momento in **Impostazioni > Annunci**. Quando la disattivi, gli annunci smettono subito di essere mostrati e il servizio pubblicitario non viene avviato nelle aperture successive; il servizio già avviato nella sessione in corso viene informato che il consenso è stato revocato e non viene più usato per mostrare annunci. La revoca del consenso non pregiudica il trattamento effettuato prima di essa.',
             'Se il testo del consenso cambia in modo rilevante, lo chiederemo di nuovo.',
             "Su Android puoi anche reimpostare o eliminare l'identificatore pubblicitario e limitare la personalizzazione degli annunci nelle impostazioni del dispositivo (di solito in Impostazioni > Privacy > Annunci, oppure Google > Annunci; il percorso varia in base al produttore).",
           ],
@@ -97,7 +96,7 @@ export const privacyIt: PrivacyPolicy = {
       blocks: [
         {
           type: 'paragraph',
-          text: "L'app non richiede alcuna autorizzazione sensibile di Android o di Windows (come fotocamera, microfono, posizione, contatti o archiviazione esterna). Su Android usa solo autorizzazioni comuni: accesso a internet e allo stato della rete, per mostrare gli annunci, e l'autorizzazione dell'identificatore pubblicitario (AD_ID), che consente ai fornitori di annunci di accedere a tale identificatore se hai acconsentito. Il gioco **non richiede internet** per essere giocato; internet è usato solo per gli annunci.",
+          text: "L'app non richiede alcuna autorizzazione sensibile di Android (come fotocamera, microfono, posizione, contatti o archiviazione esterna). Su Android dichiara solo autorizzazioni comuni, la maggior parte aggiunte dall'SDK pubblicitario: accesso a internet e allo stato della rete (INTERNET e ACCESS_NETWORK_STATE), per mostrare gli annunci; l'autorizzazione dell'identificatore pubblicitario (AD_ID), che consente ai fornitori di annunci di accedere a tale identificatore se hai acconsentito; le autorizzazioni dei servizi pubblicitari di Android (ACCESS_ADSERVICES_ATTRIBUTION e ACCESS_ADSERVICES_TOPICS), che consentono a tali fornitori di usare le API di attribuzione e di argomenti di Privacy Sandbox quando il sistema le offre; e le autorizzazioni di esecuzione in background (WAKE_LOCK, FOREGROUND_SERVICE e RECEIVE_BOOT_COMPLETED), usate da componenti di pianificazione delle attività delle librerie incluse nell'app. Il gioco **non richiede internet** per essere giocato; internet è usato solo per gli annunci.",
         },
       ],
     },
@@ -151,8 +150,7 @@ export const privacyIt: PrivacyPolicy = {
         {
           type: 'list',
           items: [
-            "**Android:** cancella l'archiviazione dell'app (Impostazioni > App > Damas Evolution > Archiviazione > Cancella dati) oppure disinstalla l'app.",
-            "**Windows:** la disinstallazione dell'app non rimuove i dati locali. Per eliminarli, rimuovi il file damas_evolution.sqlite dalla cartella Documenti e la cartella %APPDATA%\\dev.leankar\\damas_evolution.",
+            "**Android:** cancella l'archiviazione dell'app (Impostazioni > App > Damas Evolution > Archiviazione > Cancella dati) oppure disinstalla l'app. Se il backup di Google è attivo, la copia di backup dei dati dell'app può essere gestita o eliminata nelle impostazioni di backup del tuo account Google.",
             "**Annunci:** revoca il consenso in Impostazioni > Annunci. I dati raccolti dai fornitori di annunci (sezione 4) non sono conservati dallo Sviluppatore; per questo, per richiedere **accesso, cancellazione od opposizione** su tali dati, usa i canali privacy di Unity descritti su https://unity.com/legal/privacy-policy (e, per i residenti negli USA, anche su https://unity.com/legal/do-not-sell-my-personal-information). Se hai bisogno di aiuto per trovare il canale giusto, scrivi a **{email}**. Puoi anche reimpostare o eliminare l'identificatore pubblicitario sul tuo dispositivo (sezione 5).",
           ],
         },
