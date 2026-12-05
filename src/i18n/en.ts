@@ -234,6 +234,8 @@ export const en: Dictionary = {
     promotion: {
       title: 'Becoming a king',
       text: 'A piece that stops on the opponent’s last row becomes a king and gets a golden crown. From then on it moves and captures as a king. For red that is the top row; for blue, the bottom one.',
+      passing:
+        'If it only passes through the last row in the middle of a capture and the move ends on another square, it stays a regular piece. Promotion only counts when the move ends there.',
       scene:
         'A red piece on c5, one square from the last row. It moves to d6, where a see-through king with a golden crown shows the result. There is also a red piece on c1 and two blue ones, on f4 and f2.',
     },

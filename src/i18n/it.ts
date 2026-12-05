@@ -238,6 +238,8 @@ export const it: Dictionary = {
     promotion: {
       title: 'Diventare dama',
       text: 'La pedina che si ferma sull’ultima traversa avversaria diventa dama e riceve una corona dorata. Da lì in poi si muove e prende come una dama. Per le rosse è la traversa in alto; per le blu, quella in basso.',
+      passing:
+        'Se passa soltanto per l’ultima traversa a metà di una presa e la mossa finisce su un’altra casa, resta una pedina. La promozione vale solo se la mossa finisce lì.',
       scene:
         'Una pedina rossa in c5, a una casella dall’ultima traversa. Va in d6, dove compare in trasparenza una dama con la corona dorata. C’è anche una pedina rossa in c1 e due blu, in f4 e f2.',
     },

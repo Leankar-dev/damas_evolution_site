@@ -237,6 +237,8 @@ export const es: Dictionary = {
     promotion: {
       title: 'Coronar una dama',
       text: 'La ficha que se detiene en la última fila del rival se corona dama y recibe una corona dorada. Desde entonces se mueve y captura como dama. Para las rojas es la fila de arriba; para las azules, la de abajo.',
+      passing:
+        'Si solo pasa por la última fila en medio de una captura y la jugada termina en otra casilla, sigue siendo una ficha común. La corona solo vale si la jugada termina allí.',
       scene:
         'Una ficha roja en c5, a una casilla de la última fila. Pasa a d6, donde aparece translúcida ya como dama, con corona dorada. Hay además una ficha roja en c1 y dos azules, en f4 y f2.',
     },

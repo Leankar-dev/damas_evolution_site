@@ -231,6 +231,8 @@ export const pt = {
     promotion: {
       title: 'Promoção a dama',
       text: 'A peça que para na última linha do adversário vira dama e ganha uma coroa dourada. Daí em diante, ela anda e captura como dama. Para as vermelhas, é a linha de cima; para as azuis, a de baixo.',
+      passing:
+        'Se ela só passa pela última linha no meio de uma captura e o lance termina em outra casa, continua peça comum. A coroa só vale para quem termina o lance lá.',
       scene:
         'Uma peça vermelha em c5, a uma casa da última linha. Ela vai para d6, onde aparece semitransparente já como dama, com coroa dourada. Há ainda uma peça vermelha em c1 e duas azuis, em f4 e f2.',
     },

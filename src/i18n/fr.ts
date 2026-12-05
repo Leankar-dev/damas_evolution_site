@@ -242,6 +242,8 @@ export const fr: Dictionary = {
     promotion: {
       title: 'Devenir dame',
       text: 'Le pion qui s’arrête sur la dernière rangée adverse devient dame et reçoit une couronne dorée. Ensuite, il avance et prend comme une dame. Pour les rouges, c’est la rangée du haut ; pour les bleus, celle du bas.',
+      passing:
+        'S’il ne fait que traverser la dernière rangée au milieu d’une prise et que le coup se termine sur une autre case, il reste un pion. La promotion ne compte que si le coup s’arrête là.',
       scene:
         'Un pion rouge en c5, à une case de la dernière rangée. Il va en d6, où apparaît, en transparence, une dame à couronne dorée. Il y a aussi un pion rouge en c1 et deux bleus, en f4 et f2.',
     },

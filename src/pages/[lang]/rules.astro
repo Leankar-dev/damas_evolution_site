@@ -23,6 +23,7 @@ interface Section {
   id: string;
   title: string;
   intro?: string;
+  weighted?: boolean;
   blocks: Block[];
 }
 
@@ -85,7 +86,11 @@ const sections: Section[] = [
     id: 'promotion',
     title: rules.promotion.title,
     blocks: [
-      { scene: 'promotion', label: rules.promotion.scene, paragraphs: [rules.promotion.text] },
+      {
+        scene: 'promotion',
+        label: rules.promotion.scene,
+        paragraphs: [rules.promotion.text, rules.promotion.passing],
+      },
     ],
   },
   {
@@ -109,6 +114,7 @@ const sections: Section[] = [
   },
   {
     id: 'ending',
+    weighted: true,
     title: rules.end.title,
     intro: rules.end.intro,
     blocks: [
@@ -147,17 +153,24 @@ const toc = [
     <p class="lead">{rules.intro}</p>
     <p class="rules__note">{rules.diagramNote}</p>
 
-    {sections.map((section) => (
-      <section class="rules__section" id={section.id} aria-labelledby={`${section.id}-title`}>
-        <h2 id={`${section.id}-title`}>{section.title}</h2>
-        {section.intro && <p class="rules__intro">{section.intro}</p>}
-        <div class="rules__blocks">
-          {section.blocks.map((block) => (
-            <RuleBlock {...block} />
-          ))}
-        </div>
-      </section>
-    ))}
+    {sections.map((section) => {
+      const [only] = section.blocks;
+      return only && section.blocks.length === 1 ? (
+        <section class="rules__section" id={section.id} aria-labelledby={`${section.id}-title`}>
+          <RuleBlock {...only} heading={{ id: `${section.id}-title`, text: section.title }} />
+        </section>
+      ) : (
+        <section class="rules__section" id={section.id} aria-labelledby={`${section.id}-title`}>
+          <h2 id={`${section.id}-title`}>{section.title}</h2>
+          {section.intro && <p class="rules__intro">{section.intro}</p>}
+          <div class="rules__cards" data-weighted={section.weighted ? '' : undefined}>
+            {section.blocks.map((block) => (
+              <RuleBlock {...block} variant="card" />
+            ))}
+          </div>
+        </section>
+      );
+    })}
 
     <section class="rules__section" id="practice" aria-labelledby="practice-title">
       <h2 id="practice-title">{rules.practice.title}</h2>
@@ -190,7 +203,17 @@ const toc = [
     line-height: 1.45;
   }
 
-  .rules__blocks {
+  .rules__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m);
+    align-items: start;
     padding-top: var(--space-xs);
+  }
+
+  @media (min-width: 48rem) {
+    .rules__cards[data-weighted] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    }
   }
 </style>

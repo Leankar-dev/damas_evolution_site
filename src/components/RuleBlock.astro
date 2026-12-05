@@ -7,15 +7,18 @@ interface Props {
   label: string;
   paragraphs: string[];
   title?: string;
+  heading?: { id: string; text: string };
+  variant?: 'row' | 'card';
 }
 
-const { scene, label, paragraphs, title } = Astro.props;
+const { scene, label, paragraphs, title, heading, variant = 'row' } = Astro.props;
 const board = ruleScenes[scene];
 const figureWidth = board.cols > 6 ? '21rem' : '16rem';
 ---
 
-<div class="rule" style={`--figure-width: ${figureWidth}`}>
+<div class:list={['rule', `rule--${variant}`]} style={`--figure-width: ${figureWidth}`}>
   <div class="rule__text">
+    {heading && <h2 id={heading.id}>{heading.text}</h2>}
     {title && <h3>{title}</h3>}
     {paragraphs.map((text) => (
       <p>{text}</p>
@@ -29,13 +32,15 @@ const figureWidth = board.cols > 6 ? '21rem' : '16rem';
 <style>
   .rule {
     display: grid;
-    gap: var(--space-s);
-    align-items: center;
+    gap: var(--space-m);
+    align-items: start;
   }
 
   .rule__text {
     display: grid;
     gap: var(--space-xs);
+    align-content: start;
+    max-width: 52ch;
   }
 
   .rule__figure {
@@ -43,17 +48,28 @@ const figureWidth = board.cols > 6 ? '21rem' : '16rem';
     padding: 0.35rem;
   }
 
-  .rule + .rule {
-    margin-top: var(--space-l);
+  .rule--card {
+    align-content: start;
+    padding: var(--space-s);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-l);
+    background-color: var(--color-surface);
+  }
+
+  .rule--card .rule__figure {
+    order: -1;
+    justify-self: center;
+    width: min(100%, 16rem);
+    padding: 0.25rem;
   }
 
   @media (min-width: 48rem) {
-    .rule {
+    .rule--row {
       grid-template-columns: minmax(0, 1fr) var(--figure-width);
       gap: var(--space-l);
     }
 
-    .rule__figure {
+    .rule--row .rule__figure {
       width: 100%;
     }
   }
