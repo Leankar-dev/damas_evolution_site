@@ -1,4 +1,5 @@
 ---
+import Section from './Section.astro';
 import { site } from '../config/site';
 import { getDictionary } from '../i18n';
 import type { Locale } from '../i18n/config';
@@ -11,36 +12,37 @@ const { locale } = Astro.props;
 const { about } = getDictionary(locale);
 ---
 
-<section class="about container" id="about" aria-labelledby="about-title">
-  <h2 id="about-title" class="reveal">
-    {about.title}
-  </h2>
-  <div class="about__body reveal">
-    <p>{about.p1}</p>
-    <p>{about.p2}</p>
-    <p>{about.p3}</p>
-    <p>{about.p4}</p>
-    <p>{about.contact}</p>
-    <ul class="about__links">
-      <li>
-        <span>{about.website}</span>
-        <a href={site.developerUrl} rel="noopener">
-          {new URL(site.developerUrl).hostname}
-        </a>
-      </li>
-      <li>
-        <span>{about.email}</span>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      </li>
-    </ul>
+<Section id="about" labelledby="about-title">
+  <div class="about">
+    <h2 id="about-title" class="reveal">
+      {about.title}
+    </h2>
+    <div class="about__body reveal">
+      <p>{about.p1}</p>
+      <p>{about.p2}</p>
+      <p>{about.p3}</p>
+      <p>{about.p4}</p>
+      <p>{about.contact}</p>
+      <ul class="about__links">
+        <li>
+          <span>{about.website}</span>
+          <a href={site.developerUrl} rel="noopener">
+            {new URL(site.developerUrl).hostname}
+          </a>
+        </li>
+        <li>
+          <span>{about.email}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+      </ul>
+    </div>
   </div>
-</section>
+</Section>
 
 <style>
   .about {
     display: grid;
     gap: var(--space-m);
-    padding-block: var(--space-2xl) var(--space-xl);
   }
 
   .about h2 {

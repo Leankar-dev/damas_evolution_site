@@ -1,5 +1,5 @@
 ---
-import BoardPattern from './BoardPattern.astro';
+import Section from './Section.astro';
 import { getDictionary, localizedPath } from '../i18n';
 import type { Locale } from '../i18n/config';
 
@@ -17,9 +17,8 @@ const items = [
 ];
 ---
 
-<section class="privacy" id="privacy" aria-labelledby="privacy-title">
-  <BoardPattern variant="field" cell="2.5rem" />
-  <div class="privacy__inner container">
+<Section tone="teal" density="roomy" id="privacy" labelledby="privacy-title">
+  <div class="privacy">
     <div class="privacy__intro reveal">
       <h2 id="privacy-title">{privacy.title}</h2>
       <p class="privacy__lead">{privacy.lead}</p>
@@ -34,22 +33,12 @@ const items = [
       <a href={localizedPath(locale, 'privacy/')}>{privacy.link}</a>
     </div>
   </div>
-</section>
+</Section>
 
 <style>
   .privacy {
-    position: relative;
-    margin-block: var(--space-2xl);
-    background-color: var(--band-bg);
-    color: var(--band-text);
-    overflow: hidden;
-  }
-
-  .privacy__inner {
-    position: relative;
     display: grid;
     gap: var(--space-xl);
-    padding-block: var(--space-3xl);
   }
 
   .privacy__intro {
@@ -58,13 +47,14 @@ const items = [
   }
 
   .privacy h2 {
-    font-size: var(--step-5);
     max-width: 14ch;
+    font-size: var(--step-4);
+    color: var(--color-accent);
   }
 
   .privacy__lead {
     font-size: var(--step-1);
-    color: var(--band-muted);
+    color: var(--color-text-muted);
     max-width: 40ch;
   }
 
@@ -74,7 +64,7 @@ const items = [
 
   .privacy__list li {
     padding-block: var(--space-xs);
-    border-top: 1px solid rgb(240 230 200 / 0.28);
+    border-top: 1px solid var(--color-rule);
     font-family: var(--font-display);
     font-size: var(--step-3);
     font-weight: 700;
@@ -82,14 +72,14 @@ const items = [
   }
 
   .privacy__list li:last-child {
-    border-bottom: 1px solid rgb(240 230 200 / 0.28);
+    border-bottom: 1px solid var(--color-rule);
   }
 
   .privacy__foot {
     display: grid;
     gap: var(--space-xs);
     justify-items: start;
-    color: var(--band-muted);
+    color: var(--color-text-muted);
   }
 
   .privacy__foot a {
@@ -97,15 +87,11 @@ const items = [
     align-items: center;
     min-height: var(--touch-target);
     font-weight: 700;
-    color: var(--band-link);
-  }
-
-  .privacy :global(:focus-visible) {
-    outline-color: var(--color-gold-bright);
+    color: var(--color-link);
   }
 
   @media (min-width: 60rem) {
-    .privacy__inner {
+    .privacy {
       grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
       column-gap: var(--space-2xl);
       row-gap: var(--space-m);

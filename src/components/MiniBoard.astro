@@ -6,10 +6,11 @@ interface Props {
   scene: Scene;
   label: string;
   animated?: boolean;
+  glowKings?: boolean;
   loading?: 'eager' | 'lazy';
 }
 
-const { scene, label, animated = false, loading = 'lazy' } = Astro.props;
+const { scene, label, animated = false, glowKings = false, loading = 'lazy' } = Astro.props;
 
 const center = ([row, col]: Cell): [number, number] => [col + 0.5, row + 0.5];
 const trim = (from: [number, number], to: [number, number], amount: number): [number, number] => {
@@ -62,7 +63,7 @@ const styleFor = (piece: Scene['pieces'][number]) => {
 ---
 
 <div
-  class="mini-board"
+  class:list={['mini-board', glowKings && 'mini-board--glow']}
   role="img"
   aria-label={label}
   data-animated={animated ? 'true' : undefined}
@@ -79,6 +80,7 @@ const styleFor = (piece: Scene['pieces'][number]) => {
             moving && 'mini-piece--moving',
             piece.vanishAt !== undefined && 'mini-piece--captured',
             piece.ghost && 'mini-piece--ghost',
+            piece.king && 'mini-piece--king',
           ]}
           style={styleFor(piece)}
         >
@@ -166,15 +168,15 @@ const styleFor = (piece: Scene['pieces'][number]) => {
     width: 100%;
     aspect-ratio: var(--cols) / var(--rows);
     background: conic-gradient(
-        var(--color-board-dark) 25%,
-        var(--color-board-light) 0 50%,
-        var(--color-board-dark) 0 75%,
-        var(--color-board-light) 0
+        var(--board-dark) 25%,
+        var(--board-light) 0 50%,
+        var(--board-dark) 0 75%,
+        var(--board-light) 0
       )
       0 0 / calc(200% / var(--cols)) calc(200% / var(--rows));
     border-radius: var(--radius-s);
     box-shadow:
-      0 0 0 0.35rem var(--color-wood-strong),
+      0 0 0 0.35rem var(--color-surface),
       var(--shadow-m);
   }
 
@@ -236,8 +238,8 @@ const styleFor = (piece: Scene['pieces'][number]) => {
   }
 
   .mini-board__route-shadow {
-    fill: var(--color-ink);
-    stroke: var(--color-ink);
+    fill: var(--night);
+    stroke: var(--night);
     stroke-width: 0.13;
     opacity: 0.55;
   }
@@ -247,35 +249,35 @@ const styleFor = (piece: Scene['pieces'][number]) => {
   }
 
   .mini-board__route-line {
-    stroke: var(--color-gold-bright);
+    stroke: var(--gold-bright);
     stroke-width: 0.07;
     stroke-dasharray: 0.16 0.14;
   }
 
   .mini-board__route-arrow {
-    fill: var(--color-gold-bright);
+    fill: var(--gold-bright);
   }
 
   .mini-board__route-line--alt {
-    stroke: var(--color-on-wood);
+    stroke: #ffffff;
     opacity: 0.6;
   }
 
   .mini-board__route-arrow--alt {
-    fill: var(--color-on-wood);
+    fill: #ffffff;
     opacity: 0.6;
   }
 
   .mini-board__mark-target {
-    fill: var(--color-gold-bright);
-    stroke: var(--color-ink);
+    fill: var(--gold-bright);
+    stroke: var(--night);
     stroke-width: 0.04;
     opacity: 0.9;
   }
 
   .mini-board__mark-selected {
     fill: none;
-    stroke: var(--color-gold-bright);
+    stroke: var(--gold-bright);
     stroke-width: 0.07;
   }
 
@@ -286,18 +288,34 @@ const styleFor = (piece: Scene['pieces'][number]) => {
   }
 
   .mini-board__mark-blocked {
-    stroke: var(--color-on-wood);
+    stroke: #ffffff;
     stroke-width: 0.09;
   }
 
   .mini-board__mark-blocked-shadow {
-    stroke: var(--color-ink);
+    stroke: var(--night);
     stroke-width: 0.17;
     opacity: 0.6;
   }
 
   .mini-piece--ghost {
     opacity: 0.55;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mini-board--glow .mini-piece--king .mini-piece__face {
+      animation: king-breath 4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes king-breath {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 0.15rem rgb(255 215 0 / 0.25));
+    }
+    50% {
+      filter: drop-shadow(0 0 0.55rem rgb(255 215 0 / 0.75));
+    }
   }
 
   .mini-board[data-state='ready'] .mini-piece {

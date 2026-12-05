@@ -1,6 +1,5 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import BoardPattern from '../components/BoardPattern.astro';
 import PageToc from '../components/PageToc.astro';
 import { site } from '../config/site';
 import { getDictionary } from '../i18n';
@@ -34,7 +33,6 @@ const structuredData = [
       <h1>{heading}</h1>
       <slot name="meta" />
     </header>
-    <BoardPattern />
     <div class="legal__grid">
       <aside class="legal__aside">
         <PageToc label={t.legal.toc} items={toc} />
@@ -56,6 +54,7 @@ const structuredData = [
     display: grid;
     gap: var(--space-xs);
     padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--color-rule);
   }
 
   .legal__header :global(h1) {

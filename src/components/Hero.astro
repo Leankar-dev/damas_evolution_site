@@ -1,6 +1,8 @@
 ---
 import DownloadButtons from './DownloadButtons.astro';
+import Button from './Button.astro';
 import MiniBoard from './MiniBoard.astro';
+import Section from './Section.astro';
 import { heroScene } from '../config/scenes';
 import { getDictionary } from '../i18n';
 import type { Locale } from '../i18n/config';
@@ -13,31 +15,31 @@ const { locale } = Astro.props;
 const t = getDictionary(locale);
 ---
 
-<section class="hero container" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <p class="eyebrow">{t.tagline}</p>
-    <h1 id="hero-title">{t.hero.title}</h1>
-    <p class="lead">{t.hero.subtitle}</p>
-    <div class="hero__actions">
-      <DownloadButtons {locale} />
-      <a class="hero__link" href="#how-to-play">
-        {t.hero.seeHowItWorks}
-      </a>
+<Section tone="product" labelledby="hero-title">
+  <div class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">{t.tagline}</p>
+      <h1 id="hero-title">{t.hero.title}</h1>
+      <span class="turn-mark" aria-hidden="true"></span>
+      <p class="lead">{t.hero.subtitle}</p>
+      <div class="hero__actions">
+        <DownloadButtons {locale} />
+        <Button variant="ghost" href="#how-to-play">
+          {t.hero.seeHowItWorks}
+        </Button>
+      </div>
     </div>
-  </div>
-  <div class="hero__stage">
     <div class="hero__board">
-      <MiniBoard scene={heroScene} label={t.hero.boardLabel} loading="eager" />
+      <MiniBoard scene={heroScene} label={t.hero.boardLabel} loading="eager" glowKings />
     </div>
   </div>
-</section>
+</Section>
 
 <style>
   .hero {
     display: grid;
     gap: var(--space-xl);
     align-items: center;
-    padding-block: var(--space-xl) var(--space-2xl);
   }
 
   .hero__copy {
@@ -47,8 +49,15 @@ const t = getDictionary(locale);
   }
 
   .hero__copy h1 {
-    font-size: var(--step-5);
-    max-width: 16ch;
+    font-size: var(--step-4);
+    max-width: 18ch;
+  }
+
+  .turn-mark {
+    width: 4.5rem;
+    height: 0.4rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--red-live);
   }
 
   .hero__actions {
@@ -58,45 +67,31 @@ const t = getDictionary(locale);
     gap: var(--space-s) var(--space-m);
   }
 
-  .hero__link {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch-target);
-    font-weight: 700;
-    color: var(--color-link);
-    transition: color var(--duration-fast) var(--ease-out);
-  }
-
-  .hero__link:hover {
-    color: var(--color-text);
-  }
-
-  .hero__stage {
-    perspective: 1400px;
-    padding: var(--space-m);
-    overflow-x: clip;
-  }
-
   .hero__board {
-    width: min(92%, 34rem);
+    width: min(100%, 32rem);
     margin-inline: auto;
-    transform: rotateX(24deg) rotateZ(-7deg);
-    transform-origin: 50% 60%;
-    transition: transform var(--duration-slow) var(--ease-out);
+    padding: 0.35rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .turn-mark {
+      animation: turn 6s step-end infinite;
+    }
+  }
+
+  @keyframes turn {
+    0% {
+      background-color: var(--red-live);
+    }
+    50% {
+      background-color: var(--blue-live);
+    }
   }
 
   @media (min-width: 60rem) {
     .hero {
       grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
       gap: var(--space-2xl);
-    }
-
-    .hero__board {
-      transform: rotateX(28deg) rotateZ(-9deg) translateY(1.5rem);
-    }
-
-    .hero__board:hover {
-      transform: rotateX(20deg) rotateZ(-6deg) translateY(1rem);
     }
   }
 </style>

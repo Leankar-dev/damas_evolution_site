@@ -1,6 +1,6 @@
 export const themeColors = {
-  light: '#f0e6c8',
-  dark: '#1e140a',
+  light: '#f7f9fc',
+  dark: '#0d1b2a',
 } as const;
 
 export const themeStorageKey = 'theme';

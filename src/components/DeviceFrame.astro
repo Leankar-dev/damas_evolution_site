@@ -12,7 +12,7 @@ interface Props {
 const { screen, alt, sizes = '(min-width: 48rem) 20rem, 70vw', priority = false } = Astro.props;
 ---
 
-<figure class="device-frame">
+<div class="device-frame">
   <div class="device-frame__bezel">
     <div class="device-frame__screen">
       <Picture
@@ -29,27 +29,26 @@ const { screen, alt, sizes = '(min-width: 48rem) 20rem, 70vw', priority = false 
       />
     </div>
   </div>
-</figure>
+</div>
 
 <style>
   .device-frame {
     width: min(100%, var(--device-width, 18rem));
-    margin: 0;
   }
 
   .device-frame__bezel {
     padding: 0.55rem;
     border-radius: 2.4rem;
-    background: linear-gradient(145deg, #2d2823, #0f0d0b);
+    background: linear-gradient(145deg, var(--device-bezel-from), var(--device-bezel-to));
     box-shadow:
       var(--shadow-l),
-      inset 0 0 0 2px #423a32;
+      inset 0 0 0 2px var(--device-bezel-edge);
   }
 
   .device-frame__screen {
     overflow: hidden;
     border-radius: 1.9rem;
-    background-color: #0f0d0b;
+    background-color: var(--device-screen);
     line-height: 0;
   }
 

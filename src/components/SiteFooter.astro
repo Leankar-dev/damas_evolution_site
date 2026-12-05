@@ -14,7 +14,7 @@ const { locale, page } = Astro.props;
 const t = getDictionary(locale);
 ---
 
-<footer class="site-footer">
+<footer class="site-footer tone-product">
   <BoardPattern />
   <div class="site-footer__inner container">
     <p class="site-footer__signature">
@@ -44,10 +44,6 @@ const t = getDictionary(locale);
 </footer>
 
 <style>
-  .site-footer {
-    margin-top: var(--space-3xl);
-  }
-
   .site-footer__inner {
     display: grid;
     gap: var(--space-s);

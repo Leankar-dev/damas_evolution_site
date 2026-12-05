@@ -1,5 +1,7 @@
 ---
+import Button from './Button.astro';
 import MiniBoard from './MiniBoard.astro';
+import Section from './Section.astro';
 import { howToScenes } from '../config/scenes';
 import { getDictionary, localizedPath } from '../i18n';
 import type { Locale } from '../i18n/config';
@@ -18,15 +20,15 @@ const steps = [
 ] as const;
 ---
 
-<section class="how-to container" id="how-to-play" aria-labelledby="how-to-title">
+<Section id="how-to-play" labelledby="how-to-title" density="roomy">
   <header class="how-to__header">
     <div>
       <h2 id="how-to-title">{howTo.title}</h2>
       <p class="lead">{howTo.intro}</p>
     </div>
-    <button type="button" class="how-to__replay" data-replay hidden>
+    <Button data-replay hidden>
       {howTo.replay}
-    </button>
+    </Button>
   </header>
 
   <ol class="how-to__steps">
@@ -43,10 +45,10 @@ const steps = [
     ))}
   </ol>
 
-  <a class="how-to__rules" href={localizedPath(locale, 'rules/')}>
+  <Button variant="ghost" href={localizedPath(locale, 'rules/')}>
     {howTo.fullRules}
-  </a>
-</section>
+  </Button>
+</Section>
 
 <script>
   const boards = document.querySelectorAll<HTMLElement>('.mini-board[data-animated="true"]');
@@ -85,11 +87,6 @@ const steps = [
 </script>
 
 <style>
-  .how-to {
-    padding-block: var(--space-3xl) var(--space-xl);
-    scroll-margin-top: var(--space-m);
-  }
-
   .how-to__header {
     display: flex;
     flex-wrap: wrap;
@@ -103,60 +100,50 @@ const steps = [
     margin-bottom: var(--space-2xs);
   }
 
-  .how-to__replay {
-    min-height: var(--touch-target);
-    padding: var(--space-2xs) var(--space-m);
-    border: 2px solid var(--color-line);
-    border-radius: var(--radius-pill);
-    background-color: transparent;
-    color: var(--color-link);
-    font-weight: 700;
-    cursor: pointer;
-    transition:
-      border-color var(--duration-base) var(--ease-out),
-      transform var(--duration-base) var(--ease-out);
-  }
-
-  .how-to__replay:hover {
-    border-color: var(--color-link);
-    transform: translateY(-1px);
-  }
-
   .how-to__steps {
     display: grid;
-    gap: var(--space-xl) var(--space-l);
+    gap: var(--space-l);
     counter-reset: step;
+    margin-bottom: var(--space-m);
   }
 
   .step {
-    position: relative;
     display: grid;
     gap: var(--space-s);
     align-content: start;
     padding: var(--space-m);
+    border: 1px solid var(--color-rule);
     border-radius: var(--radius-l);
     background-color: var(--color-surface);
     box-shadow: var(--shadow-s);
     counter-increment: step;
   }
 
-  .step::before {
-    content: counter(step);
-    position: absolute;
-    top: -1.1rem;
-    inset-inline-start: var(--space-m);
-    font-family: var(--font-display);
-    font-size: var(--step-4);
-    font-weight: 900;
-    line-height: 1;
-    color: var(--color-bg);
-    -webkit-text-stroke: 2px var(--color-wood);
-  }
-
   .step__copy {
     display: grid;
     gap: var(--space-2xs);
-    padding-top: var(--space-m);
+  }
+
+  .step__copy h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .step__copy h3::before {
+    content: counter(step);
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-button-text);
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    font-weight: 800;
+    line-height: 1;
   }
 
   .step__board {
@@ -164,22 +151,9 @@ const steps = [
     padding: 0.35rem;
   }
 
-  .how-to__rules {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch-target);
-    margin-top: var(--space-l);
-    font-weight: 700;
-    color: var(--color-link);
-  }
-
   @media (min-width: 48rem) {
     .how-to__steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .step:nth-child(even) {
-      margin-top: var(--space-xl);
     }
   }
 

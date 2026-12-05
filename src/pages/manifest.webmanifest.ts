@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { site } from '../config/site';
+import { themeColors } from '../config/theme';
 import { withBase } from '../i18n';
 
 export const GET: APIRoute = () => {
@@ -10,8 +11,8 @@ export const GET: APIRoute = () => {
     start_url: withBase('/'),
     scope: withBase('/'),
     display: 'browser',
-    background_color: '#f0e6c8',
-    theme_color: '#f0e6c8',
+    background_color: themeColors.dark,
+    theme_color: themeColors.dark,
     icons: [
       {
         src: withBase('/favicon.svg'),

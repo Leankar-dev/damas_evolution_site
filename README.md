@@ -24,15 +24,16 @@ npm run dev
 
 O site abre em http://localhost:4321.
 
-| Comando                | O que faz                                                         |
-| ---------------------- | ----------------------------------------------------------------- |
-| `npm run dev`          | Servidor de desenvolvimento                                       |
-| `npm run build`        | Gera o site estático em `dist/`                                   |
-| `npm run preview`      | Serve o `dist/` localmente                                        |
-| `npm run check`        | Verifica tipos (`astro check`)                                    |
-| `npm run lint`         | ESLint e checagem de formatação do Prettier                       |
-| `npm run format`       | Formata o projeto com o Prettier                                  |
-| `npm run check:images` | Falha se alguma imagem do `dist/` passar de 200 KB (após o build) |
+| Comando                  | O que faz                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| `npm run dev`            | Servidor de desenvolvimento                                                              |
+| `npm run build`          | Gera o site estático em `dist/`                                                          |
+| `npm run preview`        | Serve o `dist/` localmente                                                               |
+| `npm run check`          | Verifica tipos (`astro check`)                                                           |
+| `npm run lint`           | ESLint e checagem de formatação do Prettier                                              |
+| `npm run format`         | Formata o projeto com o Prettier                                                         |
+| `npm run check:images`   | Falha se alguma imagem do `dist/` passar de 200 KB (após o build)                        |
+| `npm run check:contrast` | Falha se algum par de cor dos tons ficar abaixo do mínimo AA (texto 4,5; borda e foco 3) |
 
 Antes de publicar, rode `npm run build`, `npm run check` e `npm run lint`. Os três têm de terminar sem erros nem avisos.
 
@@ -68,6 +69,17 @@ O site descreve o app e precisa bater com ele. A cada versão nova do app, confi
 4. Capturas: a interface mudou? Recapture o que mudou.
 5. Links das lojas.
 6. Texto proibido: `grep` no `dist/` por afirmações que o app não cumpre (por exemplo "sem anúncios", "nada sai do seu aparelho", "sem rastreamento").
+
+## Sistema de design
+
+Direção visual: **"Sala escura, mesa clara"**. O produto (hero, jogo, estatísticas) fica em noite azul-marinho com cores vivas; as páginas de leitura ficam em fundo claro e frio. A cor vem do jogo: vermelhas contra azuis, dama dourada, noite azul-marinho.
+
+- `src/styles/tokens.css`: paleta crua (`--night`, `--red`, `--blue`, `--gold`, `--teal`, `--paper`, ...), escalas de tipo e espaço, e os tokens semânticos da zona de leitura (`--color-bg`, `--color-text`, `--color-link`, `--color-line`, `--color-accent`, `--color-button-bg`, ...). O tema claro/escuro do usuário só troca esses tokens.
+- `src/styles/zones.css`: um tom por classe (`tone-product`, `tone-gold`, `tone-red`, `tone-blue`, `tone-teal`). Cada tom redefine os mesmos tokens semânticos; componentes usam só os semânticos, nunca a cor crua. Os tons vermelho, azul e verde-petróleo "acendem" (da noite para a própria cor) quando entram na tela, em CSS puro (`animation-timeline: view()`), e ficam na cor final sem suporte ou com `prefers-reduced-motion`.
+- Papel de cada cor: noite é o jogo; vermelho e azul são os dois lados; ouro é a ação e a dama; verde-petróleo é privacidade; claro é leitura. Ouro só vira texto sobre a noite, o verde-petróleo ou a faixa dourada (sobre vermelho e azul só serve de contorno).
+- Componentes base: `Section` (tom e densidade), `Button` (`primary`, `secondary`, `ghost`, desabilitado) e `Figure` (legenda). A vitrine em `/pt/_assets/` mostra a paleta, a tabela de contraste, os tons e os botões.
+- O marrom do tabuleiro dos diagramas (`--board-light`, `--board-dark`) é a única madeira que sobra, dentro do produto.
+- Contraste: `npm run check:contrast` calcula, para cada tom, texto, texto secundário, link, destaque, borda de controle, foco e botão. Rode depois de mexer em qualquer cor.
 
 ## Trocar as capturas de tela
 

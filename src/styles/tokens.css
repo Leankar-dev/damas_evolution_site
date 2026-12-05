@@ -1,35 +1,35 @@
 :root {
   color-scheme: light dark;
 
-  --color-paper: #f0e6c8;
-  --color-surface: #f5edd5;
-  --color-surface-strong: #e8c99a;
-  --color-ink: #2c1810;
-  --color-ink-muted: #5b4632;
-  --color-wood: #8b5e3c;
-  --color-wood-strong: #6f4a2d;
-  --color-gold: #d4a56a;
-  --color-gold-bright: #ffd700;
-  --color-line: #a8906a;
-  --color-teal: #146359;
-  --color-piece-red: #b3261e;
-  --color-piece-blue: #3b7cb8;
-  --color-board-light: #e8c99a;
-  --color-board-dark: #8b5e3c;
-  --color-on-wood: #f5edd5;
-  --color-focus: #146359;
+  --night: #0d1b2a;
+  --night-raised: #13263d;
+  --red: #c62828;
+  --red-live: #ff5c57;
+  --blue: #1565c0;
+  --blue-live: #5aaeff;
+  --gold: #ffc83d;
+  --gold-bright: #ffd700;
+  --cyan: #34e0e6;
+  --teal: #146359;
+  --paper: #f7f9fc;
+  --surface: #ffffff;
+  --ink: #0d1b2a;
+  --ink-muted: #46586e;
+  --on-night: #f4f7fb;
+  --muted-on-night: #a9bbd0;
+  --control-line: #6f8399;
+  --rule-light: #d3dce8;
+  --rule-night: #27405c;
 
-  --color-bg: var(--color-paper);
-  --color-text: var(--color-ink);
-  --color-text-muted: var(--color-ink-muted);
-  --color-link: var(--color-wood-strong);
-  --color-button-bg: var(--color-wood-strong);
-  --color-button-text: var(--color-on-wood);
-  --color-shadow: rgb(44 24 16 / 0.18);
-  --band-bg: #2c1810;
-  --band-text: #f0e6c8;
-  --band-muted: #cdbb98;
-  --band-link: #d4a56a;
+  --piece-red: #b3261e;
+  --piece-blue: #3b7cb8;
+  --board-light: #e8c99a;
+  --board-dark: #8b5e3c;
+
+  --device-bezel-from: #1d2a38;
+  --device-bezel-to: #06090d;
+  --device-bezel-edge: #34465a;
+  --device-screen: #06090d;
 
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -71,38 +71,51 @@
   --duration-slow: 480ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --color-bg: var(--paper);
+  --color-surface: var(--surface);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-muted);
+  --color-link: var(--blue);
+  --color-line: var(--control-line);
+  --color-rule: var(--rule-light);
+  --color-accent: var(--red);
+  --color-button-bg: var(--red);
+  --color-button-text: #ffffff;
+  --color-focus: var(--blue);
+  --color-shadow: rgb(13 27 42 / 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --color-bg: #1e140a;
-    --color-surface: #241a0c;
-    --color-text: #f0e6c8;
-    --color-text-muted: #cdbb98;
-    --color-link: var(--color-gold);
-    --color-line: #5a4529;
-    --color-button-bg: var(--color-gold);
-    --color-button-text: #1e140a;
-    --color-focus: var(--color-gold-bright);
+    --color-bg: var(--night);
+    --color-surface: var(--night-raised);
+    --color-text: var(--on-night);
+    --color-text-muted: var(--muted-on-night);
+    --color-link: var(--blue-live);
+    --color-rule: var(--rule-night);
+    --color-accent: var(--red-live);
+    --color-button-bg: var(--gold);
+    --color-button-text: var(--night);
+    --color-focus: var(--gold-bright);
     --color-shadow: rgb(0 0 0 / 0.5);
-    --band-bg: #120c06;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #1e140a;
-  --color-surface: #241a0c;
-  --color-text: #f0e6c8;
-  --color-text-muted: #cdbb98;
-  --color-link: var(--color-gold);
-  --color-line: #5a4529;
-  --color-button-bg: var(--color-gold);
-  --color-button-text: #1e140a;
-  --color-focus: var(--color-gold-bright);
+  --color-bg: var(--night);
+  --color-surface: var(--night-raised);
+  --color-text: var(--on-night);
+  --color-text-muted: var(--muted-on-night);
+  --color-link: var(--blue-live);
+  --color-rule: var(--rule-night);
+  --color-accent: var(--red-live);
+  --color-button-bg: var(--gold);
+  --color-button-text: var(--night);
+  --color-focus: var(--gold-bright);
   --color-shadow: rgb(0 0 0 / 0.5);
-  --band-bg: #120c06;
 }
 
 :root[data-theme='light'] {

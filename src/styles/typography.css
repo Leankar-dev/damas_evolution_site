@@ -19,7 +19,7 @@ h4 {
 }
 
 h1 {
-  font-size: var(--step-5);
+  font-size: var(--step-4);
   letter-spacing: -0.02em;
 }
 
@@ -57,5 +57,5 @@ a {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-accent);
 }

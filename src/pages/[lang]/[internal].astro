@@ -3,12 +3,18 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppScreen from '../../components/AppScreen.astro';
 import BoardPattern from '../../components/BoardPattern.astro';
+import Button from '../../components/Button.astro';
 import CaptureSoundButton from '../../components/CaptureSoundButton.astro';
+import Figure from '../../components/Figure.astro';
 import Piece from '../../components/Piece.astro';
+import Section from '../../components/Section.astro';
 import logo from '../../assets/logo.png';
 import { allScreens, hasScreen, localizedScreens } from '../../assets/screens';
 import { getDictionary, withBase } from '../../i18n';
 import { locales } from '../../i18n/config';
+import tokensCss from '../../styles/tokens.css?raw';
+import zonesCss from '../../styles/zones.css?raw';
+import { auditContrast, declarationsFor, scopes } from '../../utils/contrast';
 
 export const getStaticPaths = () => [{ params: { lang: 'pt', internal: '_assets' } }];
 
@@ -23,11 +29,131 @@ const missingLocalized = otherLocales.flatMap((candidate) =>
     .filter((name) => !hasScreen(name, candidate))
     .map((name) => `${candidate}/${name}.jpg`),
 );
+
+const rootTokens = declarationsFor(tokensCss, ':root');
+const swatches = [
+  '--night',
+  '--night-raised',
+  '--red',
+  '--red-live',
+  '--blue',
+  '--blue-live',
+  '--gold',
+  '--gold-bright',
+  '--cyan',
+  '--teal',
+  '--paper',
+  '--surface',
+  '--ink',
+  '--ink-muted',
+  '--on-night',
+  '--muted-on-night',
+  '--control-line',
+  '--piece-red',
+  '--piece-blue',
+  '--board-light',
+  '--board-dark',
+].map((name) => ({ name, hex: rootTokens[name] ?? '' }));
+
+const checks = auditContrast(`${tokensCss}\n${zonesCss}`);
+const checksByScope = scopes.map((scope) => ({
+  name: scope.name,
+  rows: checks.filter((check) => check.scope === scope.name),
+}));
+const failures = checks.filter((check) => !check.passes).length;
+
+const tones = ['reading', 'product', 'gold', 'blue', 'teal', 'red'] as const;
+const buttonVariants = ['primary', 'secondary', 'ghost'] as const;
 ---
 
 <BaseLayout {locale} title="Assets" description="Internal asset preview" noindex>
   <div class="assets container">
-    <h1>Assets</h1>
+    <h1>Design system</h1>
+
+    <section aria-labelledby="palette-heading">
+      <h2 id="palette-heading">Palette</h2>
+      <ul class="swatches">
+        {swatches.map((swatch) => (
+          <li>
+            <span class="swatch" style={`background-color: var(${swatch.name})`}></span>
+            <code>{swatch.name}</code>
+            <span>{swatch.hex}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="contrast-heading">
+      <h2 id="contrast-heading">
+        Contrast ({checks.length - failures}/{checks.length} pass)
+      </h2>
+      {checksByScope.map((scope) => (
+        <details>
+          <summary>
+            {scope.name}
+            {scope.rows.some((row) => !row.passes) ? ' (fails)' : ''}
+          </summary>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Pair</th>
+                <th scope="col">Foreground</th>
+                <th scope="col">Background</th>
+                <th scope="col">Ratio</th>
+                <th scope="col">Minimum</th>
+              </tr>
+            </thead>
+            <tbody>
+              {scope.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.foreground}</td>
+                  <td>{row.background}</td>
+                  <td>
+                    {row.ratio.toFixed(2)} {row.passes ? 'ok' : 'FAIL'}
+                  </td>
+                  <td>{row.minimum}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      ))}
+    </section>
+
+    <section aria-labelledby="tones-heading">
+      <h2 id="tones-heading">Sections and tones</h2>
+      <div class="tones">
+        {tones.map((tone) => (
+          <Section {tone} density="compact">
+            <div class="tone-sample">
+              <p class="eyebrow">{tone}</p>
+              <h3>Vermelhas contra azuis</h3>
+              <p>
+                Texto corrente na faixa <a href="#tones-heading">com um link</a>.
+              </p>
+              <div class="tone-sample__buttons">
+                {buttonVariants.map((variant) => (
+                  <Button {variant} href="#tones-heading">
+                    {variant}
+                  </Button>
+                ))}
+                <Button variant="primary" disabled>
+                  disabled
+                </Button>
+              </div>
+            </div>
+          </Section>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="figure-heading">
+      <h2 id="figure-heading">Figure</h2>
+      <Figure caption="Legenda de exemplo para uma figura.">
+        <Piece color="red" kind="king" size={96} />
+      </Figure>
+    </section>
 
     <section aria-labelledby="logo-heading">
       <h2 id="logo-heading">Logo</h2>
@@ -55,10 +181,8 @@ const missingLocalized = otherLocales.flatMap((candidate) =>
 
     <section aria-labelledby="pattern-heading">
       <h2 id="pattern-heading">Board pattern</h2>
-      <BoardPattern />
-      <div class="assets__field">
-        <BoardPattern variant="field" cell="2rem" />
-        <p>field</p>
+      <div class="assets__pattern">
+        <BoardPattern />
       </div>
     </section>
 
@@ -140,13 +264,8 @@ const missingLocalized = otherLocales.flatMap((candidate) =>
     gap: var(--space-s);
   }
 
-  .assets__field {
-    position: relative;
-    display: grid;
-    place-items: center;
+  .assets__pattern {
     width: 100%;
-    min-height: 8rem;
-    background-color: var(--color-surface);
   }
 
   .assets__og-list {
@@ -164,5 +283,66 @@ const missingLocalized = otherLocales.flatMap((candidate) =>
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
     gap: var(--space-m);
     width: 100%;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-xs);
+    width: 100%;
+  }
+
+  .swatches li {
+    display: grid;
+    gap: var(--space-3xs);
+    font-size: var(--step--1);
+  }
+
+  .swatch {
+    height: 3rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-s);
+  }
+
+  details {
+    width: 100%;
+  }
+
+  summary {
+    min-height: var(--touch-target);
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+
+  th,
+  td {
+    padding: var(--space-3xs) var(--space-2xs);
+    border-bottom: 1px solid var(--color-rule);
+    text-align: start;
+  }
+
+  .tones {
+    display: grid;
+    width: 100%;
+  }
+
+  .tone-sample {
+    display: grid;
+    gap: var(--space-xs);
+    justify-items: start;
+  }
+
+  .tone-sample__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
   }
 </style>

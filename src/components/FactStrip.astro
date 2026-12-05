@@ -1,5 +1,5 @@
 ---
-import BoardPattern from './BoardPattern.astro';
+import Section from './Section.astro';
 import { getDictionary } from '../i18n';
 import type { Locale } from '../i18n/config';
 
@@ -12,9 +12,8 @@ const { facts } = getDictionary(locale);
 const items = [facts.noAccount, facts.localHistory, facts.offline, facts.languages];
 ---
 
-<section class="facts">
-  <BoardPattern cell="0.6rem" />
-  <ul class="facts__list container">
+<Section tone="gold" density="compact">
+  <ul class="facts">
     {items.map((item) => (
       <li class="facts__item reveal">
         <strong>{item.title}</strong>
@@ -22,19 +21,14 @@ const items = [facts.noAccount, facts.localHistory, facts.offline, facts.languag
       </li>
     ))}
   </ul>
-  <BoardPattern cell="0.6rem" />
-</section>
+</Section>
 
 <style>
   .facts {
-    background-color: var(--color-surface);
-  }
-
-  .facts__list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: var(--space-m) var(--space-l);
-    padding-block: var(--space-l);
+    align-items: start;
   }
 
   .facts__item {
@@ -52,11 +46,5 @@ const items = [facts.noAccount, facts.localHistory, facts.offline, facts.languag
   .facts__item span {
     color: var(--color-text-muted);
     max-width: 24ch;
-  }
-
-  @media (min-width: 60rem) {
-    .facts__item:nth-child(even) {
-      padding-top: var(--space-s);
-    }
   }
 </style>

@@ -1,0 +1,96 @@
+.tone-product,
+.tone-gold,
+.tone-red,
+.tone-blue,
+.tone-teal {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  --color-surface: var(--color-bg);
+  --color-shadow: rgb(0 0 0 / 0.35);
+}
+
+.tone-product {
+  color-scheme: dark;
+  --color-bg: var(--night);
+  --color-surface: var(--night-raised);
+  --color-text: var(--on-night);
+  --color-text-muted: var(--muted-on-night);
+  --color-link: var(--gold);
+  --color-line: var(--control-line);
+  --color-rule: var(--rule-night);
+  --color-accent: var(--cyan);
+  --color-button-bg: var(--gold);
+  --color-button-text: var(--night);
+  --color-focus: var(--gold-bright);
+  --color-shadow: rgb(0 0 0 / 0.5);
+}
+
+.tone-gold {
+  --color-bg: var(--gold);
+  --color-text: var(--night);
+  --color-text-muted: #22344b;
+  --color-link: var(--night);
+  --color-line: var(--night);
+  --color-rule: rgb(13 27 42 / 0.25);
+  --color-accent: var(--night);
+  --color-button-bg: var(--night);
+  --color-button-text: var(--gold);
+  --color-focus: var(--night);
+}
+
+.tone-red {
+  --color-bg: var(--red);
+  --color-text: #ffffff;
+  --color-text-muted: #ffe9e8;
+  --color-link: #ffffff;
+  --color-line: #ffffff;
+  --color-rule: rgb(255 255 255 / 0.35);
+  --color-accent: #ffffff;
+  --color-button-bg: var(--gold);
+  --color-button-text: var(--night);
+  --color-focus: #ffffff;
+}
+
+.tone-blue {
+  --color-bg: var(--blue);
+  --color-text: #ffffff;
+  --color-text-muted: #e6f0fc;
+  --color-link: #ffffff;
+  --color-line: #ffffff;
+  --color-rule: rgb(255 255 255 / 0.35);
+  --color-accent: #ffffff;
+  --color-button-bg: var(--gold);
+  --color-button-text: var(--night);
+  --color-focus: #ffffff;
+}
+
+.tone-teal {
+  --color-bg: var(--teal);
+  --color-text: #ffffff;
+  --color-text-muted: #e2f2ef;
+  --color-link: #ffffff;
+  --color-line: #ffffff;
+  --color-rule: rgb(255 255 255 / 0.35);
+  --color-accent: var(--gold);
+  --color-button-bg: var(--gold);
+  --color-button-text: var(--night);
+  --color-focus: var(--gold-bright);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tone-lights {
+      animation-name: tone-lights;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 16%;
+    }
+  }
+}
+
+@keyframes tone-lights {
+  from {
+    background-color: var(--night);
+  }
+}

@@ -1,0 +1,44 @@
+---
+interface Props {
+  tone?: 'reading' | 'product' | 'gold' | 'blue' | 'teal' | 'red';
+  density?: 'compact' | 'regular' | 'roomy';
+  id?: string;
+  labelledby?: string;
+}
+
+const { tone = 'reading', density = 'regular', id, labelledby } = Astro.props;
+const lights = tone === 'blue' || tone === 'teal' || tone === 'red';
+---
+
+<section
+  {id}
+  aria-labelledby={labelledby}
+  class:list={[
+    'section',
+    `section--${density}`,
+    tone !== 'reading' && `tone-${tone}`,
+    lights && 'tone-lights',
+  ]}
+>
+  <div class="section__inner container">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    scroll-margin-top: var(--space-m);
+  }
+
+  .section--compact {
+    padding-block: var(--space-l);
+  }
+
+  .section--regular {
+    padding-block: var(--space-2xl);
+  }
+
+  .section--roomy {
+    padding-block: var(--space-3xl);
+  }
+</style>

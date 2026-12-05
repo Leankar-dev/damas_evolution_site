@@ -1,0 +1,128 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  href?: string | undefined;
+  disabled?: boolean;
+  stacked?: boolean;
+  rel?: string;
+  type?: 'button' | 'submit';
+  hidden?: boolean;
+  [attribute: `data-${string}`]: string | boolean | undefined;
+}
+
+const {
+  variant = 'secondary',
+  href,
+  disabled = false,
+  stacked = false,
+  rel,
+  type = 'button',
+  ...rest
+} = Astro.props;
+const classes = [
+  'button',
+  `button--${variant}`,
+  stacked && 'button--stacked',
+  disabled && 'button--disabled',
+];
+---
+
+{disabled ? (
+  <a class:list={classes} role="link" aria-disabled="true" {...rest}>
+    <slot />
+  </a>
+) : href ? (
+  <a class:list={classes} {href} {rel} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button class:list={classes} {type} {...rest}>
+    <slot />
+  </button>
+)}
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3xs);
+    min-height: var(--touch-target);
+    padding: var(--space-2xs) var(--space-m);
+    border: 2px solid transparent;
+    border-radius: var(--radius-m);
+    background-color: transparent;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out);
+  }
+
+  .button[hidden] {
+    display: none;
+  }
+
+  .button--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 11rem;
+    padding-block: var(--space-xs);
+  }
+
+  .button--primary {
+    border-color: var(--color-button-bg);
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
+    box-shadow: var(--shadow-s);
+  }
+
+  .button--primary:hover,
+  .button--primary:focus-visible {
+    border-color: color-mix(in srgb, var(--color-button-bg) 86%, var(--color-text));
+    background-color: color-mix(in srgb, var(--color-button-bg) 86%, var(--color-text));
+    box-shadow: var(--shadow-m);
+    transform: translateY(-2px);
+  }
+
+  .button--primary:active {
+    transform: translateY(0);
+  }
+
+  .button--secondary {
+    border-color: var(--color-line);
+    color: var(--color-link);
+  }
+
+  .button--secondary:hover,
+  .button--secondary:focus-visible {
+    border-color: var(--color-link);
+    background-color: color-mix(in srgb, var(--color-link) 10%, transparent);
+  }
+
+  .button--ghost {
+    padding-inline: 0;
+    color: var(--color-link);
+  }
+
+  .button--ghost:hover,
+  .button--ghost:focus-visible {
+    color: var(--color-text);
+  }
+
+  .button--disabled,
+  .button--disabled:hover {
+    border: 2px dashed var(--color-line);
+    background-color: transparent;
+    color: var(--color-text-muted);
+    box-shadow: none;
+    transform: none;
+    cursor: default;
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import DeviceFrame from './DeviceFrame.astro';
+import Figure from './Figure.astro';
 import { defaultLocale } from '../i18n/config';
 import { getScreen, hasScreen, toCamelCase } from '../assets/screens';
 import { getDictionary } from '../i18n';
@@ -15,9 +16,10 @@ interface Props {
 
 const { name, locale, sizes, priority } = Astro.props;
 const t = getDictionary(locale);
-const description = t.screens[toCamelCase(name) as keyof Dictionary['screens']];
+const alt = t.screens[toCamelCase(name) as keyof Dictionary['screens']];
 const showsPortuguese = locale !== defaultLocale && !hasScreen(name, locale);
-const alt = showsPortuguese ? `${description} ${t.a11y.screenInPortuguese}` : description;
 ---
 
-<DeviceFrame screen={getScreen(name, locale)} {alt} {sizes} {priority} />
+<Figure caption={showsPortuguese ? t.a11y.screenInPortuguese : undefined}>
+  <DeviceFrame screen={getScreen(name, locale)} {alt} {sizes} {priority} />
+</Figure>
