@@ -1,5 +1,5 @@
 import { site } from '../config/site';
-import { getDictionary, localizedPath, withBase } from '../i18n';
+import { getDictionary, localizedPath, shareImagePath } from '../i18n';
 import { htmlLang, locales, type Locale } from '../i18n/config';
 
 export type StructuredData = Record<string, unknown>;
@@ -40,7 +40,7 @@ export const videoGame = (origin: URL | string, locale: Locale): StructuredData 
     name: site.name,
     description: getDictionary(locale).meta.homeDescription,
     url: absolute(origin, localizedPath(locale)),
-    image: absolute(origin, withBase('/og-image.jpg')),
+    image: absolute(origin, shareImagePath(locale)),
     applicationCategory: 'GameApplication',
     operatingSystem: platforms.join(', '),
     gamePlatform: platforms,

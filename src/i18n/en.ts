@@ -12,13 +12,15 @@ export const en: Dictionary = {
     rulesDescription:
       'How to play Brazilian draughts: movement, mandatory capture, the majority rule, flying kings and draws.',
     notFoundTitle: 'Page not found',
-    ogImageAlt: 'Damas Evolution logo: a checker piece with a golden crown over a checkerboard.',
+    ogImageAlt:
+      'Damas Evolution logo and a checkerboard seen in perspective, with red and blue pieces and a capture path in yellow.',
   },
   a11y: {
     skipToContent: 'Skip to content',
     mainNavigation: 'Main navigation',
     languageNavigation: 'Change language',
     homeLink: 'Damas Evolution, home page',
+    screenInPortuguese: 'Screenshot of the app in Portuguese.',
   },
   nav: {
     howToPlay: 'How to play',
@@ -52,19 +54,14 @@ export const en: Dictionary = {
   },
   screens: {
     home: 'Damas Evolution home screen with the Player vs Player and Player vs AI buttons.',
-    drawer: 'Side menu with Statistics, Settings, the developer website and the app version.',
     difficulty: 'Difficulty selection screen: Easy, Medium and Hard.',
-    game: 'A match in progress, with the board in its starting position and the “Your turn” notice.',
-    gameMidgame:
-      'A match on the 2D board with one piece selected and its possible destinations highlighted.',
-    game3d: 'A match on the 3D board.',
+    game: 'A match on the 2D board with one piece selected and its destination square highlighted.',
+    game3d: 'A match on the 3D board, seen in perspective, with one piece selected.',
     stats:
       'Statistics screen with matches played, win rate, streaks and performance by difficulty.',
-    statsFull: 'Statistics screen with the history of many matches.',
+    statsHistory: 'Statistics screen with performance by difficulty and the most recent matches.',
     settings: 'Settings screen with language, sound, 3D board and information about the app.',
-    resultWin: 'End-of-game screen showing the player’s win.',
-    resultLoss:
-      'End-of-game screen showing the player’s loss against the AI and the total number of moves.',
+    language: 'Language picker: automatic, Português, English, Español, Français and Italiano.',
   },
   sound: {
     playCapture: 'Hear the sound of a capture',

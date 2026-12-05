@@ -22,6 +22,7 @@ const { screen, alt, sizes = '(min-width: 48rem) 20rem, 70vw', priority = false 
         {sizes}
         formats={['avif', 'webp']}
         fallbackFormat="jpg"
+        quality={72}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : 'auto'}
         decoding="async"

@@ -10,13 +10,15 @@ export const pt = {
     rulesDescription:
       'Como se joga damas brasileiras: movimento, captura obrigatória, lei da maioria, dama voadora e empate.',
     notFoundTitle: 'Página não encontrada',
-    ogImageAlt: 'Logo do Damas Evolution: uma peça de damas com coroa dourada sobre um tabuleiro.',
+    ogImageAlt:
+      'Damas Evolution: tabuleiro de damas em perspectiva, com peças vermelhas e azuis e uma jogada de captura em amarelo. Texto: Desafie sua estratégia.',
   },
   a11y: {
     skipToContent: 'Ir para o conteúdo',
     mainNavigation: 'Navegação principal',
     languageNavigation: 'Trocar idioma',
     homeLink: 'Damas Evolution, página inicial',
+    screenInPortuguese: 'Captura do app em português.',
   },
   nav: {
     howToPlay: 'Como se joga',
@@ -50,19 +52,14 @@ export const pt = {
   },
   screens: {
     home: 'Tela inicial do Damas Evolution, com os botões Jogador vs Jogador e Jogador vs IA.',
-    drawer:
-      'Menu lateral com Estatísticas, Configurações, o site do desenvolvedor e a versão do app.',
     difficulty: 'Tela de seleção de dificuldade: Fácil, Médio e Difícil.',
-    game: 'Partida em andamento, com o tabuleiro na posição inicial e o aviso “Sua vez”.',
-    gameMidgame:
-      'Partida no tabuleiro 2D, com uma peça selecionada e as casas de destino destacadas.',
-    game3d: 'Partida no tabuleiro 3D.',
+    game: 'Partida no tabuleiro 2D, com uma peça selecionada e a casa de destino destacada.',
+    game3d: 'Partida no tabuleiro 3D, visto em perspectiva, com uma peça selecionada.',
     stats:
       'Tela de estatísticas com partidas jogadas, taxa de vitória, sequências e desempenho por dificuldade.',
-    statsFull: 'Tela de estatísticas com o histórico de várias partidas.',
+    statsHistory: 'Tela de estatísticas com o desempenho por dificuldade e as partidas recentes.',
     settings: 'Tela de configurações com idioma, som, tabuleiro 3D e informações sobre o app.',
-    resultWin: 'Tela de fim de jogo com a vitória do jogador.',
-    resultLoss: 'Tela de fim de jogo com a derrota do jogador contra a IA e o total de movimentos.',
+    language: 'Seletor de idioma: automático, Português, English, Español, Français e Italiano.',
   },
   sound: {
     playCapture: 'Ouvir o som de uma captura',

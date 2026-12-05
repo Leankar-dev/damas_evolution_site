@@ -18,6 +18,8 @@ export const withBase = (path: string): string =>
 
 export const localizedPath = (locale: Locale, page = ''): string => withBase(`/${locale}/${page}`);
 
+export const shareImagePath = (locale: Locale): string => withBase(`/og-image-${locale}.jpg`);
+
 export const requireLocale = (value: string | undefined): Locale => {
   if (!isLocale(value)) {
     throw new Error(`Unsupported locale: ${value ?? 'undefined'}`);

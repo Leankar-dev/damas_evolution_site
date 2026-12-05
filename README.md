@@ -71,28 +71,30 @@ O site descreve o app e precisa bater com ele. A cada versão nova do app, confi
 
 ## Trocar as capturas de tela
 
-As capturas ficam em `src/assets/screens/<idioma>/<nome>.jpg`, já recortadas (945×1830, sem barra de status). Se faltar um idioma, o site usa a captura em português.
+As capturas ficam em `src/assets/screens/<idioma>/<nome>.jpg`, em 1080×1920, sem recorte (as capturas da ficha da Play já vêm sem barra do sistema). Se faltar um idioma, o site usa a captura em português e acrescenta ao `alt` o aviso `a11y.screenInPortuguese`.
 
-1. Salve a captura nova em `docs/telas/` (945×2048) e ajuste o mapa em `scripts/paths.mjs`, ou grave direto em `src/assets/screens/<idioma>/<nome>.jpg` já no tamanho final.
-2. Se veio de `docs/telas/`, rode `npm run assets:import`.
-3. Em `src/assets/screens/screens.json`, mova o nome de `placeholders` para `captured`.
+1. Copie a captura nova para `docs/midia/telas/` (PNG, 1080×1920).
+2. Se o nome do arquivo for novo, acrescente a linha em `screenSources` (`scripts/paths.mjs`) e a descrição em `screens` nos cinco dicionários (a chave é o nome em camelCase, ex.: `stats-history` vira `statsHistory`).
+3. Rode `npm run assets:import`.
 
-Enquanto `game-3d` for placeholder, o controle 2D/3D fica oculto. Ele aparece sozinho quando a captura passa a `captured`. O mesmo vale para `game-midgame` e `stats-full`, que substituem `game` e `stats`.
+Capturas em outro idioma entram direto em `src/assets/screens/<idioma>/<nome>.jpg` (hoje existe só `pt`).
 
 A página `/pt/_assets/` (com `noindex`, fora do sitemap) mostra todos os assets.
 
 ## Scripts de mídia
 
-Os originais ficam em `docs/` (local, fora do git). Os scripts em `scripts/` geram tudo o que o site usa, e os resultados são versionados.
+Os originais ficam em `docs/midia/` (local, fora do git, copiados de `damas_arena_mobile\docs\google_play\`). Os scripts em `scripts/` geram tudo o que o site usa, e os resultados são versionados. Um clone novo não regenera nada, porque `docs/` não vai para o git.
 
-| Comando                       | O que faz                                                                                |
-| ----------------------------- | ---------------------------------------------------------------------------------------- |
-| `npm run assets:import`       | Copia logo e peças e recorta as capturas de `docs/telas/` para `src/assets/`             |
-| `npm run assets:placeholders` | Cria placeholders para capturas que ainda faltam                                         |
-| `npm run assets:icons`        | Gera favicon PNG, apple-touch-icon e ícones do manifest a partir de `public/favicon.svg` |
-| `npm run assets:og`           | Gera `public/og-image.jpg` (1200×630)                                                    |
-| `npm run assets:audio`        | Comprime o som de captura para `public/audio/piece-capture.mp3` (abaixo de 30 KB)        |
-| `npm run assets`              | Roda todos os anteriores                                                                 |
+| Comando                 | O que faz                                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `npm run assets:import` | Copia logo (`icon_512.png`) e peças e converte as capturas de `docs/midia/telas/` para `src/assets/`       |
+| `npm run assets:loops`  | Gera os loops de vídeo (WebM, MP4 e poster, sem áudio, abaixo de 1,5 MB) em `src/assets/loops/`            |
+| `npm run assets:icons`  | Gera favicon PNG, apple-touch-icon e ícones do manifest a partir de `public/favicon.svg`                   |
+| `npm run assets:og`     | Gera `public/og-image-<idioma>.jpg` (1200×630) a partir dos gráficos de recursos de `docs/midia/graficos/` |
+| `npm run assets:audio`  | Comprime o som de captura para `public/audio/piece-capture.mp3` (abaixo de 30 KB)                          |
+| `npm run assets`        | Roda todos os anteriores                                                                                   |
+
+Os loops são recortes das gravações reais de `docs/midia/gravacoes/`. O trecho de cada um (início e duração) fica em `loopSources`, em `scripts/paths.mjs`. Nenhum loop mostra o tabuleiro 3D em movimento (bug do app, Item 42).
 
 ## Publicar
 

@@ -13,13 +13,14 @@ export const es: Dictionary = {
       'Cómo se juegan las damas brasileñas: movimiento, captura obligatoria, ley de la mayoría, dama voladora y empate.',
     notFoundTitle: 'Página no encontrada',
     ogImageAlt:
-      'Logotipo de Damas Evolution: una ficha de damas con corona dorada sobre un tablero.',
+      'Logotipo de Damas Evolution y un tablero en perspectiva, con fichas rojas y azules y una captura marcada en amarillo.',
   },
   a11y: {
     skipToContent: 'Ir al contenido',
     mainNavigation: 'Navegación principal',
     languageNavigation: 'Cambiar idioma',
     homeLink: 'Damas Evolution, página de inicio',
+    screenInPortuguese: 'Captura de la app en portugués.',
   },
   nav: {
     howToPlay: 'Cómo se juega',
@@ -53,20 +54,15 @@ export const es: Dictionary = {
   },
   screens: {
     home: 'Pantalla de inicio de Damas Evolution, con los botones Jugador vs Jugador y Jugador vs IA.',
-    drawer:
-      'Menú lateral con Estadísticas, Configuración, el sitio del desarrollador y la versión de la app.',
     difficulty: 'Pantalla de selección de dificultad: Fácil, Medio y Difícil.',
-    game: 'Partida en curso, con el tablero en la posición inicial y el aviso “Tu turno”.',
-    gameMidgame:
-      'Partida en el tablero 2D con una ficha seleccionada y sus destinos posibles resaltados.',
-    game3d: 'Partida en el tablero 3D.',
+    game: 'Partida en el tablero 2D con una ficha seleccionada y su casilla de destino resaltada.',
+    game3d: 'Partida en el tablero 3D, visto en perspectiva, con una ficha seleccionada.',
     stats:
       'Pantalla de estadísticas con partidas jugadas, porcentaje de victorias, rachas y rendimiento por dificultad.',
-    statsFull: 'Pantalla de estadísticas con el historial de muchas partidas.',
+    statsHistory:
+      'Pantalla de estadísticas con el rendimiento por dificultad y las partidas recientes.',
     settings: 'Pantalla de configuración con idioma, sonido, tablero 3D e información de la app.',
-    resultWin: 'Pantalla de fin de partida con la victoria del jugador.',
-    resultLoss:
-      'Pantalla de fin de partida con la derrota del jugador contra la IA y el total de movimientos.',
+    language: 'Selector de idioma: automático, Português, English, Español, Français e Italiano.',
   },
   sound: {
     playCapture: 'Escuchar el sonido de una captura',

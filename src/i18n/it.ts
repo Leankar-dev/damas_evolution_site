@@ -13,13 +13,14 @@ export const it: Dictionary = {
       'Come si gioca a dama brasiliana: movimento, presa obbligatoria, legge della maggioranza, dama volante e patta.',
     notFoundTitle: 'Pagina non trovata',
     ogImageAlt:
-      'Logo Damas Evolution: una pedina della dama con una corona dorata su una scacchiera.',
+      'Logo Damas Evolution e una scacchiera in prospettiva, con pedine rosse e blu e una presa tracciata in giallo.',
   },
   a11y: {
     skipToContent: 'Vai al contenuto',
     mainNavigation: 'Navigazione principale',
     languageNavigation: 'Cambia lingua',
     homeLink: 'Damas Evolution, pagina iniziale',
+    screenInPortuguese: 'Schermata dell’app in portoghese.',
   },
   nav: {
     howToPlay: 'Come si gioca',
@@ -53,21 +54,17 @@ export const it: Dictionary = {
   },
   screens: {
     home: 'Schermata iniziale di Damas Evolution, con i pulsanti Giocatore contro Giocatore e Giocatore contro IA.',
-    drawer:
-      'Menu laterale con Statistiche, Impostazioni, il sito dello sviluppatore e la versione dell’app.',
     difficulty: 'Schermata di selezione della difficoltà: Facile, Medio e Difficile.',
-    game: 'Partita in corso, con la scacchiera nella posizione iniziale e l’indicazione «Tocca a te».',
-    gameMidgame:
-      'Partita sulla scacchiera 2D con una pedina selezionata e le destinazioni possibili evidenziate.',
-    game3d: 'Partita sulla scacchiera 3D.',
+    game: 'Partita sulla scacchiera 2D con una pedina selezionata e la casa di arrivo evidenziata.',
+    game3d: 'Partita sulla scacchiera 3D, vista in prospettiva, con una pedina selezionata.',
     stats:
       'Schermata delle statistiche con partite giocate, percentuale di vittorie, serie e rendimento per difficoltà.',
-    statsFull: 'Schermata delle statistiche con la cronologia di molte partite.',
+    statsHistory:
+      'Schermata delle statistiche con il rendimento per difficoltà e le partite recenti.',
     settings:
       'Schermata delle impostazioni con lingua, audio, scacchiera 3D e informazioni sull’app.',
-    resultWin: 'Schermata di fine partita con la vittoria del giocatore.',
-    resultLoss:
-      'Schermata di fine partita con la sconfitta del giocatore contro l’IA e il totale delle mosse.',
+    language:
+      'Selettore della lingua: automatica, Português, English, Español, Français e Italiano.',
   },
   sound: {
     playCapture: 'Ascolta il suono di una presa',

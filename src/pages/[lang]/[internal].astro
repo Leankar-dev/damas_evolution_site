@@ -6,7 +6,7 @@ import BoardPattern from '../../components/BoardPattern.astro';
 import CaptureSoundButton from '../../components/CaptureSoundButton.astro';
 import Piece from '../../components/Piece.astro';
 import logo from '../../assets/logo.png';
-import { allScreens, capturedScreens, hasScreen, localizedScreens } from '../../assets/screens';
+import { allScreens, hasScreen, localizedScreens } from '../../assets/screens';
 import { getDictionary, withBase } from '../../i18n';
 import { locales } from '../../i18n/config';
 
@@ -82,13 +82,17 @@ const missingLocalized = otherLocales.flatMap((candidate) =>
           alt="icon-maskable-512.png"
         />
       </div>
-      <img
-        class="assets__og"
-        src={withBase('/og-image.jpg')}
-        width="1200"
-        height="630"
-        alt="og-image.jpg"
-      />
+      <div class="assets__og-list">
+        {locales.map((candidate) => (
+          <img
+            class="assets__og"
+            src={withBase(`/og-image-${candidate}.jpg`)}
+            width="1200"
+            height="630"
+            alt={`og-image-${candidate}.jpg`}
+          />
+        ))}
+      </div>
     </section>
 
     <section aria-labelledby="sound-heading">
@@ -102,10 +106,7 @@ const missingLocalized = otherLocales.flatMap((candidate) =>
         {allScreens.map((name) => (
           <li>
             <AppScreen {name} {locale} />
-            <p>
-              {name}
-              {capturedScreens.includes(name) ? '' : ' (placeholder)'}
-            </p>
+            <p>{name}</p>
           </li>
         ))}
       </ul>
@@ -146,6 +147,11 @@ const missingLocalized = otherLocales.flatMap((candidate) =>
     width: 100%;
     min-height: 8rem;
     background-color: var(--color-surface);
+  }
+
+  .assets__og-list {
+    display: grid;
+    gap: var(--space-s);
   }
 
   .assets__og {

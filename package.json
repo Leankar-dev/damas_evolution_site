@@ -14,11 +14,11 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "assets:import": "node scripts/import-docs-assets.mjs",
-    "assets:placeholders": "node scripts/generate-placeholders.mjs",
+    "assets:loops": "node scripts/generate-loops.mjs",
     "assets:icons": "node scripts/generate-icons.mjs",
     "assets:og": "node scripts/generate-og-image.mjs",
     "assets:audio": "node scripts/compress-audio.mjs",
-    "assets": "npm run assets:import && npm run assets:placeholders && npm run assets:icons && npm run assets:og && npm run assets:audio",
+    "assets": "npm run assets:import && npm run assets:loops && npm run assets:icons && npm run assets:og && npm run assets:audio",
     "check:images": "node scripts/check-image-sizes.mjs",
     "privacy:sync": "node scripts/sync-privacy.mjs"
   },

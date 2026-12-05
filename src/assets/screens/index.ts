@@ -1,13 +1,13 @@
 import type { ImageMetadata } from 'astro';
 import type { Locale } from '../../i18n/config';
 import { defaultLocale } from '../../i18n/config';
-import list from './screens.json';
 
 const modules = import.meta.glob<{ default: ImageMetadata }>('./*/*.jpg', { eager: true });
 
-export const capturedScreens: readonly string[] = list.captured;
-export const placeholderScreens: readonly string[] = list.placeholders;
-export const allScreens: readonly string[] = [...capturedScreens, ...placeholderScreens];
+export const allScreens: readonly string[] = Object.keys(modules)
+  .filter((file) => file.startsWith(`./${defaultLocale}/`))
+  .map((file) => file.slice(defaultLocale.length + 3, -4))
+  .sort();
 export const localizedScreens: readonly string[] = ['home', 'difficulty', 'game'];
 
 const key = (name: string, locale: Locale): string => `./${locale}/${name}.jpg`;
@@ -21,11 +21,6 @@ export const getScreen = (name: string, locale: Locale): ImageMetadata => {
   }
   return found.default;
 };
-
-export const isPlaceholderScreen = (name: string): boolean => placeholderScreens.includes(name);
-
-export const availableScreen = (preferred: string, fallback: string): string =>
-  isPlaceholderScreen(preferred) ? fallback : preferred;
 
 export const toCamelCase = (name: string): string =>
   name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());

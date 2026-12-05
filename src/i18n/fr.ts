@@ -12,13 +12,15 @@ export const fr: Dictionary = {
     rulesDescription:
       'Comment jouer aux dames brésiliennes : déplacement, prise obligatoire, loi de la majorité, dame volante et match nul.',
     notFoundTitle: 'Page introuvable',
-    ogImageAlt: 'Logo Damas Evolution : un pion de dames avec une couronne dorée sur un damier.',
+    ogImageAlt:
+      'Logo Damas Evolution et un damier en perspective, avec des pions rouges et bleus et une prise tracée en jaune.',
   },
   a11y: {
     skipToContent: 'Aller au contenu',
     mainNavigation: 'Navigation principale',
     languageNavigation: 'Changer de langue',
     homeLink: 'Damas Evolution, page d’accueil',
+    screenInPortuguese: 'Capture de l’app en portugais.',
   },
   nav: {
     howToPlay: 'Comment jouer',
@@ -52,21 +54,17 @@ export const fr: Dictionary = {
   },
   screens: {
     home: 'Écran d’accueil de Damas Evolution, avec les boutons Joueur contre Joueur et Joueur contre IA.',
-    drawer:
-      'Menu latéral avec Statistiques, Paramètres, le site du développeur et la version de l’app.',
     difficulty: 'Écran de sélection de la difficulté : Facile, Moyen et Difficile.',
-    game: 'Partie en cours, avec le plateau en position initiale et l’indication « À vous de jouer ».',
-    gameMidgame:
-      'Partie sur le plateau 2D avec un pion sélectionné et ses destinations possibles en surbrillance.',
-    game3d: 'Partie sur le plateau 3D.',
+    game: 'Partie sur le plateau 2D avec un pion sélectionné et sa case d’arrivée en surbrillance.',
+    game3d: 'Partie sur le plateau 3D, vu en perspective, avec un pion sélectionné.',
     stats:
       'Écran de statistiques avec les parties jouées, le taux de victoire, les séries et la performance par difficulté.',
-    statsFull: 'Écran de statistiques avec l’historique de nombreuses parties.',
+    statsHistory:
+      'Écran de statistiques avec la performance par difficulté et les parties récentes.',
     settings:
       'Écran de paramètres avec la langue, le son, le plateau 3D et des informations sur l’app.',
-    resultWin: 'Écran de fin de partie avec la victoire du joueur.',
-    resultLoss:
-      'Écran de fin de partie avec la défaite du joueur contre l’IA et le nombre total de coups.',
+    language:
+      'Sélecteur de langue : automatique, Português, English, Español, Français et Italiano.',
   },
   sound: {
     playCapture: 'Écouter le son d’une prise',

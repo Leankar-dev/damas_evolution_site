@@ -1,7 +1,6 @@
 ---
 import AppScreen from './AppScreen.astro';
 import Piece from './Piece.astro';
-import { availableScreen } from '../assets/screens';
 import { getDictionary } from '../i18n';
 import type { Locale } from '../i18n/config';
 
@@ -20,12 +19,11 @@ const items = [
   stats.items.byDifficulty,
   stats.items.recent,
 ];
-const screen = availableScreen('stats-full', 'stats');
 ---
 
 <section class="stats container" id="stats" aria-labelledby="stats-title">
   <div class="stats__stage reveal">
-    <AppScreen name={screen} {locale} />
+    <AppScreen name="stats-history" {locale} />
   </div>
   <div class="stats__copy">
     <header class="stats__header reveal">

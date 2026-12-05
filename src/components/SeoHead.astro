@@ -1,6 +1,6 @@
 ---
 import { htmlLang, locales, openGraphLocale, type Locale } from '../i18n/config';
-import { getDictionary, localizedPath, withBase } from '../i18n';
+import { getDictionary, localizedPath, shareImagePath, withBase } from '../i18n';
 import { site } from '../config/site';
 import { themeColors, themeStorageKey } from '../config/theme';
 import type { StructuredData } from '../utils/structured-data';
@@ -20,7 +20,7 @@ const { locale, title, description, page, noindex, structuredData } = Astro.prop
 const origin = Astro.site ?? Astro.url;
 const absolute = (path: string) => new URL(path, origin).href;
 const canonical = absolute(Astro.url.pathname);
-const shareImage = absolute(withBase('/og-image.jpg'));
+const shareImage = absolute(shareImagePath(locale));
 const shareImageAlt = getDictionary(locale).meta.ogImageAlt;
 const alternateLocales = locales.filter((candidate) => candidate !== locale);
 ---

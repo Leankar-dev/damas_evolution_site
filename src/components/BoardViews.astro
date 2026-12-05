@@ -1,7 +1,6 @@
 ---
 import AppScreen from './AppScreen.astro';
 import CaptureSoundButton from './CaptureSoundButton.astro';
-import { availableScreen, isPlaceholderScreen } from '../assets/screens';
 import { getDictionary } from '../i18n';
 import type { Locale } from '../i18n/config';
 
@@ -12,8 +11,6 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 const copy = t.boardViews;
-const has3d = !isPlaceholderScreen('game-3d');
-const flatView = availableScreen('game-midgame', 'game');
 ---
 
 <section class="board-views container" id="board-views" aria-labelledby="board-views-title">
@@ -24,25 +21,21 @@ const flatView = availableScreen('game-midgame', 'game');
     <div class="board-views__actions">
       <CaptureSoundButton label={t.sound.playCapture} />
     </div>
-    {has3d && (
-      <fieldset class="segmented">
-        <legend class="visually-hidden">{copy.legend}</legend>
-        <input type="radio" name="board-view" id="board-view-2d" value="2d" checked />
-        <label for="board-view-2d">{copy.view2d}</label>
-        <input type="radio" name="board-view" id="board-view-3d" value="3d" />
-        <label for="board-view-3d">{copy.view3d}</label>
-      </fieldset>
-    )}
+    <fieldset class="segmented">
+      <legend class="visually-hidden">{copy.legend}</legend>
+      <input type="radio" name="board-view" id="board-view-2d" value="2d" checked />
+      <label for="board-view-2d">{copy.view2d}</label>
+      <input type="radio" name="board-view" id="board-view-3d" value="3d" />
+      <label for="board-view-3d">{copy.view3d}</label>
+    </fieldset>
   </div>
   <div class="board-views__stage reveal">
     <div class="view view--flat">
-      <AppScreen name={flatView} {locale} />
+      <AppScreen name="game" {locale} />
     </div>
-    {has3d && (
-      <div class="view view--3d">
-        <AppScreen name="game-3d" {locale} />
-      </div>
-    )}
+    <div class="view view--3d">
+      <AppScreen name="game-3d" {locale} />
+    </div>
   </div>
 </section>
 
