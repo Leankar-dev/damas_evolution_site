@@ -15,7 +15,7 @@ const compact = variant === 'compact';
 
 {compact ? (
   <details class="language-switcher language-switcher--compact">
-    <summary aria-label={`${label}: ${localeNames[current]}`}>
+    <summary aria-label={`${current.toUpperCase()}: ${label} (${localeNames[current]})`}>
       <span aria-hidden="true">{current.toUpperCase()}</span>
     </summary>
     <nav aria-label={label}>

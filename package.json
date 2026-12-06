@@ -21,7 +21,10 @@
     "assets": "npm run assets:import && npm run assets:loops && npm run assets:icons && npm run assets:og && npm run assets:audio",
     "check:images": "node scripts/check-image-sizes.mjs",
     "check:contrast": "node --experimental-strip-types scripts/check-contrast.mjs",
-    "privacy:sync": "node scripts/sync-privacy.mjs"
+    "privacy:sync": "node scripts/sync-privacy.mjs",
+    "audit": "node scripts/audit.mjs",
+    "audit:visual": "node scripts/visual-regression.mjs",
+    "audit:lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

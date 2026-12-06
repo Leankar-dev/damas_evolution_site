@@ -38,7 +38,6 @@ const caption = locale === defaultLocale ? undefined : a11y.screenInPortuguese;
   </DeviceFrame>
   <Button
     variant="ghost"
-    hidden
     data-loop-toggle
     data-label-pause={a11y.pauseLoop}
     data-label-play={a11y.playLoop}
@@ -66,7 +65,7 @@ const caption = locale === defaultLocale ? undefined : a11y.screenInPortuguese;
       () => {
         video.dataset.playing = 'true';
         const toggle = toggleFor(video);
-        if (toggle) toggle.hidden = false;
+        if (toggle) toggle.dataset.ready = 'true';
       },
       () => undefined,
     );
@@ -113,6 +112,16 @@ const caption = locale === defaultLocale ? undefined : a11y.screenInPortuguese;
 </script>
 
 <style>
+  :global([data-loop-toggle]:not([data-ready])) {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-loop-toggle]) {
+      display: none;
+    }
+  }
+
   .game-loop {
     position: absolute;
     inset: 0;

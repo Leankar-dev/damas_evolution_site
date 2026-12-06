@@ -24,16 +24,19 @@ npm run dev
 
 O site abre em http://localhost:4321.
 
-| Comando                  | O que faz                                                                                |
-| ------------------------ | ---------------------------------------------------------------------------------------- |
-| `npm run dev`            | Servidor de desenvolvimento                                                              |
-| `npm run build`          | Gera o site estático em `dist/`                                                          |
-| `npm run preview`        | Serve o `dist/` localmente                                                               |
-| `npm run check`          | Verifica tipos (`astro check`)                                                           |
-| `npm run lint`           | ESLint e checagem de formatação do Prettier                                              |
-| `npm run format`         | Formata o projeto com o Prettier                                                         |
-| `npm run check:images`   | Falha se alguma imagem do `dist/` passar de 200 KB (após o build)                        |
-| `npm run check:contrast` | Falha se algum par de cor dos tons ficar abaixo do mínimo AA (texto 4,5; borda e foco 3) |
+| Comando                    | O que faz                                                                                                                                                                           |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`              | Servidor de desenvolvimento                                                                                                                                                         |
+| `npm run build`            | Gera o site estático em `dist/`                                                                                                                                                     |
+| `npm run preview`          | Serve o `dist/` localmente                                                                                                                                                          |
+| `npm run check`            | Verifica tipos (`astro check`)                                                                                                                                                      |
+| `npm run lint`             | ESLint e checagem de formatação do Prettier                                                                                                                                         |
+| `npm run format`           | Formata o projeto com o Prettier                                                                                                                                                    |
+| `npm run check:images`     | Falha se alguma imagem do `dist/` passar de 200 KB (após o build)                                                                                                                   |
+| `npm run check:contrast`   | Falha se algum par de cor dos tons ficar abaixo do mínimo AA (texto 4,5; borda e foco 3)                                                                                            |
+| `npm run audit`            | Faz o build e audita o `dist/` (estrutura, links, hreflang, frases proibidas, paleta, rolagem horizontal, alvos de toque, peso, CLS e LCP). `--skip-build` e `--no-browser` existem |
+| `npm run audit:visual`     | Captura 48 telas (6 larguras, 2 temas, home e regras, pt e en) e compara com a baseline em `audit-output/baseline`. `-- --update` regrava a baseline                                |
+| `npm run audit:lighthouse` | Lighthouse mobile e desktop no `dist/` local, ou na URL passada como argumento (rode no site publicado depois do deploy)                                                            |
 
 Antes de publicar, rode `npm run build`, `npm run check` e `npm run lint`. Os três têm de terminar sem erros nem avisos.
 
