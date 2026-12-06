@@ -16,6 +16,11 @@ import { serveDirectory } from './lib/static-server.mjs';
 import { root } from './paths.mjs';
 
 const dist = path.join(root, 'dist');
+const siteUrl = process.env.SITE_URL || 'http://localhost:4321';
+const siteBase = process.env.SITE_BASE || '/';
+const basePrefix = siteBase.replace(/\/$/, '');
+const stripBase = (urlPath) =>
+  basePrefix && urlPath.startsWith(`${basePrefix}/`) ? urlPath.slice(basePrefix.length) : urlPath;
 const options = new Set(process.argv.slice(2));
 const failures = [];
 const warnings = [];
@@ -51,7 +56,7 @@ const build = () => {
     cwd: root,
     shell: true,
     encoding: 'utf8',
-    env: { ...process.env, SITE_URL: 'http://localhost:4321', SITE_BASE: '/' },
+    env: { ...process.env, SITE_URL: siteUrl, SITE_BASE: siteBase },
   });
   const output = `${result.stdout}${result.stderr}`;
   if (result.status !== 0) {
@@ -97,12 +102,12 @@ const loadPages = () =>
         noindex: /<meta name="robots" content="noindex"/.test(html),
         hreflang: [
           ...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g),
-        ].map((match) => ({ code: match[1], path: new URL(match[2]).pathname })),
+        ].map((match) => ({ code: match[1], path: stripBase(new URL(match[2]).pathname) })),
       };
     });
 
 const fileForPath = (urlPath) => {
-  const clean = decodeURIComponent(urlPath.split('#')[0].split('?')[0]);
+  const clean = decodeURIComponent(stripBase(urlPath).split('#')[0].split('?')[0]);
   const direct = path.join(dist, clean);
   if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
   const index = path.join(direct, 'index.html');
@@ -112,7 +117,7 @@ const fileForPath = (urlPath) => {
 const allowedHosts = () => {
   const config = fs.readFileSync(path.join(root, 'src', 'config', 'site.ts'), 'utf8');
   const hosts = [...config.matchAll(/https?:\/\/([^/'"\s]+)/g)].map((match) => match[1]);
-  return new Set([...hosts, 'localhost:4321', 'localhost', '127.0.0.1']);
+  return new Set([...hosts, new URL(siteUrl).host, 'localhost:4321', 'localhost', '127.0.0.1']);
 };
 
 const auditStructure = (pages) => {
@@ -248,7 +253,7 @@ const auditStructure = (pages) => {
   } else {
     const locations = [
       ...fs.readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g),
-    ].map((match) => new URL(match[1]).pathname);
+    ].map((match) => stripBase(new URL(match[1]).pathname));
     const expected = locales.length * pageKeys.length;
     const problems = [
       ...(locations.length === expected
@@ -569,6 +574,14 @@ const run = async () => {
   const pages = loadPages();
   auditStructure(pages);
   auditContent(pages);
+
+  if (basePrefix) {
+    warn(
+      'browser',
+      `skipped (SITE_BASE is ${siteBase}): the local server serves from /, so run the browser checks on a default build`,
+    );
+    return;
+  }
 
   if (options.has('--no-browser')) {
     warn(

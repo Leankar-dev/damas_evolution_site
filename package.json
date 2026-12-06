@@ -24,7 +24,8 @@
     "privacy:sync": "node scripts/sync-privacy.mjs",
     "audit": "node scripts/audit.mjs",
     "audit:visual": "node scripts/visual-regression.mjs",
-    "audit:lighthouse": "node scripts/lighthouse.mjs"
+    "audit:lighthouse": "node scripts/lighthouse.mjs",
+    "audit:live": "node scripts/check-live.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
