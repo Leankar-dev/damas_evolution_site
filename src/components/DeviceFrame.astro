@@ -34,7 +34,8 @@ const { screen, alt, sizes = '(min-width: 48rem) 20rem, 70vw', priority = false 
 
 <style>
   .device-frame {
-    width: min(100%, var(--device-width, 18rem));
+    width: var(--device-width, 18rem);
+    max-width: 100%;
   }
 
   .device-frame__bezel {

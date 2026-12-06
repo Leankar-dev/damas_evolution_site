@@ -463,6 +463,32 @@ const measureLoad = async (page, url, profile) => {
   return { before, media, metrics };
 };
 
+const imageDelayMilliseconds = 800;
+
+const measureShiftWithDelayedImages = async (page, url, width) => {
+  page.clearListeners();
+  await page.setViewport(width, 900, 1);
+  await page.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await page.send('Fetch.enable', { patterns: [{ resourceType: 'Image' }] });
+  page.on('Fetch.requestPaused', (params) => {
+    setTimeout(
+      () => page.send('Fetch.continueRequest', { requestId: params.requestId }).catch(() => {}),
+      imageDelayMilliseconds,
+    );
+  });
+  const script = await page.send('Page.addScriptToEvaluateOnNewDocument', {
+    source: metricsScript,
+  });
+  await page.navigate('about:blank');
+  await page.navigate(url, 60000);
+  await page.evaluate('new Promise((resolve) => setTimeout(resolve, 2500))');
+  const metrics = await page.evaluate('window.__metrics');
+  await page.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: script.identifier });
+  await page.send('Fetch.disable');
+  page.clearListeners();
+  return metrics;
+};
+
 const auditPerformance = async (page, origin) => {
   const profiles = [
     {
@@ -516,6 +542,21 @@ const auditPerformance = async (page, origin) => {
       pass(profile.checksLcp ? 'LCP' : 'LCP desktop', lcpDetail);
     }
   }
+
+  const delayedWidths = [320, 1024, 1440];
+  const delayedFailures = [];
+  for (const width of delayedWidths) {
+    const metrics = await measureShiftWithDelayedImages(page, `${origin}/pt/`, width);
+    if (metrics.shift > budgets.cumulativeLayoutShift) {
+      const sources = [...new Set(metrics.shiftSources)].join(' ');
+      delayedFailures.push(`${width} px: ${metrics.shift.toFixed(3)} (${sources})`);
+    }
+  }
+  verdict(
+    'CLS slow images',
+    delayedFailures,
+    `0.000 at ${delayedWidths.join(', ')} px with every image delayed ${imageDelayMilliseconds} ms`,
+  );
 };
 
 const run = async () => {
